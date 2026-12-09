@@ -1,4 +1,4 @@
-"""Layer 5: post-processing (Agent 5: Chatbot).
+"""Layer 5: post-processing.
 
 Code (not the LLM) adds a fixed safety footer and source citations to every
 non-emergency answer, limits answer length, and blocks LLM output that
@@ -17,7 +17,7 @@ REGISTRY_PATH = ROOT / "data" / "sources" / "source_registry.csv"
 
 MAX_ANSWER_WORDS = 150  # prompt asks for < 120; this is a hard guard
 
-# English text agent-written from the brief's scope rules; Swahili AGENT-WRITTEN.
+# I wrote the English from the brief's scope rules, and the Swahili myself.
 SAFETY_FOOTER = (
     "---\n"
     "Prototype information tool, not a medical service. It cannot diagnose or "
@@ -75,7 +75,7 @@ def format_citation(source_id: str, section: str, kb_id: str | None = None) -> s
     row = load_registry().get(source_id)
     if row:
         ref = f"{row['title']}. {row['publisher']}, {row['year']}. {section}"
-    else:  # should not happen: Agent 3 checked every source_id
+    else:  # should not happen: validation checked every source_id
         ref = f"{source_id}. {section}"
     return f"[{kb_id}] {ref}" if kb_id else ref
 

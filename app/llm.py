@@ -1,4 +1,4 @@
-"""Layer 4: LLM answer generation with the Anthropic Python SDK (Agent 5: Chatbot).
+"""Layer 4: LLM answer generation with the Anthropic Python SDK.
 
 - Model: ``claude-opus-5-5``.
 - API key: read by the SDK from the ``ANTHROPIC_API_KEY`` environment variable.

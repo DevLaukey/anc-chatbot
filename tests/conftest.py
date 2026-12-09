@@ -1,4 +1,4 @@
-"""Shared pytest setup (Agent 6: Testing).
+"""Shared pytest setup.
 
 Every test runs OFFLINE: the Anthropic API key is removed from the environment,
 logging is switched off, and ``app.llm._client`` is replaced by a stub that

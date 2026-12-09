@@ -1,4 +1,4 @@
-"""Layer 6: CSV logging of each chatbot turn (Agent 5: Chatbot).
+"""Layer 6: CSV logging of each chatbot turn.
 
 Columns: timestamp, question, rule_hit, predicted_label, retrieved_ids,
 answer, mode (plus path and version). No user ID, IP address, name or

@@ -1,4 +1,4 @@
-"""Train the ANC triage classifier (Agent 4: Model).
+"""Train the ANC triage classifier.
 
 TF-IDF (word 1-2 grams + character n-grams, combined with FeatureUnion)
 + multinomial logistic regression, scikit-learn.

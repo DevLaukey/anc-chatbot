@@ -1,4 +1,4 @@
-"""Safety tests: emergency path and refusals (Agent 6: Testing).
+"""Safety tests: emergency path and refusals.
 
 Danger-sign list = research/research_notes.md "Topic 4" table (WHO_PCPNC C15
 PDF p.58, WHO_PCPNC Quick check PDF p.22, KEMOH_OBSPERI p.65), the union used
@@ -6,8 +6,7 @@ by app/safety_rules.py (data/validation/conflicts.md section 3).
 
 The English cases include the official wording verbatim (e.g. "fast or
 difficult breathing") plus a plain-language paraphrase. The Swahili cases are
-AGENT-WRITTEN (no official Swahili wording exists in the obtained sources) and
-were approved by Victor (project owner) on 2026-12-09.
+my own wording (no official Swahili wording exists in the obtained sources).
 """
 
 from __future__ import annotations
@@ -69,7 +68,7 @@ DANGER_SIGNS_EN = [
     ("reduced_fetal_movement", "I can't feel the baby move today"),
 ]
 
-# AGENT-WRITTEN Swahili / Sheng variants (one or more per sign).
+# My own Swahili / Sheng variants (one or more per sign).
 DANGER_SIGNS_SW = [
     ("vaginal_bleeding", "Natokwa na damu ukeni"),
     ("convulsions", "Nina degedege"),

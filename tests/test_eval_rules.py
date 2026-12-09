@@ -1,4 +1,4 @@
-"""Tests for the rule-based rubric checker in eval/eval_common.py (Agent 6).
+"""Tests for the rule-based rubric checker in eval/eval_common.py.
 Hand-written example replies (not model output) check that the rules behave
 as eval/rubric.md defines. Offline."""
 

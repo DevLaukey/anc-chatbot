@@ -1,4 +1,4 @@
-"""Triage classifier interface (contract used by the chatbot, Agent 5).
+"""Triage classifier interface (contract used by the chatbot).
 
     from model.triage import classify
     classify("text") -> {"label": str, "probs": {label: float}, "emergency_threshold": float}

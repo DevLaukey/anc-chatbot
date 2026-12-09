@@ -1,4 +1,4 @@
-"""Streamlit web interface (Agent 5: Chatbot).
+"""Streamlit web interface.
 
 Run from the project root:
     streamlit run app/chat_app.py

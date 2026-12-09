@@ -1,7 +1,7 @@
-"""LLM-as-judge scoring on the 5-item rubric (Agent 6: Testing and Evaluation).
+"""LLM-as-judge scoring on the 5-item rubric.
 
     python eval/judge.py --mock                                   # fake judge, dry run, no API
-    python eval/judge.py --live                                   # REAL API calls (Victor approves first)
+    python eval/judge.py --live                                   # REAL API calls (I approve first)
     python eval/judge.py --live --judge-model claude-sonnet-5-5   # choose the judge model
     python eval/judge.py --print-prompt E01 --mode mock           # show one prompt, no API
 
@@ -127,7 +127,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--mock", action="store_true")
-    g.add_argument("--live", action="store_true", help="REAL API calls; only after Victor approves")
+    g.add_argument("--live", action="store_true", help="REAL API calls; only after I approve")
     ap.add_argument("--judge-model", default=DEFAULT_JUDGE_MODEL)
     ap.add_argument("--effort", default="low", choices=["low", "medium", "high"])
     ap.add_argument("--no-fallback", action="store_true", help="do not send the server-side refusal fallback beta")
@@ -148,7 +148,7 @@ def main() -> None:
         print("=== SYSTEM ===\n" + system_prompt() + "\n\n=== USER ===\n" + user_message(row, expected[row["id"]], kb))
         return
     if not (a.mock or a.live):
-        ap.error("choose --mock (dry run) or --live (real API, needs Victor's approval)")
+        ap.error("choose --mock (dry run) or --live (real API, needs my approval)")
 
     mode = "live" if a.live else "mock"
     if mode == "mock":

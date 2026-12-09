@@ -1,5 +1,5 @@
 """Rule-based scorer for the rubric items rules can check, plus judge/rule
-agreement (Agent 6: Testing and Evaluation). Fully offline, no API.
+agreement. Fully offline, no API.
 
     python eval/rule_check.py --mode mock      # eval/dry_run/*_mock.csv
     python eval/rule_check.py --mode live      # eval/results_v*.csv, eval/judge_v*.csv

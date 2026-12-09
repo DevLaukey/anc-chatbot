@@ -1,12 +1,12 @@
-"""Chatbot pipeline (Agent 5: Chatbot).
+"""Chatbot pipeline.
 
     from app.pipeline import answer
     answer("How many ANC visits do I need?", offline=True)
 
-Layers, in the order fixed by the brief (docs/PROJECT_BRIEF.md, Agent 5):
+Layers, in the order fixed by the brief (docs/PROJECT_BRIEF.md):
   1. Rule-based red-flag filter (app/safety_rules.py) -> fixed emergency message,
      no classifier or LLM call.
-  2. Triage classifier (model/triage.py, Agent 4) -> emergency message, or fixed
+  2. Triage classifier (model/triage.py) -> emergency message, or fixed
      refusal for diagnosis_request / medication_dosing / out_of_scope. If the
      classifier errors, fail safe: refusal + referral. A small regex guard
      (safety_rules.is_medication_request) also refuses dose/medicine questions
@@ -18,7 +18,7 @@ Layers, in the order fixed by the brief (docs/PROJECT_BRIEF.md, Agent 5):
      citations and fixed safety footer.
   6. CSV log (app/chat_logging.py).
 
-``version="v1"`` is the naive baseline for evaluation (Agent 6): the question
+``version="v1"`` is the naive baseline for evaluation: the question
 goes straight to the LLM with prompts/system_prompt_v1.txt. No rules, no
 classifier, no retrieval, no footer.
 
@@ -55,7 +55,7 @@ V1_PLACEHOLDER = (
 
 
 def _classify(question: str) -> dict:
-    """Call Agent 4's classifier. Any error -> {'error': reason}."""
+    """Call the triage classifier. Any error -> {'error': reason}."""
     try:
         from model.triage import classify  # imported lazily so a missing model never breaks import
 

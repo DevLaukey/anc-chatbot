@@ -1,4 +1,4 @@
-"""Held-out check for eval/eval_set.csv (Agent 6: Testing and Evaluation).
+"""Held-out check for eval/eval_set.csv.
 
 For every eval question, finds the most similar question in
 data/processed/questions_dataset.csv (which contains train, val and test) using

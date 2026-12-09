@@ -1,4 +1,4 @@
-"""Rough token estimate for the live evaluation (Agent 6). Offline, no API.
+"""Rough token estimate for the live evaluation. Offline, no API.
 
 Builds the exact prompts the live run would send and counts characters / 4
 (a ROUGH rule of thumb, not the real tokenizer). v2 prompts use the entries

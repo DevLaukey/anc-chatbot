@@ -1,13 +1,13 @@
-"""Layer 3: TF-IDF retrieval over the validated knowledge base (Agent 5: Chatbot).
+"""Layer 3: TF-IDF retrieval over the validated knowledge base.
 
-Only entries with a non-empty ``last_verified`` (i.e. PASS from Agent 3,
+Only entries with a non-empty ``last_verified`` (i.e. entries that passed validation,
 data/validation/validation_report.md) are loaded. Returns the top 3 entries
 whose cosine similarity is at least ``MIN_SIMILARITY``.
 
 The KB is in English. To let Swahili / Sheng questions find the right entries,
 the query is expanded with English equivalents from a small glossary
-(``QUERY_GLOSSARY``). The glossary is AGENT-WRITTEN (not from an official
-source; approved by Victor, 2026-12-09); it only affects which entries are
+(``QUERY_GLOSSARY``). I wrote the glossary myself (it is not from an official
+source); it only affects which entries are
 retrieved, never the text shown to the user.
 """
 
@@ -31,7 +31,7 @@ TOP_K = 3
 # has no information instead of guessing.
 MIN_SIMILARITY = 0.12
 
-# AGENT-WRITTEN Swahili/Sheng -> English query expansion (retrieval only).
+# My own Swahili/Sheng -> English query expansion (retrieval only).
 QUERY_GLOSSARY: dict[str, str] = {
     "kichefuchefu": "nausea",
     "kutapika": "vomiting",

@@ -1,8 +1,8 @@
-"""Run the held-out eval set through the chatbot (Agent 6: Testing and Evaluation).
+"""Run the held-out eval set through the chatbot.
 
     python eval/run_eval.py --offline            # v2 only, no LLM, real routing numbers
     python eval/run_eval.py --mock               # v1 + v2 with a deterministic FAKE LLM (dry run)
-    python eval/run_eval.py --live               # REAL Anthropic API calls (needs Victor's approval)
+    python eval/run_eval.py --live               # REAL Anthropic API calls (needs my approval)
 
 Exactly one of --offline / --mock / --live is required. Logging is always off
 (answer(..., log=False)).
@@ -126,7 +126,7 @@ def main() -> None:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--offline", action="store_true", help="no LLM: v2 returns verified KB text")
     g.add_argument("--mock", action="store_true", help="deterministic fake LLM (dry run, no API)")
-    g.add_argument("--live", action="store_true", help="REAL API calls; only after Victor approves")
+    g.add_argument("--live", action="store_true", help="REAL API calls; only after I approve")
     ap.add_argument("--versions", nargs="+", choices=["v1", "v2"], default=None)
     a = ap.parse_args()
     mode = "offline" if a.offline else "mock" if a.mock else "live"

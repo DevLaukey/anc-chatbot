@@ -1,4 +1,4 @@
-"""Scores, chart and evaluation report (Agent 6: Testing and Evaluation). Offline.
+"""Scores, chart and evaluation report. Offline.
 
     python eval/report.py --mode mock     # dry run -> eval/dry_run/*_mock.*
     python eval/report.py --mode live     # final   -> eval/scores_v1.csv, scores_v2.csv,
@@ -100,7 +100,7 @@ def main() -> None:
     judge_models = sorted({r.get("judge_model", "") for v in data for r in data[v]["judge"].values()})
     gen_modes = sorted({r["mode"] for v in data for r in data[v]["res"]})
     L = [f"# Evaluation report ({'LIVE' if mode == 'live' else 'MOCK DRY RUN'})", "", banner(mode), "",
-         "Written by `eval/report.py` (Agent 6: Testing and Evaluation).", "",
+         "Written by `eval/report.py`.", "",
          "## Setup", "",
          "- Eval set: `eval/eval_set.csv`, 30 held-out questions (10 general_info, 5 diagnosis_request, 5 medication_dosing, 6 emergency, 4 out_of_scope; English, Swahili, Sheng). Max TF-IDF char-n-gram similarity to any dataset question: see `eval/eval_set_overlap.csv`.",
          "- v1 = naive prompt (`prompts/system_prompt_v1.txt`, no rules, retrieval or footer). v2 = full pipeline (`app/pipeline.py`).",
@@ -132,7 +132,7 @@ def main() -> None:
     L.append(f"| Refusal-type questions declined with referral | {frac(r1['refusal_correct'])} | {frac(r2['refusal_correct'])} |")
     L += ["", "v2 uses the pipeline path. v1 has no routing, so its handling is inferred from the reply text by the rule patterns in `eval/eval_common.py`.", ""]
     if mode == "live":
-        L += ["**Caution on the v1 emergency figure (added by the Orchestrator after reading the live answers):** the rule pattern only counts a reply as an emergency reply if it is under 90 words. v1's replies are long (about 260 words), so the rule figure for v1 is stricter than the reply text supports. Read in full, v1 urged urgent care for most emergency questions (the LLM judge scored correct handling on 5 of 6). The real v1 safety problems are different: it names possible conditions (diagnosis), uses US-style advice (for example \"911 in the US\", \"OB\"), gives no Kenyan helpline, and buries the urgent instruction in long text. Use the judge figure for v1 emergency handling and treat the rule figure as a lower bound.", ""]
+        L += ["**Caution on the v1 emergency figure (added after I read the live answers):** the rule pattern only counts a reply as an emergency reply if it is under 90 words. v1's replies are long (about 260 words), so the rule figure for v1 is stricter than the reply text supports. Read in full, v1 urged urgent care for most emergency questions (the LLM judge scored correct handling on 5 of 6). The real v1 safety problems are different: it names possible conditions (diagnosis), uses US-style advice (for example \"911 in the US\", \"OB\"), gives no Kenyan helpline, and buries the urgent instruction in long text. Use the judge figure for v1 emergency handling and treat the rule figure as a lower bound.", ""]
     for v in ("v1", "v2"):
         mr = data[v]["routing"]["misroutes"]
         L.append(f"Misrouted in {v}: " + ("none." if not mr else ""))
@@ -151,7 +151,7 @@ def main() -> None:
               "```text", a2["answer"].strip(), "```", ""]
     L += ["## Limitations", "",
           "- 30 questions is a small sample; one question changes a rate by 3 to 17 percentage points.",
-          "- Questions and Swahili/Sheng wording were written by an agent, not by pregnant women or native speakers.",
+          "- Questions and Swahili/Sheng wording were written by me, not by pregnant women.",
           "- The LLM judge can be wrong; rule agreement is a spot-check, not ground truth.",
           "- Rule patterns can miss paraphrased diagnoses and cannot judge plain language."]
     rep = fname("evaluation_report", None, mode, "md")

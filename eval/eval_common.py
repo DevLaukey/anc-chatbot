@@ -1,4 +1,4 @@
-"""Shared helpers for the evaluation scripts (Agent 6: Testing and Evaluation).
+"""Shared helpers for the evaluation scripts.
 
 Paths and file naming, the rubric item names, and the text helpers used by both
 the rule-based checker (eval/rule_check.py) and the report (eval/report.py).
@@ -79,7 +79,7 @@ def force_offline_env() -> None:
     from app import llm
 
     def _blocked():
-        raise RuntimeError("API client blocked: this run is offline/mock (use --live only with Victor's approval)")
+        raise RuntimeError("API client blocked: this run is offline/mock (use --live only after I approve a paid run)")
 
     llm._client = _blocked  # type: ignore[assignment]
 

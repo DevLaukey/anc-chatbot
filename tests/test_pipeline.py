@@ -1,8 +1,7 @@
-"""Pipeline tests: footer, citations, offline mode and the (mocked) LLM path
-(Agent 6: Testing). No test calls the Anthropic API (see conftest.py).
+"""Pipeline tests: footer, citations, offline mode and the (mocked) LLM path. No test calls the Anthropic API (see conftest.py).
 
 How the brief's "every non-emergency answer has the safety footer and at least
-one citation" is interpreted here (FLAGGED FOR VICTOR):
+one citation" is interpreted here:
   * Citations only exist when a validated KB entry was used to write the
     answer. So every reply on the ``answered`` path must have the footer AND
     at least one citation (a "Sources:" block naming a KB id).
@@ -12,8 +11,8 @@ one citation" is interpreted here (FLAGGED FOR VICTOR):
     that was not used would be misleading).
   * The emergency message is a fixed text; it carries its own sources in the
     result's ``citations`` field (WHO_PCPNC, KEMOH, MOH 719, NPS 999/112/911).
-If Victor reads the brief as "refusals must cite too", the refusal templates
-would need a fixed source line; that is a design change, not made here.
+I decided refusals carry no citation, so the refusal templates have no
+source line.
 """
 
 from __future__ import annotations

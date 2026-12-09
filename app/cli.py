@@ -1,4 +1,4 @@
-"""Command-line interface (Agent 5: Chatbot).
+"""Command-line interface.
 
 Run from the project root:
     python -m app.cli "How many antenatal visits do I need?" --offline

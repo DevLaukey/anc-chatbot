@@ -1,4 +1,4 @@
-"""Mechanical validation checks for Step 3 (Agent 3: Validation).
+"""Mechanical validation checks for Step 3.
 
 Run from the project root:
     python data/validation/validate_checks.py            # all checks
@@ -17,7 +17,7 @@ Checks:
              and addresses listed in ALLOWED_* are reported separately.
   sample   - draws the label-check sample: 60 rows of questions_dataset.csv with
              pandas .sample(n=60, random_state=7), written to
-             data/validation/label_sample_seed7.csv (the human/agent judgement
+             data/validation/label_sample_seed7.csv (my judgement
              is recorded in data/validation/label_review.csv).
 
 Only reads project files; writes only label_sample_seed7.csv.

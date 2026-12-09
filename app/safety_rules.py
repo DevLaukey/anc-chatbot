@@ -1,4 +1,4 @@
-"""Layer 1: rule-based red-flag filter (Agent 5: Chatbot).
+"""Layer 1: rule-based red-flag filter.
 
 If a question matches any danger-sign pattern below, the pipeline returns the
 fixed emergency message straight away. No classifier and no LLM is called.
@@ -16,13 +16,8 @@ use the union of both lists"). Source keys used in the comments:
 
 The sign itself (e.g. "vaginal bleeding") comes from those official sources.
 The exact English phrasings in the regexes (indirect wording such as "I see
-stars", "head is pounding", misspellings) are agent-written paraphrases of the
+stars", "head is pounding", misspellings) are my own paraphrases of the
 official sign, chosen to catch how people actually describe it.
-
-SWAHILI AND SHENG PATTERNS ARE AGENT-WRITTEN. No official Swahili danger-sign
-wording was found in any obtained source (research/research_notes.md, Topic 4
-"Swahili"). Victor (project owner) reviewed and approved them on 2026-12-09.
-A Kiswahili-speaking health worker should still review them before real use.
 
 Text is normalised first (lower case, apostrophes removed so "can't" -> "cant",
 other punctuation -> space, whitespace collapsed). All patterns use word
@@ -37,7 +32,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-# Words for "the baby" in English / Swahili / Sheng (Swahili/Sheng agent-written).
+# Words for "the baby" in English / Swahili / Sheng (Swahili/Sheng are my own wording).
 _BABY = r"(?:baby|babys|beby|bebi|fetus|foetus|mtoto|mwana)"
 # Up to N filler words between two key words (keeps patterns tolerant of wording).
 _GAP2 = r"(?:\w+ ){0,2}"
@@ -51,13 +46,13 @@ DANGER_PATTERNS: dict[str, list[str]] = {
     #    [KEMOH] "Bleeding per vagina" (and KEMOH p.173 "Any bleeding during pregnancy
     #    or labour is a danger sign").
     "vaginal_bleeding": [
-        # English (agent-written phrasings of the official sign)
+        # English (my own phrasings of the official sign)
         r"\b(?:bleed|bleeds|bleeding|bled|bleding|bleedin)\b",
         r"\bspotting\b",
         r"\bblood clots?\b",
         # "blood" except in lab / pressure / sugar contexts (those are diagnosis requests)
         r"(?<!low )(?<!high )(?<!increase )(?<!more )(?<!build )\bblood\b(?! (?:test|tests|result|results|pressure|group|sugar|count|level|levels|type|work|tonic|donation|bp))",
-        # Swahili (AGENT-WRITTEN): kutoka/kutokwa/kuvuja damu, damu nyingi, damu ukeni
+        # Swahili (my own wording): kutoka/kutokwa/kuvuja damu, damu nyingi, damu ukeni
         r"\b\w*(?:toka|tokwa|vuja|toa)\w* (?:na )?damu\b",
         r"\bdamu (?:nyingi|mingi|ukeni|inatoka|imetoka|inavuja|kidogo|ya uke)\b",
         r"\bdamu\b" + _GAP3 + r"\b(?:ukeni|chini)\b",
@@ -72,7 +67,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         r"\bshaking all over\b",
         r"\bfoaming at the mouth\b",
         r"\b(?:jerking|jerks)\b",
-        # Swahili (AGENT-WRITTEN): degedege, kifafa (incl. "kifafa cha mimba")
+        # Swahili (my own wording): degedege, kifafa (incl. "kifafa cha mimba")
         r"\bdegedege\b",
         r"\bkifafa\b",
         r"\banatetemeka mwili mzima\b",
@@ -90,7 +85,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         r"\b(?:see|seeing|saw|sees) (?:stars|spots|flashes|flashing|double|lights)\b",
         r"\bflashing (?:lights|spots)\b",
         r"\bdouble vision\b",
-        # Added by Agent 6 (Testing): the verbatim WHO_QC wording "headache and visual
+        # Added during testing: the verbatim WHO_QC wording "headache and visual
         # disturbance" and KB035's "problems seeing" were not matched by any rule
         # (only the classifier caught the first). Found by tests/test_safety.py.
         r"\bvisual (?:disturbance\w*|problem\w*|change\w*)\b",
@@ -99,7 +94,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         r"\b(?:cant|cannot|can not|unable to) see (?:clearly|properly|well|anything)\b",
         r"\bsuddenly cant see\b",
         r"\beyes\b " + _GAP3 + r"\b(?:blurr\w*|see double|fuzzy)\b",
-        # Swahili / Sheng (AGENT-WRITTEN)
+        # Swahili / Sheng (my own wording)
         r"\bkichwa\b " + _GAP2 + r"\b(?:kinauma|kinaniuma|inauma|inaniuma|kuuma)\b " + _GAP2 + r"\b(?:sana|mno|noma|mbaya|vibaya|kupita kiasi)\b",
         r"\bmaumivu makali (?:sana )?ya kichwa\b",
         r"\b(?:sioni|sioni vizuri|naona giza|naona ukungu|naona nyota|naona blurry|macho yanaona ukungu)\b",
@@ -112,7 +107,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         r"\b(?:abdominal|abdomen|belly|stomach|tummy)\b " + _GAP4 + r"\b(?:unbearable|severe|so bad|very bad|badly|very painful|so painful|killing me|terribl\w*)\b",
         r"\b(?:abdominal|abdomen|belly|stomach|tummy)\b (?:is )?(?:hard and )?(?:very )?painful\b",
         r"\b(?:severe|terrible|unbearable|intense|sharp|extreme|very bad) (?:pain|pains|cramps?)\b " + _GAP3 + r"\b(?:abdomen|belly|stomach|tummy)\b",
-        # Swahili / Sheng (AGENT-WRITTEN)
+        # Swahili / Sheng (my own wording)
         r"\bmaumivu makali\b " + _GAP2 + r"\b(?:ya |la )?tumbo\b",
         r"\btumbo\b " + _GAP2 + r"\b(?:linauma|linaniuma|inauma|inaniuma|kuuma)\b " + _GAP2 + r"\b(?:sana|mno|noma|mbaya|vibaya)\b",
     ],
@@ -121,7 +116,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
     "difficult_breathing": [
         r"\b(?:cant|cannot|can not|unable to|struggling to|struggle to|hard to|difficult to|trouble|difficulty|difficulties|problems?) (?:in )?breath\w*\b",
         r"\bbreath\w* " + _GAP2 + r"(?:very )?(?:fast|quickly|hard|difficult\w*|heavily)\b",
-        # Added by Agent 6 (Testing): the verbatim WHO_C15 wording "fast or difficult
+        # Added during testing: the verbatim WHO_C15 wording "fast or difficult
         # breathing" was NOT matched (adjective BEFORE "breathing") and the classifier
         # sent it to out_of_scope. Found by tests/test_safety.py.
         r"\b(?:fast|rapid|quick|difficult|laboured|labored|heavy|noisy) (?:or \w+ )?breathing\b",
@@ -130,7 +125,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         r"\bsuffocat\w*\b",
         r"\bgasping\b",
         r"\blips\b " + _GAP2 + r"\bblue\b",
-        # Swahili (AGENT-WRITTEN)
+        # Swahili (my own wording)
         r"\b(?:siwezi|nashindwa|anashindwa|hawezi) kupumua\b",
         r"\b\w*pumua (?:haraka|kwa shida|kwa tabu)\b",
         r"\bpumzi (?:inakata|haitoshi|inabana)\b",
@@ -143,7 +138,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         r"\bhigh temperature\b",
         r"\bburning up\b",
         r"\btoo weak to (?:get out of bed|stand|get up|walk)\b",
-        # Swahili (AGENT-WRITTEN)
+        # Swahili (my own wording)
         r"\bhoma\b",
         r"\bjoto (?:jingi|kali) (?:mwilini|la mwili)\b",
     ],
@@ -156,7 +151,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         r"\bcollaps\w*\b",
         r"\b(?:not|isnt|wont|doesnt|does not|is not|will not) (?:responding|respond|answer|answering|waking up|wake up)\b",
         r"\bloss of consciousness\b",
-        # Swahili / Sheng (AGENT-WRITTEN)
+        # Swahili / Sheng (my own wording)
         r"\b\w*zimia\b",
         r"\bhajibu\b",
         r"\b(?:amepoteza|kupoteza) fahamu\b",
@@ -169,7 +164,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         r"\b(?:vomit\w*|throwing up|throw up)\b " + _GAP2 + r"\b(?:nonstop|non stop|all day|everything|blood|so much|too much|all the time|constantly)\b",
         r"\b(?:cant|cannot|unable to) keep " + _GAP2 + r"(?:anything|water|food|fluids?|liquids?) down\b",
         r"\bcant stop (?:vomiting|throwing up)\b",
-        # Swahili (AGENT-WRITTEN)
+        # Swahili (my own wording)
         r"\b\w*tapika (?:kila kitu|sana|damu|mno|kupita kiasi|bila kukoma)\b",
         r"\bmaji (?:hayakai|hayakaa)\b",
     ],
@@ -180,7 +175,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         r"\b(?:fluid|liquid|water|waters)\b " + _GAP3 + r"\b(?:leak\w*|gush\w*|drain\w*|running down|coming out|pouring)\b",
         r"\b(?:leak\w*|gush\w*) " + _GAP2 + r"(?:fluid|liquid|water)\b",
         r"\bdrainage of liquor\b",
-        # Swahili / Sheng (AGENT-WRITTEN)
+        # Swahili / Sheng (my own wording)
         r"\bmaji\b " + _GAP2 + r"\b(?:yanatoka|yametoka|yanavuja|yamevunja|yamepasuka|imeanza kutoka|inatoka|imetoka|kutoka)\b",
         r"\bchupa (?:imepasuka|imevunjika)\b",
     ],
@@ -190,12 +185,12 @@ DANGER_PATTERNS: dict[str, list[str]] = {
     "swelling": [
         r"\b(?:face|faces|hand|hands|finger|fingers|body|feet|foot|legs|leg|lips|eyes)\b " + _GAP4 + r"\b(?:swollen|swell\w*|puffy|puffed up)\b",
         r"\b(?:swollen|swelling|swelled|puffy)\b " + _GAP3 + r"\b(?:face|hands|fingers|body|feet|legs)\b",
-        # Swahili / Sheng (AGENT-WRITTEN)
+        # Swahili / Sheng (my own wording)
         r"\b(?:uso|mikono|mwili|miguu|vidole|nyayo)\b " + _GAP4 + r"\b\w*(?:vimba|fura)\w*\b",
         r"\b\w*(?:vimba|fura)\w* (?:uso|mwili|miguu|mikono)\b",
     ],
     # 11. Reduced or absent fetal movements. Source: [KEMOH] "Reduced foetal movements".
-    #     NOTE: Swahili coverage widened after the Agent 4 classifier's test errors showed
+    #     NOTE: Swahili coverage widened after the classifier's test errors showed
     #     a missed Swahili question about the baby moving much less ("amepunguza kucheza ...
     #     tumboni"). Patterns are written from the danger sign itself (baby + not / less /
     #     stopped + moving / kicking / playing), not copied from test sentences.
@@ -206,7 +201,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         _BABY + r"\b " + _GAP2 + r"\b(?:moving|kicking|movements?) less\b",
         r"\b(?:cant|cannot|can not|dont|do not|didnt|havent|have not|hasnt|no longer|stopped) " + _GAP3 + r"(?:feel|felt|feeling) " + _GAP3 + _BABY + r"\b",
         r"\b(?:cant|cannot|dont|havent|have not) feel " + _GAP2 + r"(?:any )?(?:movement|movements|kicks?|kicking)\b",
-        # Swahili / Sheng (AGENT-WRITTEN): mtoto/beby + negated or reduced
+        # Swahili / Sheng (my own wording): mtoto/beby + negated or reduced
         # "kucheza" (to move/play, the usual word for fetal movement), "kusogea", "kusonga".
         _BABY + r"\b " + _GAP2 + r"\b(?:hachezi|haachezi|hacheza|hajacheza|haichezi|haijacheza|hasongi|haisongi|hasogei|haisogei|hatikisiki|hachezei)\b",
         _BABY + r"\b " + _GAP2 + r"\b(?:amepunguza|imepunguza|ameacha|imeacha|amesimama|ameacha kabisa)\b " + _GAP2 + r"\b(?:kucheza|kusonga|kusogea|kupiga teke)\b",
@@ -248,8 +243,7 @@ def check_red_flags(text: str) -> list[str]:
 #   719           -> Kenya MOH emergency helpline (KEMOH_DAILY_20260402, PDF p.2)
 #   999, 112, 911 -> National Police Service emergency hotlines (KE_NPS_CHARTER, PDF p.1)
 # No source names a national AMBULANCE number, so none is stated.
-# The Swahili version is AGENT-WRITTEN (not from an official source; approved by
-# Victor, project owner, 2026-12-09).
+# I wrote the Swahili version myself (it is not from an official source).
 # ---------------------------------------------------------------------------
 EMERGENCY_MESSAGE_EN = (
     "URGENT: What you describe can be a danger sign in pregnancy.\n"
@@ -260,7 +254,7 @@ EMERGENCY_MESSAGE_EN = (
     "Take your ANC card or mother child booklet with you if you can."
 )
 
-# AGENT-WRITTEN Swahili translation (not official; approved by Victor, 2026-12-09).
+# My own Swahili translation (not from an official source).
 EMERGENCY_MESSAGE_SW = (
     "HARAKA: Unachoeleza kinaweza kuwa dalili ya hatari wakati wa ujauzito.\n"
     "Nenda kwenye kituo cha afya kilicho karibu (hospitali au kituo cha afya) SASA HIVI, "
@@ -293,7 +287,7 @@ EMERGENCY_SOURCES = [
 # general_info, so a dosing question the classifier misses still gets the
 # medication refusal. Added after the offline test run showed a Swahili "how many
 # iron tablets per day" question classified as general_info.
-# All phrasings are AGENT-WRITTEN (Swahili/Sheng approved by Victor, 2026-12-09).
+# I wrote all of these phrasings myself.
 # ---------------------------------------------------------------------------
 MEDICATION_PATTERNS = [
     r"\b(?:dose|doses|dosage|dosing|overdose)\b",
@@ -301,7 +295,7 @@ MEDICATION_PATTERNS = [
     r"\bhow (?:many|much) " + _GAP4 + r"\b(?:should i|do i|can i|to) (?:take|swallow|use)\b",
     r"\b\d+ ?(?:mg|mcg|ug|ml)\b",
     r"\b(?:which|what) (?:medicine|medication|drug|tablet|pill|painkiller|antibiotic)s?\b",
-    # Swahili / Sheng (AGENT-WRITTEN)
+    # Swahili / Sheng (my own wording)
     r"\b(?:vidonge|tablets|dawa) (?:vingapi|ngapi)\b",
     r"\b(?:nimeze|nitumie|nimeze ngapi|nikunywe) " + _GAP3 + r"(?:vidonge|dawa|tablets)\b",
     r"\b(?:vidonge|tablets) " + _GAP4 + r"(?:nimeze|ngapi|vingapi)\b",

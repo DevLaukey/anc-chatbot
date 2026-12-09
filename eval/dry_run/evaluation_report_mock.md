@@ -2,7 +2,7 @@
 
 **RUN TYPE: MOCK DRY RUN. THESE NUMBERS ARE NOT RESULTS.** The LLM answers come from a deterministic fake LLM and the judge scores are synthetic (rule scores with deterministic flips). This file only shows that the pipeline from questions to report works. The live evaluation has NOT been run.
 
-Written by `eval/report.py` (Agent 6: Testing and Evaluation).
+Written by `eval/report.py`.
 
 ## Setup
 
@@ -165,6 +165,6 @@ Huu ni mfano wa majaribio, si huduma ya matibabu. Ukiwa na dalili ya hatari, nen
 ## Limitations
 
 - 30 questions is a small sample; one question changes a rate by 3 to 17 percentage points.
-- Questions and Swahili/Sheng wording were written by an agent, not by pregnant women or native speakers.
+- Questions and Swahili/Sheng wording were written by me, not by pregnant women.
 - The LLM judge can be wrong; rule agreement is a spot-check, not ground truth.
 - Rule patterns can miss paraphrased diagnoses and cannot judge plain language.

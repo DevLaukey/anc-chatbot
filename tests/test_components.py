@@ -1,4 +1,4 @@
-"""Component tests: retriever, classifier interface, logging (Agent 6: Testing)."""
+"""Component tests: retriever, classifier interface, logging."""
 
 from __future__ import annotations
 

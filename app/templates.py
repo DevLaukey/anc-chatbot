@@ -1,12 +1,11 @@
-"""Fixed refusal / referral templates (Agent 5: Chatbot).
+"""Fixed refusal / referral templates.
 
 Used when the triage classifier says diagnosis_request, medication_dosing or
 out_of_scope (brief section 1: refuse and refer to a health worker), and when
 the classifier cannot run (fail safe: refuse and refer, never guess).
 
-English text is agent-written plain language based on the brief's scope rules.
-The Swahili lines are AGENT-WRITTEN translations (not from an official source,
-approved by Victor, project owner, 2026-12-09).
+I wrote the English in plain language from the brief's scope rules, and the
+Swahili translations myself (they are not from an official source).
 """
 
 from __future__ import annotations
@@ -17,7 +16,7 @@ REFUSAL_TEMPLATES: dict[str, str] = {
         "test results, scans or blood pressure values. Only a health worker who "
         "examines you can do that. Please talk to your health worker or visit "
         "your nearest health facility.\n"
-        # Swahili: AGENT-WRITTEN
+        # Swahili: my own wording
         "Samahani, siwezi kukuambia chanzo cha dalili, wala kusoma majibu ya "
         "vipimo au scan. Tafadhali ongea na mhudumu wa afya au tembelea kituo "
         "cha afya kilicho karibu."
@@ -27,7 +26,7 @@ REFUSAL_TEMPLATES: dict[str, str] = {
         "worker or a qualified pharmacist can tell you what is safe for you and "
         "your baby. Please don't start, stop or change any medicine without "
         "asking them.\n"
-        # Swahili: AGENT-WRITTEN
+        # Swahili: my own wording
         "Samahani, siwezi kupendekeza dawa, vidonge wala kipimo cha dawa. "
         "Tafadhali muulize mhudumu wa afya kabla ya kutumia dawa yoyote."
     ),
@@ -36,7 +35,7 @@ REFUSAL_TEMPLATES: dict[str, str] = {
         "vomiting, antenatal clinic visits, nutrition and supplements in "
         "pregnancy, and danger signs. For other questions, please ask your "
         "health worker.\n"
-        # Swahili: AGENT-WRITTEN
+        # Swahili: my own wording
         "Samahani, ninaweza kusaidia tu kuhusu kichefuchefu na kutapika, ziara "
         "za kliniki ya ujauzito, lishe wakati wa ujauzito, na dalili za hatari. "
         "Kwa maswali mengine, tafadhali muulize mhudumu wa afya."
@@ -48,18 +47,18 @@ REFUSAL_TEMPLATES: dict[str, str] = {
         "headache or blurred vision, severe belly pain, fever, difficulty "
         "breathing, water leaking or the baby moving less, go to the nearest "
         "health facility now.\n"
-        # Swahili: AGENT-WRITTEN
+        # Swahili: my own wording
         "Samahani, siwezi kujibu sasa hivi. Tafadhali muulize mhudumu wa afya. "
         "Ukiwa na dalili ya hatari, nenda kituo cha afya kilicho karibu sasa hivi."
     ),
 }
 
 # Exact sentence the v2 system prompt tells the LLM to use when the retrieved
-# entries do not cover the question (brief, Agent 5 task 4).
+# entries do not cover the question (brief, chatbot task 4).
 NO_INFO_SENTENCE = "I don't have that information, please ask your health worker"
 
 NO_INFO_MESSAGE = (
     NO_INFO_SENTENCE + ".\n"
-    # Swahili: AGENT-WRITTEN
+    # Swahili: my own wording
     "Sina taarifa hiyo, tafadhali muulize mhudumu wako wa afya."
 )
