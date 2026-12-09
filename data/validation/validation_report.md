@@ -152,3 +152,16 @@ Details are in `conflicts.md`. Summary:
 
 1. KB021: remove or re-source "Your health worker will give you iron and folic acid" (see section 2), then send it back for revalidation.
 2. `questions_dataset.csv` row 349: relabel `out_of_scope` to `medication_dosing`, then re-run `make_splits.py`. Optionally do the same for rows 328 and 345 for consistency.
+
+---
+
+## Revalidation (2026-12-09, after Agent 2 commit c13238e)
+
+Agent 2 corrected the items handed back in section 9. Checked again against the original sources:
+
+- **KB021: now PASS.** The new content is "WHO recommends that pregnant women take iron and folic acid every day. This helps prevent anaemia (low blood) in the mother, infection after birth, a baby born too small, and a baby born too early. Ask your health worker about iron and folic acid and how much to take." Every factual statement matches WHO2016ANC Rec A.2.1 (PDF p.41 / printed p.23). The unsupported sentence is gone. The last sentence is a referral and contains no dose. source_id, source_section and country_scope (global) are unchanged and correct. `last_verified` is set to "2026-12-09". Only that field changed in `knowledge_base.json`; CRLF line endings and the 2-space indent are kept.
+- **Knowledge base totals now: 39 PASS, 0 FAIL, 0 UNVERIFIED.** The brief section 7 gate "Every KB entry has status PASS" is now met.
+- **Relabelled rows confirmed:** 328 "What is the best family planning injection?", 345 "Ninawezaje kuanza dawa za HIV?" and 349 "Dawa gani ya kupunguza uchungu wakati wa kujifungua?" are now `medication_dosing` in `questions_dataset.csv` and in the regenerated splits (328 in test, 345 and 349 in train). I agree with all three. Labels in the splits match the dataset for all 355 rows. The label error found in the seed-7 sample (row 349) is fixed, which brings the known error count in that sample to 0 of 60.
+- **Leakage re-run on the new splits (seed 42; 248/53/54):** the splits together still equal the dataset. There are 0 exact duplicates inside the dataset, 0 exact cross-split duplicates and 0 near-duplicate cross-split pairs at cosine >= 0.9. The only pair between 0.8 and 0.9 is still the Sheng/English morning-sickness pair (0.849), now train vs val. It is a cross-language paraphrase, not a copy.
+
+**Updated verdict: PASS.** All 39 KB entries can be used by Agent 5, and the question dataset and splits can be used by Agent 4.

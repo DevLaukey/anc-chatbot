@@ -55,3 +55,10 @@ Every step taken to build this prototype, in order. Each entry says what was don
 - **What:** Fixed the items Agent 3 sent back. KB021: removed the sentence "Your health worker will give you iron and folic acid", which is not in the cited WHO section, and replaced it with "Ask your health worker about iron and folic acid and how much to take." Question dataset: rows 349, 328 and 345 relabelled from `out_of_scope` to `medication_dosing` (each asks about a medicine). Re-ran `make_splits.py` (seed 42): still 248 / 53 / 54 rows, no leakage. Updated label counts in `data/processed/README.md`.
 - **Why:** The brief sends failed entries back to Agent 2 for correction and then revalidation. Nothing may enter the KB unless it is supported by its source.
 - **Files changed:** `data/processed/knowledge_base.json` (KB021 content only), `data/processed/questions_dataset.csv`, `train.csv`, `val.csv`, `test.csv`, `data/processed/README.md`.
+- **Revalidation (Agent 3, 2026-12-09):**
+  - KB021 checked again against WHO 2016 Rec A.2.1 (PDF p.41). It now matches the source and contains no dose: **PASS**, with `last_verified` set to 2026-12-09.
+  - The knowledge base now has **39 PASS, 0 FAIL, 0 UNVERIFIED**.
+  - I confirmed the three relabelled questions (rows 328, 345, 349) are now `medication_dosing` in the dataset and in the new splits, and I agree with them.
+  - The duplicate check on the new train/val/test files found no leakage (0 exact, 0 near-duplicates at similarity 0.9 or above).
+  - Verdict: **PASS**. The data is cleared for Agents 4 and 5.
+  - Files changed: `data/processed/knowledge_base.json` (KB021 `last_verified` only), `data/validation/kb_validation.csv`, `data/validation/validation_report.md` (new "Revalidation" section), `docs/STEPS.md`.
