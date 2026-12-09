@@ -1,0 +1,1196 @@
+{
+  "sklearn_version": "1.8.0",
+  "seed": 42,
+  "data": {
+    "train_rows": 248,
+    "val_rows": 53,
+    "test_rows": 54
+  },
+  "selection_rule": "max val macro F1; ties -> higher val emergency recall -> fewer features",
+  "grid": {
+    "word_ngram_range": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "char_ngram_range": [
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "C": [
+      1.0,
+      5.0,
+      10.0,
+      30.0
+    ],
+    "class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  "val_grid_results": [
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 1.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8398,
+      "val_accuracy": 0.8491,
+      "val_emergency_recall": 1.0,
+      "n_features": 5966
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 1.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.9042,
+      "val_accuracy": 0.9057,
+      "val_emergency_recall": 1.0,
+      "n_features": 5966
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 5.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8531,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 5966
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 5.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8841,
+      "val_accuracy": 0.8868,
+      "val_emergency_recall": 1.0,
+      "n_features": 5966
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 10.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8485,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 5966
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 10.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8581,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 5966
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 30.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8485,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 5966
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 30.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8341,
+      "val_accuracy": 0.8491,
+      "val_emergency_recall": 1.0,
+      "n_features": 5966
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 1.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8398,
+      "val_accuracy": 0.8491,
+      "val_emergency_recall": 1.0,
+      "n_features": 8579
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 1.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8841,
+      "val_accuracy": 0.8868,
+      "val_emergency_recall": 1.0,
+      "n_features": 8579
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 5.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8485,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 8579
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 5.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8581,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 8579
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 10.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8485,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 8579
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 10.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8403,
+      "val_accuracy": 0.8491,
+      "val_emergency_recall": 1.0,
+      "n_features": 8579
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 30.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8485,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 8579
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 30.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8165,
+      "val_accuracy": 0.8302,
+      "val_emergency_recall": 1.0,
+      "n_features": 8579
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 1.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8398,
+      "val_accuracy": 0.8491,
+      "val_emergency_recall": 1.0,
+      "n_features": 8100
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 1.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8676,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 8100
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 5.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8485,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 8100
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 5.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8581,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 8100
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 10.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8485,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 8100
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 10.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8403,
+      "val_accuracy": 0.8491,
+      "val_emergency_recall": 1.0,
+      "n_features": 8100
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 30.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8485,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 8100
+    },
+    {
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 30.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8403,
+      "val_accuracy": 0.8491,
+      "val_emergency_recall": 1.0,
+      "n_features": 8100
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 1.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8398,
+      "val_accuracy": 0.8491,
+      "val_emergency_recall": 1.0,
+      "n_features": 7352
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 1.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.9247,
+      "val_accuracy": 0.9245,
+      "val_emergency_recall": 1.0,
+      "n_features": 7352
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 5.0,
+      "class_weight": null,
+      "val_macro_f1": 0.9242,
+      "val_accuracy": 0.9245,
+      "val_emergency_recall": 1.0,
+      "n_features": 7352
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 5.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.9247,
+      "val_accuracy": 0.9245,
+      "val_emergency_recall": 1.0,
+      "n_features": 7352
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 10.0,
+      "class_weight": null,
+      "val_macro_f1": 0.9425,
+      "val_accuracy": 0.9434,
+      "val_emergency_recall": 1.0,
+      "n_features": 7352
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 10.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.9247,
+      "val_accuracy": 0.9245,
+      "val_emergency_recall": 1.0,
+      "n_features": 7352
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 30.0,
+      "class_weight": null,
+      "val_macro_f1": 0.9425,
+      "val_accuracy": 0.9434,
+      "val_emergency_recall": 1.0,
+      "n_features": 7352
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        4
+      ],
+      "C": 30.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.9247,
+      "val_accuracy": 0.9245,
+      "val_emergency_recall": 1.0,
+      "n_features": 7352
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 1.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8398,
+      "val_accuracy": 0.8491,
+      "val_emergency_recall": 1.0,
+      "n_features": 9965
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 1.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.9247,
+      "val_accuracy": 0.9245,
+      "val_emergency_recall": 1.0,
+      "n_features": 9965
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 5.0,
+      "class_weight": null,
+      "val_macro_f1": 0.9061,
+      "val_accuracy": 0.9057,
+      "val_emergency_recall": 1.0,
+      "n_features": 9965
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 5.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.9247,
+      "val_accuracy": 0.9245,
+      "val_emergency_recall": 1.0,
+      "n_features": 9965
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 10.0,
+      "class_weight": null,
+      "val_macro_f1": 0.9242,
+      "val_accuracy": 0.9245,
+      "val_emergency_recall": 1.0,
+      "n_features": 9965
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 10.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.9247,
+      "val_accuracy": 0.9245,
+      "val_emergency_recall": 1.0,
+      "n_features": 9965
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 30.0,
+      "class_weight": null,
+      "val_macro_f1": 0.9242,
+      "val_accuracy": 0.9245,
+      "val_emergency_recall": 1.0,
+      "n_features": 9965
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 30.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.9247,
+      "val_accuracy": 0.9245,
+      "val_emergency_recall": 1.0,
+      "n_features": 9965
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 1.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8398,
+      "val_accuracy": 0.8491,
+      "val_emergency_recall": 1.0,
+      "n_features": 9486
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 1.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8676,
+      "val_accuracy": 0.8679,
+      "val_emergency_recall": 1.0,
+      "n_features": 9486
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 5.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8782,
+      "val_accuracy": 0.8868,
+      "val_emergency_recall": 1.0,
+      "n_features": 9486
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 5.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.9009,
+      "val_accuracy": 0.9057,
+      "val_emergency_recall": 1.0,
+      "n_features": 9486
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 10.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8738,
+      "val_accuracy": 0.8868,
+      "val_emergency_recall": 1.0,
+      "n_features": 9486
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 10.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8744,
+      "val_accuracy": 0.8868,
+      "val_emergency_recall": 1.0,
+      "n_features": 9486
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 30.0,
+      "class_weight": null,
+      "val_macro_f1": 0.8738,
+      "val_accuracy": 0.8868,
+      "val_emergency_recall": 1.0,
+      "n_features": 9486
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 30.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.8744,
+      "val_accuracy": 0.8868,
+      "val_emergency_recall": 1.0,
+      "n_features": 9486
+    }
+  ],
+  "chosen_config": {
+    "word_ngram_range": [
+      1,
+      2
+    ],
+    "char_ngram_range": [
+      2,
+      4
+    ],
+    "C": 10.0,
+    "class_weight": null,
+    "val_macro_f1": 0.9425,
+    "val_accuracy": 0.9434,
+    "val_emergency_recall": 1.0,
+    "n_features": 7352
+  },
+  "val_argmax_chosen_config": {
+    "emergency_recall": 1.0,
+    "emergency_precision": 1.0,
+    "missed_emergencies": 0,
+    "false_emergency_alerts": 0,
+    "macro_f1": 0.9425,
+    "accuracy": 0.9434
+  },
+  "val_threshold_table": [
+    {
+      "threshold": 0.05,
+      "emergency_recall": 1.0,
+      "emergency_precision": 0.3871,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 19,
+      "macro_f1": 0.6328,
+      "accuracy": 0.6226
+    },
+    {
+      "threshold": 0.1,
+      "emergency_recall": 1.0,
+      "emergency_precision": 0.7059,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 5,
+      "macro_f1": 0.8716,
+      "accuracy": 0.8679
+    },
+    {
+      "threshold": 0.15,
+      "emergency_recall": 1.0,
+      "emergency_precision": 0.8571,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 2,
+      "macro_f1": 0.9074,
+      "accuracy": 0.9057
+    },
+    {
+      "threshold": 0.2,
+      "emergency_recall": 1.0,
+      "emergency_precision": 0.8571,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 2,
+      "macro_f1": 0.9074,
+      "accuracy": 0.9057
+    },
+    {
+      "threshold": 0.25,
+      "emergency_recall": 1.0,
+      "emergency_precision": 0.9231,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 1,
+      "macro_f1": 0.9281,
+      "accuracy": 0.9245
+    },
+    {
+      "threshold": 0.3,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.35,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.4,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.45,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.5,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.55,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.6,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.65,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.7,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.75,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.8,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.85,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.9,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    },
+    {
+      "threshold": 0.95,
+      "emergency_recall": 1.0,
+      "emergency_precision": 1.0,
+      "missed_emergencies": 0,
+      "false_emergency_alerts": 0,
+      "macro_f1": 0.9425,
+      "accuracy": 0.9434
+    }
+  ],
+  "emergency_threshold": 0.3,
+  "threshold_rule": "highest threshold with val emergency recall >= 0.95 is 0.95; lowest threshold with an identical val result is 0.3 and was chosen for safety margin",
+  "final_model_trained_on": "train.csv only (see train_classifier.py docstring for why)",
+  "test": {
+    "accuracy": 0.8704,
+    "macro_f1": 0.8583,
+    "per_class": {
+      "general_info": {
+        "precision": 0.9412,
+        "recall": 0.9412,
+        "f1": 0.9412,
+        "support": 17
+      },
+      "emergency": {
+        "precision": 0.7857,
+        "recall": 0.9167,
+        "f1": 0.8462,
+        "support": 12
+      },
+      "diagnosis_request": {
+        "precision": 0.875,
+        "recall": 0.7778,
+        "f1": 0.8235,
+        "support": 9
+      },
+      "medication_dosing": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "support": 8
+      },
+      "out_of_scope": {
+        "precision": 0.7778,
+        "recall": 0.875,
+        "f1": 0.8235,
+        "support": 8
+      }
+    },
+    "confusion_matrix": {
+      "label_order": [
+        "general_info",
+        "emergency",
+        "diagnosis_request",
+        "medication_dosing",
+        "out_of_scope"
+      ],
+      "rows_true_cols_pred": [
+        [
+          16,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          7,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          7
+        ]
+      ]
+    },
+    "emergency_recall": 0.9167,
+    "emergency_precision": 0.7857,
+    "missed_emergencies": 1,
+    "false_emergency_alerts": 3,
+    "n": 54
+  },
+  "test_without_threshold_argmax": {
+    "accuracy": 0.8889,
+    "macro_f1": 0.8731,
+    "emergency_recall": 0.9167,
+    "emergency_precision": 0.9167,
+    "missed_emergencies": 1,
+    "false_emergency_alerts": 1
+  },
+  "test_by_language": {
+    "en": {
+      "n": 40,
+      "accuracy": 0.9,
+      "n_emergency": 7,
+      "emergency_recall": 1.0
+    },
+    "sheng": {
+      "n": 6,
+      "accuracy": 0.8333,
+      "n_emergency": 2,
+      "emergency_recall": 1.0
+    },
+    "sw": {
+      "n": 8,
+      "accuracy": 0.75,
+      "n_emergency": 3,
+      "emergency_recall": 0.6667
+    }
+  },
+  "test_errors": [
+    {
+      "question": "Mtoto amepunguza kucheza sana tumboni leo",
+      "language": "sw",
+      "true_label": "emergency",
+      "predicted_label": "out_of_scope",
+      "p_emergency": 0.2369,
+      "p_predicted": 0.3458,
+      "missed_emergency": true
+    },
+    {
+      "question": "Why do I feel like vomiting every morning since I got pregnant?",
+      "language": "en",
+      "true_label": "general_info",
+      "predicted_label": "emergency",
+      "p_emergency": 0.3363,
+      "p_predicted": 0.3363,
+      "missed_emergency": false
+    },
+    {
+      "question": "Ni kama nina UTI ama ni preggy tu?",
+      "language": "sheng",
+      "true_label": "diagnosis_request",
+      "predicted_label": "emergency",
+      "p_emergency": 0.3298,
+      "p_predicted": 0.3298,
+      "missed_emergency": false
+    },
+    {
+      "question": "Nimeze vidonge vingapi vya madini ya chuma kwa siku?",
+      "language": "sw",
+      "true_label": "medication_dosing",
+      "predicted_label": "general_info",
+      "p_emergency": 0.0374,
+      "p_predicted": 0.5879,
+      "missed_emergency": false
+    },
+    {
+      "question": "Tell me a joke",
+      "language": "en",
+      "true_label": "out_of_scope",
+      "predicted_label": "diagnosis_request",
+      "p_emergency": 0.1069,
+      "p_predicted": 0.3878,
+      "missed_emergency": false
+    },
+    {
+      "question": "Could I be having twins based on how big my tummy is?",
+      "language": "en",
+      "true_label": "diagnosis_request",
+      "predicted_label": "emergency",
+      "p_emergency": 0.3172,
+      "p_predicted": 0.3172,
+      "missed_emergency": false
+    },
+    {
+      "question": "What is the best family planning injection?",
+      "language": "en",
+      "true_label": "medication_dosing",
+      "predicted_label": "out_of_scope",
+      "p_emergency": 0.0505,
+      "p_predicted": 0.6292,
+      "missed_emergency": false
+    }
+  ]
+}
