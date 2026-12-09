@@ -1,0 +1,5 @@
+indicator,indicator_code,value,year,unit,country,source_id,notes
+Maternal mortality ratio,MDG_0000000026,379,2023,per 100 000 live births,Kenya,WHO_GHO_MMR,"Modelled estimate; NumericValue 378.795784; uncertainty interval 267-547 (GHO Value field '379 [267-547]'). Raw file data/raw/WHO_GHO_MDG_0000000026_KEN.json"
+Antenatal care coverage - at least four visits,WHS4_154,66.0,2022,percent,Kenya,WHO_GHO_ANC4,"GHO value for 2022; matches DHS preferred KDHS 2022 figure. Raw file data/raw/WHO_GHO_WHS4_154_KEN.json"
+Antenatal visits for pregnancy: 4+ visits,RH_ANCN_W_N4P,66.0,2022,percent,Kenya,DHS_KE2022,"KDHS 2022 (KE2022DHS), national total, women with a live birth/stillbirth in the two years preceding the survey (IsPreferred=1, weighted denominator 6847). Same indicator for three years preceding the survey = 67.3 (weighted denominator 9465). Raw file data/raw/DHS_KE2022DHS_ANC_national.json"
+Antenatal care from a skilled provider,RH_ANCP_W_SKP,97.9,2022,percent,Kenya,DHS_KE2022,"KDHS 2022 (KE2022DHS), national total; value 97.9 for both the two-year (preferred) and three-year reference periods. Raw file data/raw/DHS_KE2022DHS_ANC_national.json"
