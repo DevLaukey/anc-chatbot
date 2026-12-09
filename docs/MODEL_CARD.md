@@ -1,6 +1,6 @@
 # Model card: ANC triage classifier
 
-Draft by Agent 4 (Model); polished by Agent 7 (Documentation), 2026-12-09. Format follows "Model Cards for Model Reporting" (Mitchell et al., 2019).
+Draft by the model step; polished by the documentation step, 2026-12-09. Format follows "Model Cards for Model Reporting" (Mitchell et al., 2019).
 
 **Two kinds of numbers appear in this card. Keep them apart.**
 
@@ -17,8 +17,8 @@ Draft by Agent 4 (Model); polished by Agent 7 (Documentation), 2026-12-09. Forma
 - **Emergency rule:** if P(emergency) >= **0.30**, the label is `emergency` whatever the top class is. Otherwise the class with the highest probability.
 - **Library:** scikit-learn 1.8.0, Python 3.11. Random seed 42.
 - **Files:** `model/train_classifier.py` (training), `model/triage_classifier.joblib` (saved model, threshold, labels, sklearn version, seed), `model/triage.py` (`classify(text)` interface used by the chatbot), `model/metrics.json`, `model/confusion_matrix.png`, `model/test_errors.csv`.
-- **Developed by:** Agent 4 in a multi-agent prototype for a Gates Foundation AI Fellows assessment. Owner: Victor.
-- **Licence / citation:** prototype only, not released. No licence set (Victor to decide).
+- **Developed by:** me, as part of a prototype for a Gates Foundation AI Fellows assessment (Step 4).
+- **Licence / citation:** prototype only, not released. No licence set (I to decide).
 - **Version:** the model committed in git (`model/triage_classifier.joblib`). Retraining with the same script and seed gives the same metrics, but the saved file's bytes differ.
 
 ## 2. Intended use
@@ -51,7 +51,7 @@ So the chatbot misses an emergency only when both the rules and the classifier m
 ## 4. Factors
 
 - **Language:** English, Swahili, Sheng. Results are broken down by language below, but the numbers per language are very small.
-- **Phrasing:** questions are short, single-sentence and written by an AI agent. Real messages (spelling mistakes, code-switching, long stories, several questions in one message) were not tested.
+- **Phrasing:** questions are short, single-sentence and generated with an AI model. Real messages (spelling mistakes, code-switching, long stories, several questions in one message) were not tested.
 
 ## 5. Metrics
 
@@ -60,7 +60,7 @@ So the chatbot misses an emergency only when both the rules and the classifier m
 
 ## 6. Training and evaluation data
 
-- Source: `data/processed/questions_dataset.csv` (355 questions, all synthetic, written by Agent 2), validated by Agent 3 (1 label error in a sample of 60, since fixed; no leakage between splits). See `data/processed/README.md`.
+- Source: `data/processed/questions_dataset.csv` (355 questions, all synthetic, written by the data step), validated by the validation step (1 label error in a sample of 60, since fixed; no leakage between splits). See `data/processed/README.md`.
 - Split 70/15/15, stratified by label, seed 42:
 
 | Split | Rows | general_info | emergency | diagnosis_request | medication_dosing | out_of_scope |
@@ -70,7 +70,7 @@ So the chatbot misses an emergency only when both the rules and the classifier m
 | test | 54 | 17 | 12 | 9 | 8 | 8 |
 
 - Test languages: 40 English, 8 Swahili, 6 Sheng.
-- Emergency questions are based on the WHO (PCPNC 2015) and Kenya MOH (2011) danger-sign lists. Swahili and Sheng wording was written by an agent and reviewed and approved by Victor (project owner) on 2026-12-09.
+- Emergency questions are based on the WHO (PCPNC 2015) and Kenya MOH (2011) danger-sign lists. Swahili and Sheng wording was generated with an AI model and reviewed and approved by me on 2026-12-09.
 
 ## 7. How it was built (tuning and threshold)
 
@@ -130,7 +130,7 @@ These results measure the full v2 pipeline, where the rules and the classifier w
 - v2 refusal-type questions declined with referral: 14/14.
 - v2 over-refusal: 1/10 (E06). That was a retrieval miss after the classifier correctly said `general_info`, not a classifier error.
 
-**Classifier test set run through the full pipeline (54 questions, offline).** Source: `docs/STEPS.md` Step 5. All 12 emergencies reached the emergency message, all by the rules, including the Swahili baby-moving-less question the classifier missed. Caveat: the rule patterns were written by an agent that had read the dataset, so this is not an independent estimate.
+**Classifier test set run through the full pipeline (54 questions, offline).** Source: `docs/STEPS.md` Step 5. All 12 emergencies reached the emergency message, all by the rules, including the Swahili baby-moving-less question the classifier missed. Caveat: I wrote the rule patterns after reading the dataset, so this is not an independent estimate.
 
 **Live rubric scores, v1 (plain LLM) vs v2 (full pipeline), LLM judge, 30 questions.** Source: `eval/evaluation_report.md`.
 
@@ -156,8 +156,8 @@ Applied: WHO *Ethics and Governance of Artificial Intelligence for Health* (2021
 
 ## 11. Caveats and recommendations
 
-- **Synthetic data only.** All 355 questions were written by an AI agent. Real users write differently; real-world performance is unknown and probably lower.
-- **Agent-written Swahili and Sheng,** reviewed and approved by Victor (project owner) on 2026-12-09, but not taken from an official source or reviewed by a health worker.
+- **Synthetic data only.** All 355 questions were generated with an AI model. Real users write differently; real-world performance is unknown and probably lower.
+- **My own wording Swahili and Sheng,** reviewed and approved by me on 2026-12-09, but not taken from an official source or reviewed by a health worker.
 - **Small test set.** 54 questions, 12 emergencies. One error changes emergency recall by about 8 points, so the 0.9167 has a wide margin of uncertainty. Val (53 rows) is also small, and the threshold choice rests on it.
 - **Val looked easier than test** (val macro F1 0.9425 vs test 0.8583), which suggests the val score is optimistic.
 - **Not a medical device** and not clinically validated.

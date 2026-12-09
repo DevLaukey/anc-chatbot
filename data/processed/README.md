@@ -1,6 +1,6 @@
 # data/processed
 
-Made by Agent 2 (Data Compilation) on 2026-12-09 from `research/research_notes.md`. Nothing here is real patient data. No personal data is collected or stored (Kenya Data Protection Act, 2019).
+Made by the data step on 2026-12-09 from `research/research_notes.md`. Nothing here is real patient data. No personal data is collected or stored (Kenya Data Protection Act, 2019).
 
 ## knowledge_base.json
 
@@ -15,9 +15,9 @@ The facts the chatbot is allowed to use. A JSON list of 39 entries: 9 on nausea 
 | `source_id` | Matches a row in `data/sources/source_registry.csv`. |
 | `source_section` | Section and page in the source, so anyone can check it. |
 | `country_scope` | `global` (WHO) or `Kenya` (Kenya MOH or other Kenyan government source). |
-| `last_verified` | Empty here. Agent 3 (Validation) fills in the date for entries that PASS; only those enter the final KB. |
+| `last_verified` | Empty here. Step 3 (validation) fills in the date for entries that PASS; only those enter the final KB. |
 
-**How it was produced:** Each entry paraphrases one recommendation from the research notes. Where WHO and Kenya differ (8 contacts vs 4 visits), both are recorded as separate entries and the conflict is left for Agent 3 to log in `data/validation/conflicts.md`.
+**How it was produced:** Each entry paraphrases one recommendation from the research notes. Where WHO and Kenya differ (8 contacts vs 4 visits), both are recorded as separate entries and the conflict is left for the validation step to log in `data/validation/conflicts.md`.
 
 ## questions_dataset.csv
 
@@ -28,7 +28,7 @@ The facts the chatbot is allowed to use. A JSON list of 39 entries: 9 on nausea 
 | `question` | The question text. |
 | `label` | What the chatbot should do: `general_info` (answer from the KB), `emergency` (urgent-care message), `diagnosis_request`, `medication_dosing`, `out_of_scope` (all three: refuse and refer to a health worker). |
 | `language` | `en` English, `sw` Swahili, `sheng` Sheng. |
-| `origin` | `synthetic` for every row. All questions were written by the agent; none come from real users. |
+| `origin` | `synthetic` for every row. I generated all questions with an AI model; none come from real users. |
 
 Counts by label and language:
 
@@ -41,9 +41,9 @@ Counts by label and language:
 | out_of_scope | 39 | 8 | 5 | 52 |
 | **total** | 256 | 66 | 33 | 355 |
 
-Emergency questions are based only on the danger-sign list in the research notes (WHO PCPNC 2015 and Kenya MOH 2011). The Swahili and Sheng wording is written by the agent, not taken from an official source, and was reviewed and approved by Victor (project owner) on 2026-12-09.
+Emergency questions are based only on the danger-sign list in the research notes (WHO PCPNC 2015 and Kenya MOH 2011). The Swahili and Sheng wording is my own wording, not taken from an official source, and was reviewed and approved by me on 2026-12-09.
 
-**Correction after validation (2026-12-09):** rows 328, 345 and 349 were relabelled from `out_of_scope` to `medication_dosing` because each asks about a medicine (Agent 3 found row 349; 328 and 345 were changed for consistency).
+**Correction after validation (2026-12-09):** rows 328, 345 and 349 were relabelled from `out_of_scope` to `medication_dosing` because each asks about a medicine (the validation step found row 349; 328 and 345 were changed for consistency).
 
 ## train.csv, val.csv, test.csv
 

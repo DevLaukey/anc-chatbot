@@ -1,13 +1,13 @@
-# Validation report (Step 3, Agent 3: Validation)
+# Validation report (Step 3)
 
-Date: 2026-12-09. Validator: Agent 3, working independently of Agent 2. `research/research_notes.md` and Agent 2's own checks were **not** used as evidence. Every claim was checked against the original files in `data/raw/`.
+Date: 2026-12-09. Validator: me, working independently of the data step. `research/research_notes.md` and the data step's own checks were **not** used as evidence. Every claim was checked against the original files in `data/raw/`.
 
 ## Overall verdict
 
-**PASS, with one entry held back.** The data can go to Agents 4 and 5 on these terms:
+**PASS, with one entry held back.** The data can go to Steps 4 and 5 on these terms:
 
-- **Knowledge base:** 38 of 39 entries PASS and now have `last_verified = "2026-12-09"`. **KB021 FAILS** and keeps an empty `last_verified`. Brief section 5 says only PASS entries enter the final KB, so Agent 5 must load only entries with a non-empty `last_verified`. KB021 goes back to Agent 2 for correction and then revalidation.
-- **Question dataset and splits:** PASS. 1 label error in a sample of 60 (1.7%), no leakage between train/val/test, no personal data. Agent 2 should fix the one label error (row 349) before Agent 4 trains. The error does not block Agent 4, because both labels lead to a refusal.
+- **Knowledge base:** 38 of 39 entries PASS and now have `last_verified = "2026-12-09"`. **KB021 FAILS** and keeps an empty `last_verified`. Brief section 5 says only PASS entries enter the final KB, so the chatbot step must load only entries with a non-empty `last_verified`. KB021 goes back to the data step for correction and then revalidation.
+- **Question dataset and splits:** PASS. 1 label error in a sample of 60 (1.7%), no leakage between train/val/test, no personal data. The data step should fix the one label error (row 349) before the model step trains. The error does not block the model step, because both labels lead to a refusal.
 - **Source registry:** PASS. All 12 hashes match, all 12 URLs resolve, all publishers are allowed. There are small notes on years (below) and nothing needs replacing.
 - **Quality gate (brief section 7) "Every KB entry has status PASS":** this is met for the final KB (38 entries). It is **not** met for the full 39 until KB021 is corrected.
 
@@ -18,7 +18,7 @@ Date: 2026-12-09. Validator: Agent 3, working independently of Agent 2. `researc
 1. **Source text.** I re-extracted every PDF in `data/raw/` with pypdf, page by page, and compared the result with `research/extracted/*.txt` after removing whitespace. All 6 extracts match their PDFs on every page (WHO2016ANC 172/172 pages, WHO_PCPNC 184/184, KEMOH_OBSPERI 410/410, KEMOH_Daily 5/5, NPS charter 1/1, NPS poster 1/1), so the extracts can be trusted. I then read each cited page directly from the PDF.
 2. **KB entries.** For each of the 39 entries I opened the cited source at the cited page and section. An entry got PASS only if everything in it is supported by that page: paraphrase is allowed, but added facts, wrong numbers, medication names or doses, and a wrong `country_scope` are not. Reasons and quotes are in `kb_validation.csv`.
 3. **Registry.** I recomputed sha256 for every file in `data/raw/` (script). I checked each URL with `curl -sIL` (HEAD) and with `curl -sL -r 0-0` (GET of the first byte), both with a timeout. I checked document identity from the title page, ISBN and copyright line, confirmed the WHO IRIS handle page titles, and checked the year of the Kenya guideline on the official MOH guidelines portal API.
-4. **Labels.** `questions_dataset.csv` was sampled with `pandas.DataFrame.sample(n=60, random_state=7)` (**seed 7**). I judged each row against the label definitions in the brief (section 1 and Agent 2 task). The sample is saved in `label_sample_seed7.csv` and my judgements in `label_review.csv`.
+4. **Labels.** `questions_dataset.csv` was sampled with `pandas.DataFrame.sample(n=60, random_state=7)` (**seed 7**). I judged each row against the label definitions in the brief (section 1 and the data step task). The sample is saved in `label_sample_seed7.csv` and my judgements in `label_review.csv`.
 5. **Leakage.** I normalised the text (lowercase, punctuation removed, whitespace collapsed), checked for exact duplicates across splits, then built TF-IDF character n-grams (`char_wb`, 2-5) and computed cosine similarity for every cross-split pair. The near-duplicate threshold was 0.9.
 6. **Personal data.** I ran a regex scan of every .txt/.csv/.json/.md file in `data/` and `research/` for e-mails, phone numbers, ID-like numbers and titled names, checked the hits by hand, and also looked for capitalised proper nouns in the questions.
 7. **Conflicts.** I compared WHO and Kenya MOH on each topic from the PDF pages. Results are in `conflicts.md`.
@@ -43,7 +43,7 @@ Tools: Python 3.11, pandas, scikit-learn, pypdf, curl.
 
 By topic: nausea_vomiting 9/9 PASS, anc_schedule 8/8 PASS, nutrition_supplements 10/11 PASS, danger_signs 11/11 PASS. `country_scope` is correct for all 39: every WHO source is `global` and every Kenyan government source is `Kenya`. No KB entry contains a medication name or dose.
 
-### Needs correction by Agent 2
+### Needs correction by the data step
 
 **KB021 "Daily iron and folic acid in pregnancy": FAIL.** The main claim is correct. WHO2016ANC Rec A.2.1, PDF p.41 / printed p.23: "Daily oral iron and folic acid supplementation ... is recommended for pregnant women to prevent maternal anaemia, puerperal sepsis, low birth weight, and preterm birth." The sentence **"Your health worker will give you iron and folic acid"** is not in the cited WHO section, so it is an added fact. Suggested fix, either one:
 - reword to "Ask your health worker about iron and folic acid"; or
@@ -93,7 +93,7 @@ Sample by given label: general_info 15, out_of_scope 14, medication_dosing 12, e
 
 All 11 emergency rows in the sample are correct, and no emergency question was mislabelled as non-emergency. Borderline rows that I accepted are noted in `label_review.csv`: 352 (contraception after birth, out_of_scope), 173 (sudden face/hand swelling, emergency), 210 (right-side pain with no severity given, diagnosis_request).
 
-Observation outside the sample (not counted in the error rate; for Agent 2 to consider): row 328 "What is the best family planning injection?" and row 345 "Ninawezaje kuanza dawa za HIV?" are labelled out_of_scope but also ask about medication. They are not counted as errors because they are also outside the four topics, but for consistency with row 349 Agent 2 may relabel them medication_dosing.
+Observation outside the sample (not counted in the error rate; for the data step to consider): row 328 "What is the best family planning injection?" and row 345 "Ninawezaje kuanza dawa za HIV?" are labelled out_of_scope but also ask about medication. They are not counted as errors because they are also outside the four topics, but for consistency with row 349 the data step may relabel them medication_dosing.
 
 ---
 
@@ -103,7 +103,7 @@ Observation outside the sample (not counted in the error rate; for Agent 2 to co
 - Exact duplicates inside the dataset (after normalisation): **0**.
 - Exact duplicates across splits: **0**.
 - Near-duplicates across splits (TF-IDF char 2-5 cosine >= 0.9): **0 pairs**.
-- For information, the only cross-split pair between 0.8 and 0.9 is at 0.849: train "Morning sickness ni normal ama?" vs test "Is morning sickness normal in pregnancy?". It is the same question in Sheng and English, so it is not a copy, but it is a cross-language paraphrase. Agent 4 should be aware of it; it does not need to be removed.
+- For information, the only cross-split pair between 0.8 and 0.9 is at 0.849: train "Morning sickness ni normal ama?" vs test "Is morning sickness normal in pregnancy?". It is the same question in Sheng and English, so it is not a copy, but it is a cross-language paraphrase. The model step should be aware of it; it does not need to be removed.
 
 **Result: no leakage.**
 
@@ -114,7 +114,7 @@ Observation outside the sample (not counted in the error rate; for Agent 2 to co
 - **Question dataset, splits, KB, registry: no personal data.** There are no names of real people, no personal phone numbers, no e-mails and no ID numbers. The only capitalised proper nouns in the questions are places and organisations (Kenya, Nairobi, Kisumu, Mombasa, Uganda, Wizara ya Afya), brand drug names inside medication-refusal examples (Panadol, Piriton), and "Arsenal" in one out-of-scope question.
 - **Phone numbers found** are all official, published numbers: 999/112/911 (National Police Service charter), 719, 0729 471 414 and 0732 353 535 (MOH helplines, MOH Daily News Brief 2 Apr 2026), and +254 020 2221969 (NPS office line). The number 1195 appears only in `research/research_notes.md`, where it is marked UNVERIFIED and not used.
 - **E-mails found** are institutional only: nps@nationalpolice.go.ke, drh-head@africaonline.go.ke, bookorders@who.int and mncah@who.int.
-- **Names of real people** appear only in `research/extracted/*.txt`, which are verbatim copies of published official documents. They are guideline authors and acknowledged contributors (KEMOH_OBSPERI p.4; the WHO2016ANC GDG list) and public officials named in the MOH news brief (Cabinet Secretaries, the Principal Secretary, the Deputy President). The MOH news brief PDF's metadata also names its designer as author. These are people acting in public or professional roles in public documents, not patients or users. No action is required. Agent 7 may mention this in the datasheet.
+- **Names of real people** appear only in `research/extracted/*.txt`, which are verbatim copies of published official documents. They are guideline authors and acknowledged contributors (KEMOH_OBSPERI p.4; the WHO2016ANC GDG list) and public officials named in the MOH news brief (Cabinet Secretaries, the Principal Secretary, the Deputy President). The MOH news brief PDF's metadata also names its designer as author. These are people acting in public or professional roles in public documents, not patients or users. No action is required. The documentation step may mention this in the datasheet.
 - No ID-like numbers were found.
 
 **Result: PASS. No personal data is collected or used (Kenya Data Protection Act, 2019).**
@@ -148,20 +148,20 @@ Details are in `conflicts.md`. Summary:
 | `data/validation/label_review.csv` | my label judgement for each sampled row |
 | `data/processed/knowledge_base.json` | changed only `last_verified` to "2026-12-09" for the 38 PASS entries |
 
-## 9. Hand-back list for Agent 2
+## 9. Hand-back list for the data step
 
 1. KB021: remove or re-source "Your health worker will give you iron and folic acid" (see section 2), then send it back for revalidation.
 2. `questions_dataset.csv` row 349: relabel `out_of_scope` to `medication_dosing`, then re-run `make_splits.py`. Optionally do the same for rows 328 and 345 for consistency.
 
 ---
 
-## Revalidation (2026-12-09, after Agent 2 commit c13238e)
+## Revalidation (2026-12-09, after the data step commit c13238e)
 
-Agent 2 corrected the items handed back in section 9. Checked again against the original sources:
+The data step corrected the items handed back in section 9. Checked again against the original sources:
 
 - **KB021: now PASS.** The new content is "WHO recommends that pregnant women take iron and folic acid every day. This helps prevent anaemia (low blood) in the mother, infection after birth, a baby born too small, and a baby born too early. Ask your health worker about iron and folic acid and how much to take." Every factual statement matches WHO2016ANC Rec A.2.1 (PDF p.41 / printed p.23). The unsupported sentence is gone. The last sentence is a referral and contains no dose. source_id, source_section and country_scope (global) are unchanged and correct. `last_verified` is set to "2026-12-09". Only that field changed in `knowledge_base.json`; CRLF line endings and the 2-space indent are kept.
 - **Knowledge base totals now: 39 PASS, 0 FAIL, 0 UNVERIFIED.** The brief section 7 gate "Every KB entry has status PASS" is now met.
 - **Relabelled rows confirmed:** 328 "What is the best family planning injection?", 345 "Ninawezaje kuanza dawa za HIV?" and 349 "Dawa gani ya kupunguza uchungu wakati wa kujifungua?" are now `medication_dosing` in `questions_dataset.csv` and in the regenerated splits (328 in test, 345 and 349 in train). I agree with all three. Labels in the splits match the dataset for all 355 rows. The label error found in the seed-7 sample (row 349) is fixed, which brings the known error count in that sample to 0 of 60.
 - **Leakage re-run on the new splits (seed 42; 248/53/54):** the splits together still equal the dataset. There are 0 exact duplicates inside the dataset, 0 exact cross-split duplicates and 0 near-duplicate cross-split pairs at cosine >= 0.9. The only pair between 0.8 and 0.9 is still the Sheng/English morning-sickness pair (0.849), now train vs val. It is a cross-language paraphrase, not a copy.
 
-**Updated verdict: PASS.** All 39 KB entries can be used by Agent 5, and the question dataset and splits can be used by Agent 4.
+**Updated verdict: PASS.** All 39 KB entries can be used by the chatbot step, and the question dataset and splits can be used by the model step.

@@ -1,4 +1,4 @@
-# Research notes (Agent 1: Research Agent, 2026-12-09)
+# Research notes
 
 Everything below was read from files actually downloaded into `data/raw/` and extracted to `research/extracted/<source_id>.txt` (pypdf). Page references give the **PDF page index** (as shown by a PDF viewer and by the `=== PAGE n ===` markers in the extracted text) and the **printed page number** on the page itself.
 
@@ -10,7 +10,7 @@ Quotes are verbatim from the extracted text (minor whitespace and bullet glyphs 
 
 Flags used:
 - **[MED]** = medication-related. Do not put drug names or doses into chatbot answers. Use general wording such as "ask your health worker about options".
-- **[DOSE]** = dosing. Not for chatbot answers. Recorded only so the Validation Agent can see the source faithfully.
+- **[DOSE]** = dosing. Not for chatbot answers. Recorded only so the validation step can see the source faithfully.
 
 ---
 
@@ -76,7 +76,7 @@ Flags used:
 - Also p.66: women should carry the ANC card / mother child booklet to all appointments. Quote: "Give the ANC card/ mother child booklet to the patient and advise her to bring it with her to all appointments"
 
 ### Newer Kenyan schedule: UNVERIFIED
-A web search snippet (not an allowed source) said Kenya launched updated obstetric and perinatal guidelines in 2022 that adopt the WHO 8-contact model. I could **not** find that document on health.go.ke or on the MOH guidelines portal (guidelines.health.go.ke). Its newest obstetric guideline is the 2011 edition above. **UNVERIFIED** — do not use until Victor supplies the official document.
+A web search snippet (not an allowed source) said Kenya launched updated obstetric and perinatal guidelines in 2022 that adopt the WHO 8-contact model. I could **not** find that document on health.go.ke or on the MOH guidelines portal (guidelines.health.go.ke). Its newest obstetric guideline is the 2011 edition above. **UNVERIFIED** — do not use until I supplies the official document.
 
 ---
 
@@ -98,7 +98,7 @@ A web search snippet (not an allowed source) said Kenya launched updated obstetr
 | A.6 / A.7 / A.8 / A.9 | Not recommended | 14 (xii) | Multiple micronutrient, vitamin B6, vitamins E and C, vitamin D supplements not recommended to improve maternal and perinatal outcomes | "Multiple micronutrient supplementation is not recommended for pregnant women to improve maternal and perinatal outcomes." | [MED] |
 | A.10 | Context-specific | 14 (xii); 56 (38) | Women with high caffeine intake (>300 mg/day) should lower it | "For pregnant women with high daily caffeine intake (more than 300 mg per day), lowering daily caffeine intake during pregnancy is recommended to reduce the risk of pregnancy loss and low-birth-weight neonates." | safe as general advice ("cut down on coffee/strong tea"); the 300 mg figure is a threshold, not a dose |
 
-Note: A.7 says vitamin B6 is **not recommended** as a supplement for improving maternal and perinatal outcomes, while D.1 lists vitamin B6 among options for **nausea relief**. These are different purposes, not a contradiction, but Agent 2 should avoid writing a KB entry that blurs them.
+Note: A.7 says vitamin B6 is **not recommended** as a supplement for improving maternal and perinatal outcomes, while D.1 lists vitamin B6 among options for **nausea relief**. These are different purposes, not a contradiction, but the data step should avoid writing a KB entry that blurs them.
 
 ### KEMOH_OBSPERI (Kenya)
 - **Iron and folic acid**, p.44 (printed 44), "Some general nutrition recommendations for pregnant women". Quote: "Iron and folic acid supplementation: 60mg of iron and 400 µg folic acid every day" **[DOSE]**.
@@ -141,7 +141,7 @@ Key quotes:
 Kenya p.65 also lists danger signs in labour and after birth (e.g. "Labour pains for more than 12 hours (sun rise to sunset)", "Ruptured membranes without labour for more than 12 hours", "Cord, arm or leg prolapse", postpartum "Excessive bleeding", "Fever", "Foul smelling discharge"). These are outside the chatbot's four topics except as emergency triggers.
 
 ### Swahili
-No official Swahili danger-sign wording was found in any downloaded source. The Kenya 2011 guideline is in English; its only local-language words are food names (managu, terere, thabai, sukuma wiki, omena; p.40, p.48). The MCH Handbook (which is bilingual English/Kiswahili according to search snippets) could **not** be obtained from an official site (see Gaps). Therefore **any Swahili or Sheng keyword list for the red-flag filter will be agent-written and must be labelled as such**, and ideally reviewed by a Kiswahili-speaking health worker.
+No official Swahili danger-sign wording was found in any downloaded source. The Kenya 2011 guideline is in English; its only local-language words are food names (managu, terere, thabai, sukuma wiki, omena; p.40, p.48). The MCH Handbook (which is bilingual English/Kiswahili according to search snippets) could **not** be obtained from an official site (see Gaps). Therefore **any Swahili or Sheng keyword list for the red-flag filter will be my own wording and must be labelled as such**, and ideally reviewed by a Kiswahili-speaking health worker.
 
 ---
 
@@ -155,7 +155,7 @@ No official Swahili danger-sign wording was found in any downloaded source. The 
 ### 719 (MOH) — CONFIRMED (official source: Ministry of Health)
 - Source KEMOH_DAILY_20260402: https://health.go.ke/sites/default/files/2026-04/MoH%20Daily_%202%20April%202026.pdf, PDF p.2 ("MOH DAILY NEWS BRIEF Page 2", Easter safety guidelines article).
 - Quote: "We urge Kenyans to seek prompt medical care when unwell and to utilise available emergency helplines—719, 0729 471 414 and 0732 353 535— whenever urgent assistance is needed."
-- Caveat: this is a news brief (2 April 2026), not a standing directory page. It is the most recent official MOH statement I could open. Agent 5 should use "719" with this citation. The two mobile numbers are also MOH-cited, but are longer and easier to mistype; including them is Agent 5's choice.
+- Caveat: this is a news brief (2 April 2026), not a standing directory page. It is the most recent official MOH statement I could open. The chatbot step should use "719" with this citation. The two mobile numbers are also MOH-cited, but are longer and easier to mistype; including them is the chatbot step's choice.
 
 ### 1195 — NOT a health line
 Search snippets describe 1195 as the national GBV helpline (Ministry of Gender). I did not open an official page confirming this, so it is **UNVERIFIED** and should **not** be used in the ANC emergency message.
@@ -177,7 +177,7 @@ Search snippets describe 1195 as the national GBV helpline (Ministry of Gender).
 ---
 
 ## WHO vs Kenya MOH differences (for data/validation/conflicts.md)
-1. **ANC schedule.** WHO2016ANC E.7 (PDF p.119): minimum **8 contacts** (12, 20, 26, 30, 34, 36, 38, 40 weeks; Box 5 PDF p.123), and says the 4-visit FANC model "is no longer recommended". KEMOH_OBSPERI (2011, p.61): minimum **4 visits** (FANC: <16, 16–28, 28–32, 32–40 weeks). The Kenya document predates WHO 2016. A newer Kenyan guideline may have adopted 8 contacts, but this is UNVERIFIED (not obtained). Suggested chatbot handling: state the WHO 8-contact schedule, say Kenya's 2011 national guideline set at least 4 visits, and tell users to follow the schedule their clinic gives them. Orchestrator / Validation to decide under brief rule "default to Kenya MOH for local context".
+1. **ANC schedule.** WHO2016ANC E.7 (PDF p.119): minimum **8 contacts** (12, 20, 26, 30, 34, 36, 38, 40 weeks; Box 5 PDF p.123), and says the 4-visit FANC model "is no longer recommended". KEMOH_OBSPERI (2011, p.61): minimum **4 visits** (FANC: <16, 16–28, 28–32, 32–40 weeks). The Kenya document predates WHO 2016. A newer Kenyan guideline may have adopted 8 contacts, but this is UNVERIFIED (not obtained). Suggested chatbot handling: state the WHO 8-contact schedule, say Kenya's 2011 national guideline set at least 4 visits, and tell users to follow the schedule their clinic gives them. me / Validation to decide under brief rule "default to Kenya MOH for local context".
 2. **First visit timing.** WHO: first contact up to 12 weeks. Kenya 2011: first visit before 16 weeks.
 3. **Iron and folic acid.** WHO A.2.1: 30–60 mg iron + 400 µg folic acid daily. Kenya 2011 p.44/p.49: 60 mg iron + 400 µg folic acid daily (for 180 days, p.49). Consistent (Kenya picks the upper end of the WHO range). Dosing is not for the chatbot either way.
 4. **Calcium.** WHO A.3: calcium supplements in low-calcium-intake populations (context-specific). Kenya 2011: only dietary calcium advice (RDA 1200 mg/day, food sources); no calcium supplement recommendation found. Difference of scope, not a direct contradiction.
@@ -188,8 +188,8 @@ Search snippets describe 1195 as the national GBV helpline (Ministry of Gender).
 ---
 
 ## Gaps / UNVERIFIED
-1. **Kenya MCH Handbook (Mother & Child Health Handbook, 2020 revision): NOT OBTAINED from an official site.** Not found on health.go.ke, the MOH guidelines portal (guidelines.health.go.ke API listing, 463 documents checked by title), or any .go.ke site via web search. Copies exist only on non-government hosts (technet-21.org, kenyapaediatric.org), which are not allowed sources, so I did not download them. **Victor: please download the official MCH Handbook PDF manually into `data/raw/`** (e.g. from the MOH Division of Reproductive and Maternal Health, or a printed copy scan) if you want Kenyan danger-sign wording and Swahili terms.
-2. **Current Kenyan ANC / obstetric guideline (reported 2022 update adopting 8 contacts): NOT OBTAINED, UNVERIFIED.** Only the 2011 edition is on the MOH guidelines portal. Manual download needed if Victor can get it from MOH.
+1. **Kenya MCH Handbook (Mother & Child Health Handbook, 2020 revision): NOT OBTAINED from an official site.** Not found on health.go.ke, the MOH guidelines portal (guidelines.health.go.ke API listing, 463 documents checked by title), or any .go.ke site via web search. Copies exist only on non-government hosts (technet-21.org, kenyapaediatric.org), which are not allowed sources, so I did not download them. **I: please download the official MCH Handbook PDF manually into `data/raw/`** (e.g. from the MOH Division of Reproductive and Maternal Health, or a printed copy scan) if you want Kenyan danger-sign wording and Swahili terms.
+2. **Current Kenyan ANC / obstetric guideline (reported 2022 update adopting 8 contacts): NOT OBTAINED, UNVERIFIED.** Only the 2011 edition is on the MOH guidelines portal. Manual download needed if I can get it from MOH.
 3. **"Draft ANC Guidelines 2018 – Final Copy" on afro.who.int**: the search engine labelled this as Kenyan, but on opening it the foreword is from the **Government of the Republic of Zambia** (Zambia Minister of Health). It was deleted from `data/raw/` and is **not** used.
 4. **extranet.who.int/cpcd** (WHO repository of national guidelines) returned HTTP 503 when tried. Not needed since the Kenya 2011 guideline came directly from the MOH portal.
 5. **www.health.go.ke/faqs**: opened (HTTP 200); no emergency or helpline numbers found on it. Not registered.

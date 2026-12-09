@@ -53,12 +53,12 @@ ANTHROPIC_API_KEY=your-key-here
 
 ## Commands (one per step, run from the project folder)
 
-All commands below were run by Agent 7 on 2026-12-09 unless marked otherwise.
+All commands below were run by the documentation step on 2026-12-09 unless marked otherwise.
 
 | Step | Command | Notes |
 |---|---|---|
 | Ask one question, offline (no API call) | `python -m app.cli "How many antenatal visits should I have?" --offline` | Verified. Works with no key. Leave out the question to chat in a loop (type `quit` to stop). Add `--no-log` to skip the log file. |
-| Ask one question, online (uses the API) | `python -m app.cli "How many antenatal visits should I have?"` | **Not run by Agent 7** (no API calls allowed in this step). Needs a key and credits. Only answered questions call the LLM; emergencies and refusals do not. If the API fails, the answer falls back to offline text. |
+| Ask one question, online (uses the API) | `python -m app.cli "How many antenatal visits should I have?"` | **Not run by Step 7 (documentation)** (no API calls allowed in this step). Needs a key and credits. Only answered questions call the LLM; emergencies and refusals do not. If the API fails, the answer falls back to offline text. |
 | Web app (Streamlit) | `python -m streamlit run app/chat_app.py` | Verified: started headless, health check "ok", page loaded. Opens in your browser. If a key is found, the "Offline mode" switch starts **off** and each answered question costs one API call. Switch it on to avoid costs. |
 | Rebuild the train / val / test splits | `python data/processed/make_splits.py` | Verified. Seed 42. Gives the same 248 / 53 / 54 rows; no file changed. |
 | Train the classifier | `python model/train_classifier.py` | Verified (about 11 seconds). `metrics.json` and `confusion_matrix.png` come out identical. `triage_classifier.joblib` is rewritten with the same model but different bytes, so git shows it as changed. To go back to the committed file: `git checkout -- model/triage_classifier.joblib`. |
@@ -66,9 +66,9 @@ All commands below were run by Agent 7 on 2026-12-09 unless marked otherwise.
 | Check the source files and data leakage | `python data/validation/validate_checks.py sha256` then `python data/validation/validate_checks.py leakage` | Verified: sha256 PASS (12 of 12), 0 leaked questions. (Running the script with no argument also redraws `label_sample_seed7.csv`, which then shows the corrected label for row 349.) |
 | Evaluation dry run, offline (no API call) | `python eval/run_eval.py --offline` then `python eval/rule_check.py --mode offline` | Verified. Writes to `eval/dry_run/` only. Real routing numbers: emergency 6/6, over-refusal 0/10, refusals 14/14. |
 | Evaluation dry run with a fake LLM and fake judge | `python eval/run_eval.py --mock`, `python eval/judge.py --mock`, `python eval/rule_check.py --mode mock`, `python eval/report.py --mode mock` | Verified. Numbers mean nothing; only checks that the scripts work. Writes `eval/dry_run/*_mock.*`. |
-| **Live evaluation (costs credits)** | `python eval/run_eval.py --live`, then `python eval/judge.py --live --judge-model claude-sonnet-5-5`, then `python eval/rule_check.py --mode live`, then `python eval/report.py --mode live` | **Not run by Agent 7.** It was run once in Step 6b. **Warning:** it makes **100 API calls** (40 to `claude-opus-5-5`, 60 to `claude-sonnet-5-5`; see `eval/COST_ESTIMATE.md`) and it **overwrites** the saved results in `eval/`. Only run it if Victor approves. |
+| **Live evaluation (costs credits)** | `python eval/run_eval.py --live`, then `python eval/judge.py --live --judge-model claude-sonnet-5-5`, then `python eval/rule_check.py --mode live`, then `python eval/report.py --mode live` | **Not re-run during documentation.** It was run once in Step 6b. **Warning:** it makes **100 API calls** (40 to `claude-opus-5-5`, 60 to `claude-sonnet-5-5`; see `eval/COST_ESTIMATE.md`) and it **overwrites** the saved results in `eval/`. Only run it if I approve. |
 
-On a fresh Windows clone, rerunning the split or offline-evaluation commands can make git list `train.csv`, `val.csv`, `test.csv` and two `eval/dry_run/*_offline.*` files as changed. Agent 7 checked this in a fresh clone: only the line endings change, not the content.
+On a fresh Windows clone, rerunning the split or offline-evaluation commands can make git list `train.csv`, `val.csv`, `test.csv` and two `eval/dry_run/*_offline.*` files as changed. The documentation step checked this in a fresh clone: only the line endings change, not the content.
 
 To switch logging off for any command, set the environment variable `ANC_DISABLE_LOG=1` (PowerShell: `$env:ANC_DISABLE_LOG = "1"`).
 

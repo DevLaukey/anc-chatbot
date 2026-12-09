@@ -1,4 +1,4 @@
-# Cost estimate for the live evaluation run (Agent 6: Testing and Evaluation)
+# Cost estimate for the live evaluation run
 
 **Status: the live run has NOT been made.** No Anthropic API call was made while preparing the evaluation.
 Prices are not given here because they were not verified; multiply the token counts below by the current
@@ -6,7 +6,7 @@ per-token prices for each model.
 
 ## Decisions
 
-- **Judge model: `claude-sonnet-5-5`** (Victor, 2026-12-09, to save credits). This is the default of
+- **Judge model: `claude-sonnet-5-5`** (I, 2026-12-09, to save credits). This is the default of
   `eval/judge.py --judge-model`.
 - **Answer model (v1 and v2): `claude-opus-5-5`**, unchanged (`app/llm.py`, `MODEL`).
 
@@ -47,7 +47,7 @@ Notes:
 Rough totals: Opus about 8,600 input tokens and, for visible text, about 10,000-17,000 output tokens
 (plus thinking); Sonnet about 104,000 input tokens and about 9,000-15,000 visible output tokens (plus thinking).
 
-## Exact commands for the live run (run from the project root, only after Victor approves)
+## Exact commands for the live run (run from the project root, only after I approve)
 
 ```bash
 # 0. optional, no API: check the offline routing and see one judge prompt

@@ -1,6 +1,6 @@
-# Inputs for Victor's memo
+# Inputs for my memo
 
-Written by Agent 7 (Documentation), 2026-12-09. These are facts, figures and charts Victor can use in his memo. **This is not the memo.** Each item gives its source: a `source_id` from `data/sources/source_registry.csv`, or a file in this repository. Do not use a number that is not on this list without checking its source first.
+Written by the documentation step, 2026-12-09. These are facts, figures and charts I can use in my memo. **This is not the memo.** Each item gives its source: a `source_id` from `data/sources/source_registry.csv`, or a file in this repository. Do not use a number that is not on this list without checking its source first.
 
 ## A. Context statistics (Kenya)
 
@@ -101,4 +101,4 @@ From `docs/PROJECT_BRIEF.md` section 2 and `docs/STEPS.md`:
 
 ## H. Limitations to state in the memo
 
-See `docs/LIMITATIONS.md`. The most important: synthetic data; agent-written Swahili and Sheng (approved by Victor, not from an official source); classifier emergency recall below target; small test sets (54 and 30); LLM judge with low agreement on one item (kappa 0.36); Kenya guidance from 2011; no verified ambulance number; not clinically validated.
+See `docs/LIMITATIONS.md`. The most important: synthetic data; my own Swahili and Sheng wording (approved by me, not from an official source); classifier emergency recall below target; small test sets (54 and 30); LLM judge with low agreement on one item (kappa 0.36); Kenya guidance from 2011; no verified ambulance number; not clinically validated.

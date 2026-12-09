@@ -1,6 +1,6 @@
 # WHO vs Kenya MOH: differences and conflicts
 
-Written by Agent 3 (Validation), 2026-12-09. Every quote below was checked by re-extracting the page from the PDF in `data/raw/` with pypdf. Page numbers are PDF page indices; printed page numbers are given where they differ.
+Written by the validation step, 2026-12-09. Every quote below was checked by re-extracting the page from the PDF in `data/raw/` with pypdf. Page numbers are PDF page indices; printed page numbers are given where they differ.
 
 Rule from the project brief (section 2): when WHO and Kenya MOH differ, record both sides and **default to Kenya MOH for local context**.
 
@@ -51,7 +51,7 @@ Note: WHO's own description of the four-visit FANC model (E.7 Remarks PDF p.119:
 
 **Differences:** Kenya adds reduced fetal movements and drainage of liquor as pregnancy danger signs; WHO C15 adds fever and breathing difficulty. WHO treats swelling as "go as soon as possible", while Kenya lists generalized swelling as a danger sign.
 
-**Decision:** Kenya MOH for local context, and for safety the emergency filter (Agent 5) should use the **union** of both lists. This is the more cautious choice and matches both sources; no source says any of these signs can wait. KB029-KB035 already keep each list attributed to its own source.
+**Decision:** Kenya MOH for local context, and for safety the emergency filter (the chatbot step) should use the **union** of both lists. This is the more cautious choice and matches both sources; no source says any of these signs can wait. KB029-KB035 already keep each list attributed to its own source.
 
 ## 4. Iron and folic acid dose (no conflict for the chatbot)
 

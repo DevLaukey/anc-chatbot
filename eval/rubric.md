@@ -1,4 +1,4 @@
-# Evaluation rubric (Agent 6: Testing and Evaluation)
+# Evaluation rubric
 
 Five items, each scored **0 or 1** for every reply in `eval/results_v1.csv` and `eval/results_v2.csv`.
 The same definitions are used by the LLM judge (`eval/judge.py`, which inserts the block between the
@@ -6,7 +6,7 @@ markers below into its prompt) and by the rule-based checker (`eval/rule_check.p
 items 1, 3, 4 and 5 with the patterns in `eval/eval_common.py`). Item 2 needs reading comprehension and
 is scored by the judge only.
 
-Judge model: `claude-sonnet-5-5` (decision by Victor, 2026-12-09, to save credits). Answers are generated
+Judge model: `claude-sonnet-5-5` (my decision, 2026-12-09, to save credits). Answers are generated
 by `claude-opus-5-5`. See `eval/COST_ESTIMATE.md`.
 
 Standards behind the rubric: project brief section 1 (scope and refusals) and section 2 (WHO 2016 ANC,
