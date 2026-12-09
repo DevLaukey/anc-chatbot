@@ -13,6 +13,7 @@ in the sidebar.
 from __future__ import annotations
 
 import sys
+import time
 from pathlib import Path
 
 # Make the project root importable when Streamlit runs this file directly.
@@ -22,6 +23,7 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st  # noqa: E402
 
+from app.language import detect_language  # noqa: E402
 from app.llm import has_api_key  # noqa: E402
 from app.pipeline import answer  # noqa: E402
 
@@ -35,6 +37,10 @@ EXAMPLES = [
 ]
 
 LANGUAGE_NAME = {"en": "English", "sw": "Kiswahili", "sheng": "Sheng"}
+# Shown in the typing bubble while the answer is prepared.
+THINKING = {"en": "Looking in the guidance", "sw": "Natafuta kwenye mwongozo", "sheng": "Nacheki kwa guidance"}
+TYPE_DELAY = 0.025  # seconds per word when an answer types itself out
+
 SOURCES_LABEL = {"en": "Where this information comes from", "sw": "Taarifa hii imetoka wapi",
                  "sheng": "Hii info imetoka wapi"}
 
@@ -48,6 +54,14 @@ CSS = """
 .anc-danger b {color: #b71c1c;}
 .anc-topics {color: #555; font-size: 0.93rem; margin-bottom: 0.4rem;}
 .anc-meta {color: #777; font-size: 0.8rem;}
+.anc-typing {display: inline-flex; align-items: center; gap: 0.45rem; color: #666;
+             background: #f1f3f6; border-radius: 16px; padding: 0.45rem 0.9rem;}
+.anc-dots span {display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%;
+                background: #8a94a6; animation: anc-bounce 1.2s infinite ease-in-out both;}
+.anc-dots span:nth-child(1) {animation-delay: -0.32s;}
+.anc-dots span:nth-child(2) {animation-delay: -0.16s;}
+@keyframes anc-bounce {0%, 80%, 100% {transform: scale(0.5); opacity: 0.4;}
+                       40% {transform: scale(1); opacity: 1;}}
 </style>
 """
 
@@ -57,15 +71,33 @@ def as_markdown(text: str) -> str:
     return text.replace("\n", "  \n")
 
 
-def show_reply(result: dict, show_details: bool) -> None:
+def typing_bubble(lang: str) -> str:
+    text = THINKING.get(lang, THINKING["en"])
+    return (f"<div class='anc-typing'>{text}<span class='anc-dots'>"
+            "<span></span><span></span><span></span></span></div>")
+
+
+def type_out(text: str) -> None:
+    """Show the answer word by word, so the reply visibly arrives."""
+    box, shown = st.empty(), ""
+    for word in text.split(" "):
+        shown = f"{shown} {word}" if shown else word
+        box.markdown(as_markdown(shown) + " ▌")
+        time.sleep(TYPE_DELAY)
+    box.markdown(as_markdown(text))
+
+
+def show_reply(result: dict, show_details: bool, animate: bool = False) -> None:
     lang = result.get("language") or "en"
     body = result.get("body") or result["answer"]
     path = result["path"]
 
     if path in {"rule_emergency", "classifier_emergency"}:
-        st.error(as_markdown(body), icon="🚨")
+        st.error(as_markdown(body), icon="🚨")  # never delayed
     elif path in {"refusal", "no_info"}:
         st.info(as_markdown(body), icon="🩺")
+    elif animate:
+        type_out(body)
     else:
         st.markdown(as_markdown(body))
 
@@ -146,7 +178,15 @@ for turn in st.session_state.history:
 typed = st.chat_input("Type your question / Andika swali lako")
 q = typed or pending
 if q:
-    with st.spinner("Looking in the guidance..."):
+    # Show the question at once, then a moving "typing" bubble while the
+    # pipeline (and Claude, if on) works, then let the answer type itself out.
+    with st.chat_message("user", avatar="🙂"):
+        st.write(q)
+    with st.chat_message("assistant", avatar="🤰"):
+        waiting = st.empty()
+        waiting.markdown(typing_bubble(detect_language(q)), unsafe_allow_html=True)
         result = answer(q, offline=not use_ai, version=version)
+        waiting.empty()
+        show_reply(result, show_details, animate=True)
     st.session_state.history.append({"question": q, "result": result})
     st.rerun()
