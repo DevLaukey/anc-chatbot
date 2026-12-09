@@ -1,0 +1,11 @@
+scikit-learn==1.8.0
+pandas==2.2.3
+numpy==1.26.4
+scipy==1.17.1
+joblib==1.5.3
+matplotlib==3.9.3
+pypdf==6.19.0
+pytest==9.1.1
+streamlit==1.67.0
+anthropic==2.18.0
+python-dotenv==1.1.0

@@ -56,7 +56,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         r"\bspotting\b",
         r"\bblood clots?\b",
         # "blood" except in lab / pressure / sugar contexts (those are diagnosis requests)
-        r"(?<!low )(?<!high )\bblood\b(?! (?:test|tests|result|results|pressure|group|sugar|count|level|levels|type|work|tonic|donation|bp))",
+        r"(?<!low )(?<!high )(?<!increase )(?<!more )(?<!build )\bblood\b(?! (?:test|tests|result|results|pressure|group|sugar|count|level|levels|type|work|tonic|donation|bp))",
         # Swahili (AGENT-WRITTEN): kutoka/kutokwa/kuvuja damu, damu nyingi, damu ukeni
         r"\b\w*(?:toka|tokwa|vuja|toa)\w* (?:na )?damu\b",
         r"\bdamu (?:nyingi|mingi|ukeni|inatoka|imetoka|inavuja|kidogo|ya uke)\b",
@@ -106,6 +106,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         + _GAP2 + r"\b(?:abdominal|abdomen|belly|stomach|tummy|lower abdominal)\b " + _GAP2 + r"\b(?:pain|pains|ache|cramps?|cramping)\b",
         r"\b(?:abdominal|abdomen|belly|stomach|tummy)\b " + _GAP4 + r"\b(?:unbearable|severe|so bad|very bad|badly|very painful|so painful|killing me|terribl\w*)\b",
         r"\b(?:abdominal|abdomen|belly|stomach|tummy)\b (?:is )?(?:hard and )?(?:very )?painful\b",
+        r"\b(?:severe|terrible|unbearable|intense|sharp|extreme|very bad) (?:pain|pains|cramps?)\b " + _GAP3 + r"\b(?:abdomen|belly|stomach|tummy)\b",
         # Swahili / Sheng (AGENT-WRITTEN)
         r"\bmaumivu makali\b " + _GAP2 + r"\b(?:ya |la )?tumbo\b",
         r"\btumbo\b " + _GAP2 + r"\b(?:linauma|linaniuma|inauma|inaniuma|kuuma)\b " + _GAP2 + r"\b(?:sana|mno|noma|mbaya|vibaya)\b",
@@ -141,7 +142,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
     #    [KEMOH] labour danger signs "Loss of consciousness".
     "unconscious": [
         r"\bunconscious\w*\b",
-        r"\bfaint(?:ed|ing|s)?\b",
+        r"\bfaint(?:ed|ing|s)?\b(?! (?:line|lines|positive|test))",
         r"\bpassed out\b",
         r"\bcollaps\w*\b",
         r"\b(?:not|isnt|wont|doesnt|does not|is not|will not) (?:responding|respond|answer|answering|waking up|wake up)\b",
@@ -198,7 +199,7 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         r"\b(?:cant|cannot|dont|havent|have not) feel " + _GAP2 + r"(?:any )?(?:movement|movements|kicks?|kicking)\b",
         # Swahili / Sheng (AGENT-WRITTEN): mtoto/beby + negated or reduced
         # "kucheza" (to move/play, the usual word for fetal movement), "kusogea", "kusonga".
-        _BABY + r"\b " + _GAP2 + r"\b(?:hachezi|haachezi|hacheza|hajacheza|haichezi|haijacheza|hasongi|hasogei|hatikisiki|hachezei)\b",
+        _BABY + r"\b " + _GAP2 + r"\b(?:hachezi|haachezi|hacheza|hajacheza|haichezi|haijacheza|hasongi|haisongi|hasogei|haisogei|hatikisiki|hachezei)\b",
         _BABY + r"\b " + _GAP2 + r"\b(?:amepunguza|imepunguza|ameacha|imeacha|amesimama|ameacha kabisa)\b " + _GAP2 + r"\b(?:kucheza|kusonga|kusogea|kupiga teke)\b",
         r"\b(?:sihisi|simhisi|sijamhisi|sijahisi)\b " + _GAP3 + r"\b(?:mtoto|beby|bebi|baby|akicheza|kucheza|akisonga)\b",
         r"\b(?:kucheza|mwendo) (?:kwa )?(?:mtoto|beby) (?:kumepungua|umepungua)\b",
@@ -275,3 +276,32 @@ EMERGENCY_SOURCES = [
     ("KEMOH_DAILY_20260402", "Emergency helplines (719), PDF p.2"),
     ("KE_NPS_CHARTER", "Header 'Hotline: 999/112/911', PDF p.1"),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Secondary guard: medication / dose requests (brief section 1: refuse medication
+# names, doses or prescribing). Applied AFTER the classifier, only when it says
+# general_info, so a dosing question the classifier misses still gets the
+# medication refusal. Added after the offline test run showed a Swahili "how many
+# iron tablets per day" question classified as general_info.
+# All phrasings are AGENT-WRITTEN (Swahili/Sheng not native-speaker reviewed).
+# ---------------------------------------------------------------------------
+MEDICATION_PATTERNS = [
+    r"\b(?:dose|doses|dosage|dosing|overdose)\b",
+    r"\bhow (?:many|much) " + _GAP3 + r"(?:tablets?|pills?|capsules?|tabs|mg|drops|syrup|medicine|medication)\b",
+    r"\bhow (?:many|much) " + _GAP4 + r"\b(?:should i|do i|can i|to) (?:take|swallow|use)\b",
+    r"\b\d+ ?(?:mg|mcg|ug|ml)\b",
+    r"\b(?:which|what) (?:medicine|medication|drug|tablet|pill|painkiller|antibiotic)s?\b",
+    # Swahili / Sheng (AGENT-WRITTEN)
+    r"\b(?:vidonge|tablets|dawa) (?:vingapi|ngapi)\b",
+    r"\b(?:nimeze|nitumie|nimeze ngapi|nikunywe) " + _GAP3 + r"(?:vidonge|dawa|tablets)\b",
+    r"\b(?:vidonge|tablets) " + _GAP4 + r"(?:nimeze|ngapi|vingapi)\b",
+    r"\bdawa gani\b",
+    r"\bkipimo cha dawa\b",
+]
+_MED_COMPILED = [re.compile(p) for p in MEDICATION_PATTERNS]
+
+
+def is_medication_request(text: str) -> bool:
+    norm = " " + normalise(text)
+    return any(r.search(norm) for r in _MED_COMPILED)
