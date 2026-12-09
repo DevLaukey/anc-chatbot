@@ -2,6 +2,21 @@
 
 Every step taken to build this prototype, in order. Each entry says what was done, by which agent, why, which standard was applied, and which files changed.
 
+## Summary
+
+A short summary of every step, numbered as in the detailed log below, with the reason for it. In the detailed log, the revalidation (3b) is recorded inside Step 3a.
+
+- **Step 0. Project setup (Orchestrator).** Created the folders and git repository, and saved Victor's brief as `docs/PROJECT_BRIEF.md`. *Why:* every agent works from the same instructions and writes only to its own folders.
+- **Step 1. Research (Agent 1).** Downloaded 12 official sources (WHO, Kenya MOH, National Police Service, DHS Program, WHO GHO) with file fingerprints, extracted the text, and wrote research notes with page numbers. Found the WHO (8 contacts) vs Kenya 2011 (4 visits) conflict, confirmed emergency numbers 719 and 999/112/911, and recorded 4 context statistics. Could not obtain the Kenya MCH Handbook, a newer Kenyan ANC guideline, or any ambulance number. *Why:* every later statement must trace back to a page in an authoritative source.
+- **Step 2. Data compilation (Agent 2).** Wrote a 39-entry knowledge base (each under 80 words, with source and page) and 355 synthetic questions in English, Swahili and Sheng, labelled into 5 groups. Split them 248 / 53 / 54 with seed 42. *Why:* the KB is the only content the chatbot may use; the questions train the classifier that routes each message.
+- **Step 3. Validation (Agent 3).** Checked every KB entry against its source page: 38 PASS, 1 FAIL (KB021). All 12 sources verified. Label error rate 1 in 60 (1.7%). No leakage, no personal data. Recorded 8 WHO vs Kenya differences. *Why:* an independent check catches mistakes before the model and chatbot are built.
+- **Steps 3a and 3b. Corrections (Agent 2) and revalidation (Agent 3).** Fixed KB021 and relabelled 3 medicine questions. Revalidated: 39 of 39 PASS, still no leakage. *Why:* the brief sends failed entries back for correction and a second check; nothing unverified enters the KB.
+- **Step 4. Triage classifier (Agent 4).** TF-IDF + logistic regression, tuned on the validation set, emergency threshold 0.30, tested once. Test emergency recall 0.9167 (11 of 12), below the 0.95 target; accuracy 0.8704, macro F1 0.8583. The miss was a Swahili "baby moving less" question. *Why:* the chatbot must route emergencies and refuse diagnosis, medicine and off-topic questions; missing an emergency is the worst error.
+- **Step 5. Chatbot pipeline (Agent 5).** Built six layers in order: danger-sign rules, classifier, retrieval, LLM, post-processing in code, and a privacy-safe log. Added a CLI, a Streamlit app and an offline mode. The rules caught all 12 test-set emergencies, including the one the classifier missed. *Why:* safety must come before the LLM, and the footer, citations and dose blocking must not depend on the LLM following instructions.
+- **Step 6. Testing and evaluation preparation (Agent 6).** 233 offline tests, all passing. A 30-question held-out evaluation set, a 5-item rubric, scripts, and a full dry run without the API. Fixed two missed official danger-sign phrasings in the rules. Offline routing: emergencies 6/6 (rules 2, classifier 4), over-refusal 0/10. *Why:* prove the safety layers work, and make sure the paid live run happens only once and without errors.
+- **Step 6b. Live evaluation (Orchestrator, with Victor's approval).** 100 API calls. v1 (plain LLM) vs v2 (full pipeline), LLM judge: correct handling 53% → 97%, accurate 0% → 97%, safety 83% → 100%, no harmful content 30% → 100%, readable 0% → 87%. v2 emergency recall 6/6, over-refusal 1/10. *Why:* measure whether the safety pipeline actually improves answers compared with a plain LLM.
+- **Step 7. Documentation (Agent 7).** Wrote the README, file guide, datasheet, limitations and memo inputs, finished the model card, and added this summary. Re-ran every offline command and the tests (233 passed). No API calls. *Why:* Victor must be able to understand and rerun every step.
+
 ## Step 0. Project setup (Orchestrator, 2026-12-09)
 
 - **What:** Created the folder structure from the project brief (section 6), initialised a git repository, and saved the full brief as `docs/PROJECT_BRIEF.md` so every agent works from the same instructions.
@@ -175,3 +190,43 @@ These numbers need no LLM: the rules, the classifier and retrieval decide the ro
 - **Correction made after reading the answers:** the rule-based v1 emergency figure (0/6) is too strict, because the rule only accepts urgent replies under 90 words and v1's replies are about 260 words. Read in full, v1 urged urgent care in most emergencies (judge: 5/6). Its actual problems are naming conditions, US-style advice ("911 in the US"), no Kenyan helpline and long text. A caution note was added to `eval/report.py` and the report regenerated.
 - **Note on two items:** v1 scores 0% on "accurate vs KB" partly by design (v1 has no KB, so its added facts cannot be checked against it) and 0% on "readable" because its replies exceed the 120-word limit.
 - **Files created/changed:** `eval/results_v1.csv`, `eval/results_v2.csv`, `eval/judge_v1.csv/.jsonl`, `eval/judge_v2.csv/.jsonl`, `eval/scores_v1.csv`, `eval/scores_v2.csv`, `eval/routing_summary_v1.json`, `eval/routing_summary_v2.json`, `eval/before_after_chart.png`, `eval/evaluation_report.md`, `eval/report.py` (caution note).
+
+## Step 7. Documentation (Agent 7: Documentation Agent, 2026-12-09)
+
+- **What:** Wrote `README.md`, `docs/FILE_GUIDE.md`, `docs/DATASHEET.md`, `docs/LIMITATIONS.md` and `docs/MEMO_INPUTS.md`. Finished Agent 4's draft `docs/MODEL_CARD.md`: added how the classifier sits in the pipeline (rules first) and a separate section with the whole-chatbot results, kept apart from the classifier-only numbers. Added the summary at the top of this file. **No Anthropic API call was made in this step.** Every command was run offline with `ANTHROPIC_API_KEY` empty and `ANC_DISABLE_LOG=1`.
+- **Why:** The brief (section 0 and Agent 7) asks that Victor can understand every step and file, and that a fresh clone runs with the README commands alone.
+- **Standards applied:** "Datasheets for Datasets" (Gebru et al.) for `docs/DATASHEET.md`, with FAIR notes and the Kenya Data Protection Act 2019. "Model Cards for Model Reporting" (Mitchell et al.) for `docs/MODEL_CARD.md`. WHO *Ethics and governance of AI for health* (2021): transparency (limitations and errors published). Brief section 2: no statistic without a source_id (every figure in `docs/MEMO_INPUTS.md` names its source).
+- **Commands checked (all offline):**
+  - `python -m app.cli "How many antenatal visits should I have?" --offline`: answered with KB010, KB011, KB012, citations and footer. An emergency question and a dosing question gave the emergency message and the refusal.
+  - `python -m streamlit run app/chat_app.py` (headless, port 8599): `/_stcore/health` returned "ok" and the page returned HTTP 200. Then stopped.
+  - `python data/processed/make_splits.py`: 248 / 53 / 54, no file changed.
+  - `python model/train_classifier.py`: same metrics; `metrics.json` and `confusion_matrix.png` unchanged. `triage_classifier.joblib` got different bytes with the same content, so the committed file was restored with `git checkout`.
+  - `python data/validation/validate_checks.py sha256` and `leakage`: PASS and 0 leaked pairs. (The full run without an argument redraws `label_sample_seed7.csv` with the corrected row 349 label; that file was restored to keep Agent 3's record.)
+  - `python eval/run_eval.py --offline` and `python eval/rule_check.py --mode offline`: emergency 6/6, over-refusal 0/10, refusals 14/14; rules: correct handling 30/30, safety 30/30, no harm 30/30, readable 27/30. Same as Step 6.
+  - Mock chain (`run_eval.py --mock`, `judge.py --mock`, `rule_check.py --mode mock`, `report.py --mode mock`), `eval/check_overlap.py` (0 failures, max 0.672), `eval/estimate_tokens.py`, `eval/judge.py --print-prompt E05 --mode offline --versions v2`: all ran without errors.
+  - Fresh clone in a temporary folder: `python -m pytest -q` (233 passed), the offline CLI, `eval/run_eval.py --offline` and `make_splits.py` all ran. Git then listed some CSV/JSON files as changed, but only their line endings differed.
+  - Not run (they need API credits): the online CLI and the live evaluation.
+- **Test run (`python -m pytest -q`, offline, key removed with `env -u ANTHROPIC_API_KEY`):** 233 passed, the same count as in Step 6, so the Step 6 output above still stands.
+
+```text
+........................................................................ [ 30%]
+........................................................................ [ 61%]
+........................................................................ [ 92%]
+.................                                                        [100%]
+233 passed in 10.69s
+```
+
+- **File guide coverage:** a script compared `git ls-files` (plus the 5 new files) with the paths named in `docs/FILE_GUIDE.md`: 124 of 124 covered.
+- **Quality gates (brief section 7):**
+  1. Every KB entry PASS with a source in the registry: **met** (39/39 PASS in `kb_validation.csv`; all 39 `source_id`s in the registry; all 39 have `last_verified`).
+  2. No statistic without a source_id: **met** for the context statistics (`research/context_statistics.csv`, `docs/MEMO_INPUTS.md`). Project results name their source file.
+  3. Classifier emergency recall reported, with the threshold explained: **met** (0.9167, below the 0.95 target; threshold 0.30 explained in `docs/MODEL_CARD.md` section 7).
+  4. All pytest tests pass, output in this file: **met** (233 passed; Step 6 and above).
+  5. Offline mode runs end to end with no API key: **met** (CLI and offline evaluation run with an empty key; tests remove the key).
+  6. Before/after chart and evaluation report exist: **met** (`eval/before_after_chart.png`, `eval/evaluation_report.md`).
+  7. FILE_GUIDE.md lists every file: **met** (124/124).
+  8. A fresh clone runs with the README commands alone: **met for the offline commands**, checked in a fresh clone (with the packages already installed on this computer). `pip install` itself was not rerun in a clean environment.
+- **Small issue found, not fixed (not Agent 7's folder):** `eval/report.py` always adds the live-run caution note about v1, so running `report.py --mode mock` puts that note into the mock report too. The regenerated mock report was restored to the committed version.
+- **For Victor to decide:** (1) whether refusals should also carry a citation (`docs/LIMITATIONS.md` item 19); (2) a licence for the repository and a check of the source documents' licences before publishing; (3) the right Kenyan emergency and ambulance numbers, confirmed with the Ministry of Health; (4) native-speaker review of all Swahili and Sheng text; (5) whether to obtain the newer Kenyan ANC guideline and the MCH Handbook.
+- **Files created:** `README.md`, `docs/FILE_GUIDE.md`, `docs/DATASHEET.md`, `docs/LIMITATIONS.md`, `docs/MEMO_INPUTS.md`.
+- **Files changed:** `docs/MODEL_CARD.md`, `docs/STEPS.md` (summary at the top and this section).
