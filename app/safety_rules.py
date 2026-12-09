@@ -264,6 +264,43 @@ EMERGENCY_MESSAGE_SW = (
     "Beba kadi yako ya kliniki au kitabu cha mama na mtoto ukiweza."
 )
 
+# My own Sheng version (not from an official source).
+EMERGENCY_MESSAGE_SHENG = (
+    "HARAKA: Hii unasema inaweza kuwa danger sign ya preggy.\n"
+    "Enda hospitali ama health centre iko karibu SAA HII, mchana ama usiku. "
+    "Usingoje kuona kama itapoa.\n"
+    "Ukihitaji help ya haraka, piga MOH emergency helpline 719, ama emergency "
+    "numbers 999, 112 ama 911 (National Police Service).\n"
+    "Beba ANC card ama kitabu ya mama na mtoto ukiweza."
+)
+
+# For Swahili and Sheng, one short English line follows, in case the language
+# was detected wrongly: the person still sees where to go and whom to call.
+_EMERGENCY_ENGLISH_BACKUP = (
+    "Go to the nearest health facility now. Call 719, or 999 / 112 / 911."
+)
+
+_PROTOTYPE_NOTE = {
+    "en": "(This is a prototype information tool, not a medical service.)",
+    "sw": "(Huu ni mfano wa majaribio, si huduma ya matibabu.)",
+    "sheng": "(Hii ni prototype ya info, si huduma ya hospitali.)",
+}
+
+EMERGENCY_MESSAGES = {
+    "en": EMERGENCY_MESSAGE_EN,
+    "sw": EMERGENCY_MESSAGE_SW + "\n\n" + _EMERGENCY_ENGLISH_BACKUP,
+    "sheng": EMERGENCY_MESSAGE_SHENG + "\n\n" + _EMERGENCY_ENGLISH_BACKUP,
+}
+
+
+def emergency_message(lang: str = "en") -> str:
+    """The fixed emergency message in the question's language."""
+    lang = lang if lang in EMERGENCY_MESSAGES else "en"
+    return EMERGENCY_MESSAGES[lang] + "\n\n" + _PROTOTYPE_NOTE[lang]
+
+
+# Older bilingual form (English + Swahili). The saved evaluation results in
+# eval/ were produced with it, so eval/eval_common.py still recognises it.
 EMERGENCY_MESSAGE = (
     EMERGENCY_MESSAGE_EN
     + "\n\n"

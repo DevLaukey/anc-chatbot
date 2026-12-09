@@ -100,9 +100,13 @@ def generate(system_prompt: str, user_content: str) -> str:
     return text
 
 
-def build_v2_user_message(question: str, entries: list[dict]) -> str:
+REPLY_LANGUAGE = {"en": "English", "sw": "Kiswahili", "sheng": "Sheng"}
+
+
+def build_v2_user_message(question: str, entries: list[dict], lang: str = "en") -> str:
     blocks = "\n".join(
         f'<entry id="{e["id"]}" scope="{e["country_scope"]}">\n{e["title"]}: {e["content"]}\n</entry>'
         for e in entries
     )
-    return f"<entries>\n{blocks}\n</entries>\n\nQuestion: {question}"
+    reply_in = REPLY_LANGUAGE.get(lang, "English")
+    return f"<entries>\n{blocks}\n</entries>\n\nReply in: {reply_in}\n\nQuestion: {question}"

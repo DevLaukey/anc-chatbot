@@ -17,8 +17,45 @@ REGISTRY_PATH = ROOT / "data" / "sources" / "source_registry.csv"
 
 MAX_ANSWER_WORDS = 150  # prompt asks for < 120; this is a hard guard
 
-# I wrote the English from the brief's scope rules, and the Swahili myself.
-SAFETY_FOOTER = (
+# The footer goes under every non-emergency answer, in the question's language.
+# I wrote the English from the brief's scope rules, and the Swahili and Sheng myself.
+FOOTERS: dict[str, str] = {
+    "en": (
+        "---\n"
+        "This is general information, not medical advice. It cannot diagnose or "
+        "prescribe. If you have a danger sign (bleeding, fits, bad headache or "
+        "blurred vision, bad belly pain, fever, trouble breathing, water leaking, "
+        "a swollen face or body, or the baby moving less), go to the nearest "
+        "health facility now. Call MOH 719, or 999 / 112 / 911."
+    ),
+    "sw": (
+        "---\n"
+        "Hii ni taarifa ya jumla, si ushauri wa daktari. Haiwezi kutambua ugonjwa "
+        "wala kuandika dawa. Ukiwa na dalili ya hatari (kutoka damu, degedege, "
+        "kichwa kuuma sana au kuona giza, maumivu makali ya tumbo, homa, kupumua "
+        "kwa shida, maji kutoka, uso au mwili kuvimba, au mtoto kupunguza kucheza), "
+        "nenda kituo cha afya kilicho karibu sasa hivi. Piga Wizara ya Afya 719, "
+        "au 999 / 112 / 911."
+    ),
+    "sheng": (
+        "---\n"
+        "Hii ni info ya kawaida, si ushauri wa daktari. Haiwezi kujua ugonjwa ama "
+        "kupeana dawa. Ukiona danger sign (damu, kifafa, kichwa kuuma noma ama "
+        "kuona blurry, tumbo kuuma noma, homa, kupumua kwa shida, maji kutoka, uso "
+        "ama mwili kufura, ama beby kupunguza kucheza), enda hospitali iko karibu "
+        "saa hii. Piga MOH 719, ama 999 / 112 / 911."
+    ),
+}
+SAFETY_FOOTER = FOOTERS["en"]
+
+
+def footer(lang: str = "en") -> str:
+    return FOOTERS.get(lang, FOOTERS["en"])
+
+
+# The older bilingual footer. The saved evaluation results in eval/ contain it,
+# so eval/eval_common.py still strips it when it re-scores them.
+LEGACY_SAFETY_FOOTER = (
     "---\n"
     "Prototype information tool, not a medical service. It cannot diagnose or "
     "prescribe. Always follow your health worker's advice. If you have a danger "
@@ -84,10 +121,10 @@ def citations_for_entries(entries: list[dict]) -> list[str]:
     return [format_citation(e["source_id"], e["source_section"], e["id"]) for e in entries]
 
 
-def finalise(answer_text: str, citations: list[str]) -> str:
+def finalise(answer_text: str, citations: list[str], lang: str = "en") -> str:
     """Body + citations + fixed safety footer (every non-emergency answer)."""
     parts = [truncate_words(answer_text)]
     if citations:
         parts.append("Sources:\n" + "\n".join(f"- {c}" for c in citations))
-    parts.append(SAFETY_FOOTER)
+    parts.append(footer(lang))
     return "\n\n".join(parts)

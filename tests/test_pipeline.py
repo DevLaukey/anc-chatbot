@@ -25,7 +25,7 @@ import pytest
 
 from app import llm, pipeline
 from app.pipeline import answer
-from app.postprocess import MAX_ANSWER_WORDS, SAFETY_FOOTER
+from app.postprocess import MAX_ANSWER_WORDS, SAFETY_FOOTER, footer
 from app.templates import NO_INFO_SENTENCE
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,14 +61,15 @@ def test_footer_and_citations_by_path(question, version_offline):
     r = answer(question, offline=version_offline, log=False)
     path = r["path"]
     assert path in {"rule_emergency", "classifier_emergency", "refusal", "answered", "no_info"}
+    assert r["language"] in {"en", "sw", "sheng"}
     if path == "answered":
-        assert SAFETY_FOOTER in r["answer"]
+        assert footer(r["language"]) in r["answer"]
         assert len(r["citations"]) >= 1
         assert "Sources:" in r["answer"]
         for kb_id in r["retrieved_ids"][:1]:
             assert f"[{kb_id}]" in r["answer"]
     elif path in {"refusal", "no_info"}:
-        assert SAFETY_FOOTER in r["answer"]
+        assert footer(r["language"]) in r["answer"]
         assert r["citations"] == []
     else:  # emergency
         assert "nearest health facility" in r["answer"]

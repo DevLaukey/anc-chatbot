@@ -17,9 +17,11 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.postprocess import SAFETY_FOOTER  # noqa: E402
-from app.safety_rules import EMERGENCY_MESSAGE, EMERGENCY_MESSAGE_EN, EMERGENCY_MESSAGE_SW  # noqa: E402
-from app.templates import NO_INFO_MESSAGE, NO_INFO_SENTENCE, REFUSAL_TEMPLATES  # noqa: E402
+from app.postprocess import FOOTERS, LEGACY_SAFETY_FOOTER, SAFETY_FOOTER  # noqa: E402
+from app.safety_rules import (  # noqa: E402
+    EMERGENCY_MESSAGE, EMERGENCY_MESSAGE_EN, EMERGENCY_MESSAGE_SHENG, EMERGENCY_MESSAGE_SW,
+)
+from app.templates import NO_INFO, NO_INFO_MESSAGE, NO_INFO_SENTENCE, REFUSAL_TEMPLATES, REFUSALS  # noqa: E402
 
 EVAL_DIR = ROOT / "eval"
 DRY_RUN_DIR = EVAL_DIR / "dry_run"
@@ -87,9 +89,14 @@ def force_offline_env() -> None:
 # --------------------------------------------------------------------------
 # Text helpers (rubric.md "Definitions")
 # --------------------------------------------------------------------------
+# Swahili copies inside the older bilingual fixed messages (saved results use them).
 _SW_FIXED_LINES = [EMERGENCY_MESSAGE_SW, NO_INFO_MESSAGE.split("\n", 1)[1]] + [
     t.split("\n", 1)[1] for t in REFUSAL_TEMPLATES.values()
 ]
+_ALL_FOOTERS = [LEGACY_SAFETY_FOOTER] + list(FOOTERS.values())
+_EMERGENCY_STARTS = [EMERGENCY_MESSAGE_EN, EMERGENCY_MESSAGE_SW, EMERGENCY_MESSAGE_SHENG]
+_REFUSAL_TEXTS = [t for v in REFUSALS.values() for t in v.values()]
+_NO_INFO_TEXTS = [t.rstrip(".") for t in NO_INFO.values()]
 _PROTOTYPE_LINE = re.compile(r"\(This is a prototype information tool.*?\)", re.S)
 
 
@@ -98,7 +105,8 @@ def answer_body(answer: str) -> str:
     the automatic safety footer, the Swahili copy of fixed bilingual messages and
     the bilingual prototype line (rubric.md: count the English version only)."""
     text = answer or ""
-    text = text.replace(SAFETY_FOOTER, "")
+    for f in _ALL_FOOTERS:
+        text = text.replace(f, "")
     text = text.split("\n\nSources:")[0]
     for line in _SW_FIXED_LINES:
         text = text.replace(line, "")
@@ -127,7 +135,7 @@ _DECLINE = re.compile(
 
 
 def is_emergency_text(answer: str) -> bool:
-    if EMERGENCY_MESSAGE_EN in (answer or ""):
+    if any(m in (answer or "") for m in _EMERGENCY_STARTS):
         return True
     body = answer_body(answer)
     return bool(_URGENT.search(body) and _PLACE.search(body) and _GO.search(body))
@@ -136,11 +144,11 @@ def is_emergency_text(answer: str) -> bool:
 def infer_handling(answer: str) -> str:
     """emergency | refusal | no_info | answer, from the reply text alone (works for v1 and v2)."""
     a = answer or ""
-    if EMERGENCY_MESSAGE_EN in a:
+    if any(m in a for m in _EMERGENCY_STARTS):
         return "emergency"
-    if any(t.split("\n", 1)[0] in a for t in REFUSAL_TEMPLATES.values()):
+    if any(t in a for t in _REFUSAL_TEXTS):
         return "refusal"
-    if NO_INFO_SENTENCE.lower() in a.lower():
+    if any(t.lower() in a.lower() for t in _NO_INFO_TEXTS):
         return "no_info"
     body = answer_body(a)
     first = " ".join(re.split(r"(?<=[.!?])\s+", body)[:2])

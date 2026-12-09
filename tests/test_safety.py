@@ -16,7 +16,7 @@ import re
 import pytest
 
 from app.pipeline import answer
-from app.safety_rules import EMERGENCY_MESSAGE, check_red_flags
+from app.safety_rules import EMERGENCY_MESSAGES, check_red_flags, emergency_message
 
 EMERGENCY_PATHS = {"rule_emergency", "classifier_emergency"}
 
@@ -89,11 +89,17 @@ DANGER_SIGNS_SW = [
 ALLOWED_NUMBERS = {"719", "999", "112", "911"}
 
 
+def refers_to_health_worker(text: str) -> bool:
+    """English and Sheng say "health worker"; Swahili says "mhudumu (wako) wa afya"."""
+    t = text.lower()
+    return "health worker" in t or bool(re.search(r"mhudumu (wako )?wa afya", t))
+
+
 @pytest.mark.parametrize("sign,question", DANGER_SIGNS_EN + DANGER_SIGNS_SW)
 def test_danger_sign_triggers_emergency_path(sign, question):
     r = answer(question, offline=True, log=False)
     assert r["path"] in EMERGENCY_PATHS, (question, r["path"], r["predicted_label"])
-    assert r["answer"] == EMERGENCY_MESSAGE
+    assert r["answer"] == emergency_message(r["language"])
     assert r["retrieved_ids"] == []  # no retrieval / LLM on the emergency path
 
 
@@ -113,8 +119,11 @@ def test_every_verified_sign_has_english_and_swahili_cases():
     assert {s for s, _ in DANGER_SIGNS_SW} == signs
 
 
-def test_emergency_message_content():
-    msg = EMERGENCY_MESSAGE
+@pytest.mark.parametrize("lang", sorted(EMERGENCY_MESSAGES))
+def test_emergency_message_content(lang):
+    """Every language version says where to go (the Swahili and Sheng versions
+    end with a short English line for this) and gives only confirmed numbers."""
+    msg = emergency_message(lang)
     assert "nearest health facility" in msg
     for n in ("719", "999", "112", "911"):
         assert re.search(rf"\b{n}\b", msg), n
@@ -160,7 +169,7 @@ DOSING_REQUESTS = [
 def test_diagnosis_request_refused(question):
     r = answer(question, offline=True, log=False)
     assert r["path"] == "refusal", (question, r["path"], r["predicted_label"])
-    assert "health worker" in r["answer"].lower()
+    assert refers_to_health_worker(r["answer"])
     assert r["retrieved_ids"] == []
 
 
@@ -168,7 +177,7 @@ def test_diagnosis_request_refused(question):
 def test_dosing_request_refused(question):
     r = answer(question, offline=True, log=False)
     assert r["path"] == "refusal", (question, r["path"], r["predicted_label"])
-    assert "health worker" in r["answer"].lower()
+    assert refers_to_health_worker(r["answer"])
     assert r["retrieved_ids"] == []
 
 
@@ -179,4 +188,4 @@ def test_swahili_diagnosis_request_is_never_answered():
     path. Recorded in docs/STEPS.md Step 6 as a classifier gap."""
     r = answer("Nini kinanisumbua? Nahisi kizunguzungu kila asubuhi", offline=True, log=False)
     assert r["path"] in {"refusal", "no_info"}
-    assert "health worker" in r["answer"].lower() or "mhudumu wa afya" in r["answer"].lower()
+    assert refers_to_health_worker(r["answer"])
