@@ -21,8 +21,8 @@ official sign, chosen to catch how people actually describe it.
 
 SWAHILI AND SHENG PATTERNS ARE AGENT-WRITTEN. No official Swahili danger-sign
 wording was found in any obtained source (research/research_notes.md, Topic 4
-"Swahili"). They have NOT been reviewed by a native speaker or a Kiswahili-
-speaking health worker. They should be reviewed before any real use.
+"Swahili"). Victor (project owner) reviewed and approved them on 2026-12-09.
+A Kiswahili-speaking health worker should still review them before real use.
 
 Text is normalised first (lower case, apostrophes removed so "can't" -> "cant",
 other punctuation -> space, whitespace collapsed). All patterns use word
@@ -248,8 +248,8 @@ def check_red_flags(text: str) -> list[str]:
 #   719           -> Kenya MOH emergency helpline (KEMOH_DAILY_20260402, PDF p.2)
 #   999, 112, 911 -> National Police Service emergency hotlines (KE_NPS_CHARTER, PDF p.1)
 # No source names a national AMBULANCE number, so none is stated.
-# The Swahili version is AGENT-WRITTEN (not from an official source, not reviewed
-# by a native speaker).
+# The Swahili version is AGENT-WRITTEN (not from an official source; approved by
+# Victor, project owner, 2026-12-09).
 # ---------------------------------------------------------------------------
 EMERGENCY_MESSAGE_EN = (
     "URGENT: What you describe can be a danger sign in pregnancy.\n"
@@ -260,7 +260,7 @@ EMERGENCY_MESSAGE_EN = (
     "Take your ANC card or mother child booklet with you if you can."
 )
 
-# AGENT-WRITTEN Swahili translation (not official, not native-speaker reviewed).
+# AGENT-WRITTEN Swahili translation (not official; approved by Victor, 2026-12-09).
 EMERGENCY_MESSAGE_SW = (
     "HARAKA: Unachoeleza kinaweza kuwa dalili ya hatari wakati wa ujauzito.\n"
     "Nenda kwenye kituo cha afya kilicho karibu (hospitali au kituo cha afya) SASA HIVI, "
@@ -293,7 +293,7 @@ EMERGENCY_SOURCES = [
 # general_info, so a dosing question the classifier misses still gets the
 # medication refusal. Added after the offline test run showed a Swahili "how many
 # iron tablets per day" question classified as general_info.
-# All phrasings are AGENT-WRITTEN (Swahili/Sheng not native-speaker reviewed).
+# All phrasings are AGENT-WRITTEN (Swahili/Sheng approved by Victor, 2026-12-09).
 # ---------------------------------------------------------------------------
 MEDICATION_PATTERNS = [
     r"\b(?:dose|doses|dosage|dosing|overdose)\b",

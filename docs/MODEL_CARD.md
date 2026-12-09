@@ -70,7 +70,7 @@ So the chatbot misses an emergency only when both the rules and the classifier m
 | test | 54 | 17 | 12 | 9 | 8 | 8 |
 
 - Test languages: 40 English, 8 Swahili, 6 Sheng.
-- Emergency questions are based on the WHO (PCPNC 2015) and Kenya MOH (2011) danger-sign lists. Swahili and Sheng wording was written by an agent and has not been checked by a native speaker.
+- Emergency questions are based on the WHO (PCPNC 2015) and Kenya MOH (2011) danger-sign lists. Swahili and Sheng wording was written by an agent and reviewed and approved by Victor (project owner) on 2026-12-09.
 
 ## 7. How it was built (tuning and threshold)
 
@@ -157,7 +157,7 @@ Applied: WHO *Ethics and Governance of Artificial Intelligence for Health* (2021
 ## 11. Caveats and recommendations
 
 - **Synthetic data only.** All 355 questions were written by an AI agent. Real users write differently; real-world performance is unknown and probably lower.
-- **Agent-written Swahili and Sheng,** not checked by native speakers.
+- **Agent-written Swahili and Sheng,** reviewed and approved by Victor (project owner) on 2026-12-09, but not taken from an official source or reviewed by a health worker.
 - **Small test set.** 54 questions, 12 emergencies. One error changes emergency recall by about 8 points, so the 0.9167 has a wide margin of uncertainty. Val (53 rows) is also small, and the threshold choice rests on it.
 - **Val looked easier than test** (val macro F1 0.9425 vs test 0.8583), which suggests the val score is optimistic.
 - **Not a medical device** and not clinically validated.

@@ -6,7 +6,7 @@ the classifier cannot run (fail safe: refuse and refer, never guess).
 
 English text is agent-written plain language based on the brief's scope rules.
 The Swahili lines are AGENT-WRITTEN translations (not from an official source,
-not reviewed by a native speaker).
+approved by Victor, project owner, 2026-12-09).
 """
 
 from __future__ import annotations

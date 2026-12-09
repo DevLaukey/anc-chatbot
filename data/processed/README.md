@@ -41,7 +41,7 @@ Counts by label and language:
 | out_of_scope | 39 | 8 | 5 | 52 |
 | **total** | 256 | 66 | 33 | 355 |
 
-Emergency questions are based only on the danger-sign list in the research notes (WHO PCPNC 2015 and Kenya MOH 2011). The Swahili and Sheng wording is written by the agent, not taken from an official source, and has not been checked by a native speaker.
+Emergency questions are based only on the danger-sign list in the research notes (WHO PCPNC 2015 and Kenya MOH 2011). The Swahili and Sheng wording is written by the agent, not taken from an official source, and was reviewed and approved by Victor (project owner) on 2026-12-09.
 
 **Correction after validation (2026-12-09):** rows 328, 345 and 349 were relabelled from `out_of_scope` to `medication_dosing` because each asks about a medicine (Agent 3 found row 349; 328 and 345 were changed for consistency).
 

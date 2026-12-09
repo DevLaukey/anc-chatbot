@@ -101,4 +101,4 @@ From `docs/PROJECT_BRIEF.md` section 2 and `docs/STEPS.md`:
 
 ## H. Limitations to state in the memo
 
-See `docs/LIMITATIONS.md`. The most important: synthetic data; Swahili and Sheng not reviewed by native speakers; classifier emergency recall below target; small test sets (54 and 30); LLM judge with low agreement on one item (kappa 0.36); Kenya guidance from 2011; no verified ambulance number; not clinically validated.
+See `docs/LIMITATIONS.md`. The most important: synthetic data; agent-written Swahili and Sheng (approved by Victor, not from an official source); classifier emergency recall below target; small test sets (54 and 30); LLM judge with low agreement on one item (kappa 0.36); Kenya guidance from 2011; no verified ambulance number; not clinically validated.

@@ -56,7 +56,7 @@ This datasheet covers three datasets:
 - **KB:** Agent 1 downloaded the source documents from official sites only (WHO, Kenya MOH, National Police Service, DHS Program), recorded a sha256 fingerprint for each, and extracted text with page markers (`research/extracted/`). Agent 1 wrote `research/research_notes.md` with page references and short quotes. Agent 2 paraphrased the notes into KB entries.
 - **Questions:** written by Agent 2 (an AI agent). Not collected from people. Emergency questions are based on the verified danger-sign list (WHO_PCPNC 2015 and KEMOH_OBSPERI 2011).
 - **Evaluation set:** written by Agent 6, then checked against all 355 dataset questions for near-copies (`eval/check_overlap.py`). Final highest similarity 0.672; none at or above 0.8 (`eval/eval_set_overlap.csv`).
-- **Swahili and Sheng:** all written by agents. No official Swahili danger-sign wording was found in any obtained source (`research/research_notes.md`, Topic 4 "Swahili"). Not reviewed by a native speaker.
+- **Swahili and Sheng:** all written by agents. No official Swahili danger-sign wording was found in any obtained source (`research/research_notes.md`, Topic 4 "Swahili"). Wording reviewed and approved by Victor (project owner) on 2026-12-09.
 - **Time frame:** all created on 2026-12-09. Sources accessed on 2026-12-09.
 
 ## 4. Preprocessing, cleaning and labelling
@@ -82,7 +82,7 @@ This datasheet covers three datasets:
 - Owner: Victor. No maintenance plan exists beyond the prototype.
 - To rebuild the splits after a change: `python data/processed/make_splits.py`. To recheck sources and leakage: `python data/validation/validate_checks.py sha256` and `python data/validation/validate_checks.py leakage`.
 - Any new or changed KB entry must be checked again against its source and get a new `last_verified` date before the chatbot uses it.
-- Known updates needed: native-speaker review of Swahili and Sheng; the newer Kenyan ANC guideline and the MCH Handbook if Victor can obtain them; more real-sounding emergency questions in Swahili (especially baby moving less).
+- Known updates needed: the newer Kenyan ANC guideline and the MCH Handbook if Victor can obtain them; more real-sounding emergency questions in Swahili (especially baby moving less).
 
 ## FAIR notes
 

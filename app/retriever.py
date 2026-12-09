@@ -7,7 +7,7 @@ whose cosine similarity is at least ``MIN_SIMILARITY``.
 The KB is in English. To let Swahili / Sheng questions find the right entries,
 the query is expanded with English equivalents from a small glossary
 (``QUERY_GLOSSARY``). The glossary is AGENT-WRITTEN (not from an official
-source, not native-speaker reviewed); it only affects which entries are
+source; approved by Victor, 2026-12-09); it only affects which entries are
 retrieved, never the text shown to the user.
 """
 

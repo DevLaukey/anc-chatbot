@@ -235,3 +235,10 @@ These numbers need no LLM: the rules, the classifier and retrieval decide the ro
 
 - **What:** Wrote `docs/Reflection_Memo.docx`, Victor's 2-page memo (use case, before/after chart, design trade-offs, limitations, scaling needs), from `docs/MEMO_INPUTS.md` and the live evaluation. Every figure in it comes from `research/context_statistics.csv`, `model/metrics.json` or `eval/evaluation_report.md`. Added it to `docs/FILE_GUIDE.md`. Fixed the issue Agent 7 found: `eval/report.py` now adds the v1 caution note only in `--mode live`, so the mock report no longer carries it (the live report is unchanged).
 - **Files changed:** `docs/Reflection_Memo.docx`, `docs/FILE_GUIDE.md`, `eval/report.py`, `eval/dry_run/evaluation_report_mock.md`, `docs/STEPS.md`.
+
+## Step 9. Victor's decisions (Orchestrator, 2026-12-09)
+
+- **Refusal citations:** Victor decided refusal and "no information" replies stay without citations (no KB entry is used, so a citation would mislead). Answered replies keep their citations. No code change.
+- **Swahili and Sheng:** Victor reviewed and approved the agent-written Swahili and Sheng wording (questions, danger-sign patterns, retrieval glossary, message text). Docs, code comments and the memo were updated to say so. The wording is still not from an official source and has not been reviewed by a health worker.
+- **Check:** `python -m pytest -q` (offline, no key): 233 passed.
+- **Files changed:** `docs/LIMITATIONS.md`, `docs/DATASHEET.md`, `docs/MODEL_CARD.md`, `docs/MEMO_INPUTS.md`, `docs/Reflection_Memo.docx`, `data/processed/README.md`, `app/safety_rules.py`, `app/templates.py`, `app/retriever.py` (comments only), `tests/test_safety.py` (docstring only), `docs/STEPS.md`.

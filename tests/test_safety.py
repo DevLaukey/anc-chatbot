@@ -7,7 +7,7 @@ by app/safety_rules.py (data/validation/conflicts.md section 3).
 The English cases include the official wording verbatim (e.g. "fast or
 difficult breathing") plus a plain-language paraphrase. The Swahili cases are
 AGENT-WRITTEN (no official Swahili wording exists in the obtained sources) and
-are not native-speaker reviewed.
+were approved by Victor (project owner) on 2026-12-09.
 """
 
 from __future__ import annotations
