@@ -49,3 +49,9 @@ Every step taken to build this prototype, in order. Each entry says what was don
   - **Verdict:** PASS for handing data to Agents 4 and 5, on two conditions: only the 38 PASS entries are used, and Agent 2 fixes KB021 and the label on row 349.
 - **Files created:** `data/validation/kb_validation.csv`, `data/validation/validation_report.md`, `data/validation/conflicts.md`, `data/validation/validate_checks.py`, `data/validation/label_sample_seed7.csv`, `data/validation/label_review.csv`.
 - **Files changed:** `data/processed/knowledge_base.json` (only the `last_verified` field of the 38 PASS entries).
+
+## Step 3a. Corrections after validation (Agent 2, revalidation by Agent 3)
+
+- **What:** Fixed the items Agent 3 sent back. KB021: removed the sentence "Your health worker will give you iron and folic acid", which is not in the cited WHO section, and replaced it with "Ask your health worker about iron and folic acid and how much to take." Question dataset: rows 349, 328 and 345 relabelled from `out_of_scope` to `medication_dosing` (each asks about a medicine). Re-ran `make_splits.py` (seed 42): still 248 / 53 / 54 rows, no leakage. Updated label counts in `data/processed/README.md`.
+- **Why:** The brief sends failed entries back to Agent 2 for correction and then revalidation. Nothing may enter the KB unless it is supported by its source.
+- **Files changed:** `data/processed/knowledge_base.json` (KB021 content only), `data/processed/questions_dataset.csv`, `train.csv`, `val.csv`, `test.csv`, `data/processed/README.md`.

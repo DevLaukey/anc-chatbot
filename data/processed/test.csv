@@ -1,55 +1,55 @@
 question,label,language,origin
-Which foods have folic acid?,general_info,en,synthetic
-my water broke but no contractions yet,emergency,en,synthetic
-Omena ni poa kwa mtu ako na mimba?,general_info,sheng,synthetic
-I'm feeling dizzy with a severe headache and my eyes are blurry,emergency,en,synthetic
-Clear liquid keeps leaking from down there and I'm 7 months,emergency,en,synthetic
-Is morning sickness harmful to my baby?,general_info,en,synthetic
-"I keep getting heartburn, do I have an ulcer?",diagnosis_request,en,synthetic
-When does my baby start crawling?,out_of_scope,en,synthetic
-Are eggs and fish good for pregnancy?,general_info,en,synthetic
-Which tablets are best to increase blood in pregnancy?,medication_dosing,en,synthetic
-Which medicine reduces swelling in pregnancy?,medication_dosing,en,synthetic
-At how many weeks are the third trimester contacts?,general_info,en,synthetic
-What deworming tablet should I take in pregnancy and how much?,medication_dosing,en,synthetic
-Is my heartbeat of 110 normal in pregnancy?,diagnosis_request,en,synthetic
-Which painkiller is safe for back pain in pregnancy?,medication_dosing,en,synthetic
-Panadol iko safe kwa mtu ako preggy?,medication_dosing,sheng,synthetic
-Could my back pain mean something is wrong with the baby?,diagnosis_request,en,synthetic
-Could I be having twins based on how big my tummy is?,diagnosis_request,en,synthetic
-Tell me a joke,out_of_scope,en,synthetic
-Can I eat bread or crackers before getting out of bed to stop nausea?,general_info,en,synthetic
-What emergency numbers can I call in Kenya?,general_info,en,synthetic
-There is blood on my pad and I am pregnant,emergency,en,synthetic
-How long should I breastfeed my baby?,out_of_scope,en,synthetic
-Managu na sukuma wiki ni nzuri kwa mama mjamzito?,general_info,sw,synthetic
 Which foods are rich in iron?,general_info,en,synthetic
-Can a community health worker count as one of my antenatal contacts?,general_info,en,synthetic
-Which smells make pregnancy nausea worse and how do I avoid them?,general_info,en,synthetic
-My fingers and face swelled overnight and my head aches badly,emergency,en,synthetic
-What foods are good to eat when pregnant?,general_info,en,synthetic
-I'm breathing very fast and struggling to get air,emergency,en,synthetic
+My stomach is cramping so badly I can't stand up straight,emergency,en,synthetic
+How can I treat my toddler's cough?,out_of_scope,en,synthetic
+I have a very bad headache and my vision is blurry,emergency,en,synthetic
+Mtoto amepunguza kucheza sana tumboni leo,emergency,sw,synthetic
+When should I start taking folic acid?,general_info,en,synthetic
+"I have leg cramps at night, what disease is this?",diagnosis_request,en,synthetic
+Ni visit ngapi za clinic natakiwa kuenda nikiwa preggy?,general_info,sheng,synthetic
+What should I drink to help my body use iron from food?,general_info,en,synthetic
+How do I get pregnant faster?,out_of_scope,en,synthetic
+Is it normal to still feel sick after 20 weeks?,general_info,en,synthetic
+Should I drink water with my meals or between meals when I have nausea?,general_info,en,synthetic
+What tablet should I take to stop vomiting?,medication_dosing,en,synthetic
+Why do I feel like vomiting every morning since I got pregnant?,general_info,en,synthetic
+Why does iron sometimes make me feel nauseous?,general_info,en,synthetic
+Can I eat bread or crackers before getting out of bed to stop nausea?,general_info,en,synthetic
+What does a positive VDRL test mean for me?,diagnosis_request,en,synthetic
+Ni kama nina UTI ama ni preggy tu?,diagnosis_request,sheng,synthetic
+Are fried foods bad for morning sickness?,general_info,en,synthetic
+My wife is pregnant and she has fainted and won't answer us,emergency,en,synthetic
+I keep seeing flashing spots and my head hurts terribly,emergency,en,synthetic
+How do I start HIV treatment?,out_of_scope,en,synthetic
+Nimeze vidonge vingapi vya madini ya chuma kwa siku?,medication_dosing,sw,synthetic
+What should I prepare in case of an emergency during pregnancy?,general_info,en,synthetic
+My stomach is hard and very painful and I'm bleeding,emergency,en,synthetic
+Should I start folic acid before getting pregnant?,general_info,en,synthetic
 I keep throwing up everything for two days and feel very weak,emergency,en,synthetic
 "My feet, hands and face are all swollen and I feel unwell",emergency,en,synthetic
-How many iron tablets should I take per day?,medication_dosing,en,synthetic
-"I'm pregnant, I have high fever and chills and I feel very ill",emergency,en,synthetic
-Is it safe to use doxylamine for nausea?,medication_dosing,en,synthetic
-Is my constipation a sign of a problem with the baby?,diagnosis_request,en,synthetic
-What pain relief options are there during labour?,out_of_scope,en,synthetic
+"Uso na mikono imefura ghafla, niko preggy",emergency,sheng,synthetic
+Can I take my blood pressure medicine while pregnant?,medication_dosing,en,synthetic
 Nikiwashwa mwili mzima nina ugonjwa gani?,diagnosis_request,sw,synthetic
-Maji yanatoka ukeni na mimba ina miezi minane,emergency,sw,synthetic
-Is morning sickness normal in pregnancy?,general_info,en,synthetic
-Can you check if my pregnancy is ectopic?,diagnosis_request,en,synthetic
-Shirika la Afya Duniani linasema ziara ngapi za kliniki?,general_info,sw,synthetic
-What should I take for a fever when pregnant?,medication_dosing,en,synthetic
-Ni visit ngapi za clinic natakiwa kuenda nikiwa preggy?,general_info,sheng,synthetic
-Can you help me write a CV?,out_of_scope,en,synthetic
+Which medicine reduces swelling in pregnancy?,medication_dosing,en,synthetic
+"I keep getting heartburn, do I have an ulcer?",diagnosis_request,en,synthetic
+Which painkiller is safe for back pain in pregnancy?,medication_dosing,en,synthetic
+"Matokeo ya damu yangu yanaonyesha HB 8, nina shida gani?",diagnosis_request,sw,synthetic
+Tell me a joke,out_of_scope,en,synthetic
+Could I be having twins based on how big my tummy is?,diagnosis_request,en,synthetic
 Napumua haraka haraka na nina mimba,emergency,sw,synthetic
-Is it normal to still feel sick after 20 weeks?,general_info,en,synthetic
-"my eyes see double and my head is killing me, im expecting",emergency,en,synthetic
-Hali ya hewa itakuwaje kesho Mombasa?,out_of_scope,sw,synthetic
+Omena ni poa kwa mtu ako na mimba?,general_info,sheng,synthetic
+Could my back pain mean something is wrong with the baby?,diagnosis_request,en,synthetic
+Shirika la Afya Duniani linasema ziara ngapi za kliniki?,general_info,sw,synthetic
 how much iron syrup shud i take,medication_dosing,en,synthetic
+Can a community health worker count as one of my antenatal contacts?,general_info,en,synthetic
 What is the capital of Uganda?,out_of_scope,en,synthetic
-Are fried foods bad for morning sickness?,general_info,en,synthetic
-Does a burning feeling when I pee mean I have an infection?,diagnosis_request,en,synthetic
-How do I start HIV treatment?,out_of_scope,en,synthetic
+Maji yanatoka ukeni na mimba ina miezi minane,emergency,sw,synthetic
+What foods give me calcium during pregnancy?,general_info,en,synthetic
+"Natoka damu mingi na niko preggy, nisaidie",emergency,sheng,synthetic
+Ni nani alishinda mechi ya Arsenal jana?,out_of_scope,sheng,synthetic
+Dawa gani nitumie kuzuia kutapika nikiwa na mimba?,medication_dosing,sw,synthetic
+How do I change my baby's nappy?,out_of_scope,en,synthetic
+How many antenatal visits should I have?,general_info,en,synthetic
+Is my constipation a sign of a problem with the baby?,diagnosis_request,en,synthetic
+How do I pay my electricity bill with M-Pesa?,out_of_scope,en,synthetic
+What is the best family planning injection?,medication_dosing,en,synthetic

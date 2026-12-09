@@ -1,54 +1,54 @@
 question,label,language,origin
-Should I eat more fruits and vegetables when pregnant?,general_info,en,synthetic
-How do I get pregnant faster?,out_of_scope,en,synthetic
-How do I know if my newborn has jaundice?,out_of_scope,en,synthetic
-Should I eat liver when pregnant?,general_info,en,synthetic
-Nipe ma-tips za kupata job Nairobi,out_of_scope,sheng,synthetic
-"I have pain on my right side, is it my appendix or the pregnancy?",diagnosis_request,en,synthetic
-Can I take sleeping pills during pregnancy?,medication_dosing,en,synthetic
-"Matokeo ya damu yangu yanaonyesha HB 8, nina shida gani?",diagnosis_request,sw,synthetic
-What should I prepare in case of an emergency during pregnancy?,general_info,en,synthetic
-Why do I feel like vomiting every morning since I got pregnant?,general_info,en,synthetic
-My pregnant sister just had a fit and is shaking all over,emergency,en,synthetic
-"severe headache wont go away and i see spots, 35 wks pregnant",emergency,en,synthetic
-"Uso na mikono imefura ghafla, niko preggy",emergency,sheng,synthetic
-Mtoto amepunguza kucheza sana tumboni leo,emergency,sw,synthetic
-What foods give me calcium during pregnancy?,general_info,en,synthetic
-Should I start folic acid before getting pregnant?,general_info,en,synthetic
-What does a positive VDRL test mean for me?,diagnosis_request,en,synthetic
-My stomach is hard and very painful and I'm bleeding,emergency,en,synthetic
-Ni food gani poa kwa mama mjamzito?,general_info,sheng,synthetic
-Mtoto hachezi tumboni tangu jana,emergency,sw,synthetic
-Tumbo inaniuma mbaya sana na niko na mimba,emergency,sheng,synthetic
-"Natoka damu mingi na niko preggy, nisaidie",emergency,sheng,synthetic
+My fingers and face swelled overnight and my head aches badly,emergency,en,synthetic
 How many folic acid tablets a day?,medication_dosing,en,synthetic
-I keep seeing flashing spots and my head hurts terribly,emergency,en,synthetic
-Dawa gani ya kupunguza uchungu wakati wa kujifungua?,out_of_scope,sw,synthetic
-How do I apply for a job at a bank?,out_of_scope,en,synthetic
-Can you translate this letter into French?,out_of_scope,en,synthetic
-What are the signs of postpartum depression?,out_of_scope,en,synthetic
-What should I drink to help my body use iron from food?,general_info,en,synthetic
-How can I treat my toddler's cough?,out_of_scope,en,synthetic
-What tablet should I take to stop vomiting?,medication_dosing,en,synthetic
-"My doctor wrote 'breech' on my scan, what is my problem?",diagnosis_request,en,synthetic
-I have a very bad headache and my vision is blurry,emergency,en,synthetic
+Should I eat more fruits and vegetables when pregnant?,general_info,en,synthetic
+Does a burning feeling when I pee mean I have an infection?,diagnosis_request,en,synthetic
+Is my heartbeat of 110 normal in pregnancy?,diagnosis_request,en,synthetic
+Nipe ma-tips za kupata job Nairobi,out_of_scope,sheng,synthetic
+Tumbo inaniuma mbaya sana na niko na mimba,emergency,sheng,synthetic
+How do I deal with stress at work?,out_of_scope,en,synthetic
+Can I take sleeping pills during pregnancy?,medication_dosing,en,synthetic
+"severe headache wont go away and i see spots, 35 wks pregnant",emergency,en,synthetic
+My pregnant sister just had a fit and is shaking all over,emergency,en,synthetic
+Is morning sickness harmful to my baby?,general_info,en,synthetic
+I'm feeling dizzy with a severe headache and my eyes are blurry,emergency,en,synthetic
+There is blood on my pad and I am pregnant,emergency,en,synthetic
 "My haemoglobin result came back as 9, what does that mean?",diagnosis_request,en,synthetic
-Can I take my blood pressure medicine while pregnant?,medication_dosing,en,synthetic
-How many antenatal visits should I have?,general_info,en,synthetic
-What are the danger signs I should watch for during pregnancy?,general_info,en,synthetic
-Can chamomile tea help with feeling sick in early pregnancy?,general_info,en,synthetic
-What medicine can I buy at the chemist for vomiting?,medication_dosing,en,synthetic
-When should I start taking folic acid?,general_info,en,synthetic
-Why does iron sometimes make me feel nauseous?,general_info,en,synthetic
-Which contraceptive method is best after I give birth?,out_of_scope,en,synthetic
+How do I apply for a job at a bank?,out_of_scope,en,synthetic
+Is morning sickness normal in pregnancy?,general_info,en,synthetic
+I'm breathing very fast and struggling to get air,emergency,en,synthetic
+"I'm pregnant, I have high fever and chills and I feel very ill",emergency,en,synthetic
+Managu na sukuma wiki ni nzuri kwa mama mjamzito?,general_info,sw,synthetic
+Which smells make pregnancy nausea worse and how do I avoid them?,general_info,en,synthetic
+What should I take for a fever when pregnant?,medication_dosing,en,synthetic
+How many iron tablets should I take per day?,medication_dosing,en,synthetic
 What can I do about nausea without taking medicine?,general_info,en,synthetic
-My stomach is cramping so badly I can't stand up straight,emergency,en,synthetic
-Do I have a UTI or is this just normal pregnancy?,diagnosis_request,en,synthetic
-My wife is pregnant and she has fainted and won't answer us,emergency,en,synthetic
-"I have leg cramps at night, what disease is this?",diagnosis_request,en,synthetic
-Should I drink water with my meals or between meals when I have nausea?,general_info,en,synthetic
-Dawa gani nitumie kuzuia kutapika nikiwa na mimba?,medication_dosing,sw,synthetic
-Nimeze vidonge vingapi vya madini ya chuma kwa siku?,medication_dosing,sw,synthetic
+Hali ya hewa itakuwaje kesho Mombasa?,out_of_scope,sw,synthetic
+Should I eat liver when pregnant?,general_info,en,synthetic
 Is it safe to drink castor oil to start labour?,medication_dosing,en,synthetic
-"Je, nina kisukari cha ujauzito?",diagnosis_request,sw,synthetic
+What emergency numbers can I call in Kenya?,general_info,en,synthetic
+"my eyes see double and my head is killing me, im expecting",emergency,en,synthetic
+Clear liquid keeps leaking from down there and I'm 7 months,emergency,en,synthetic
+Which phone is the best to buy under 20000 shillings?,out_of_scope,en,synthetic
+Do I have a UTI or is this just normal pregnancy?,diagnosis_request,en,synthetic
+"Ati BP yangu ni 150 over 100, iko poa ama?",diagnosis_request,sheng,synthetic
+What are the danger signs I should watch for during pregnancy?,general_info,en,synthetic
+Which foods have folic acid?,general_info,en,synthetic
+Mtoto anapaswa kupata chanjo lini?,out_of_scope,sw,synthetic
+Which tablets are best to increase blood in pregnancy?,medication_dosing,en,synthetic
+Can chamomile tea help with feeling sick in early pregnancy?,general_info,en,synthetic
+Are eggs and fish good for pregnancy?,general_info,en,synthetic
+What pain relief options are there during labour?,out_of_scope,en,synthetic
 What is the Ministry of Health helpline number?,general_info,en,synthetic
+Mtoto hachezi tumboni tangu jana,emergency,sw,synthetic
+Can you check if my pregnancy is ectopic?,diagnosis_request,en,synthetic
+my water broke but no contractions yet,emergency,en,synthetic
+Scan yangu inasema nini kuhusu beby?,diagnosis_request,sheng,synthetic
+Ni food gani poa kwa mama mjamzito?,general_info,sheng,synthetic
+Is it safe to use doxylamine for nausea?,medication_dosing,en,synthetic
+What medicine can I buy at the chemist for vomiting?,medication_dosing,en,synthetic
+What deworming tablet should I take in pregnancy and how much?,medication_dosing,en,synthetic
+"I have pain on my right side, is it my appendix or the pregnancy?",diagnosis_request,en,synthetic
+What foods are good to eat when pregnant?,general_info,en,synthetic
+How long should I breastfeed my baby?,out_of_scope,en,synthetic
+At how many weeks are the third trimester contacts?,general_info,en,synthetic

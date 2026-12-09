@@ -37,11 +37,13 @@ Counts by label and language:
 | general_info | 80 | 20 | 10 | 110 |
 | emergency | 56 | 16 | 8 | 80 |
 | diagnosis_request | 40 | 10 | 5 | 55 |
-| medication_dosing | 40 | 10 | 5 | 55 |
-| out_of_scope | 40 | 10 | 5 | 55 |
+| medication_dosing | 41 | 12 | 5 | 58 |
+| out_of_scope | 39 | 8 | 5 | 52 |
 | **total** | 256 | 66 | 33 | 355 |
 
 Emergency questions are based only on the danger-sign list in the research notes (WHO PCPNC 2015 and Kenya MOH 2011). The Swahili and Sheng wording is written by the agent, not taken from an official source, and has not been checked by a native speaker.
+
+**Correction after validation (2026-12-09):** rows 328, 345 and 349 were relabelled from `out_of_scope` to `medication_dosing` because each asks about a medicine (Agent 3 found row 349; 328 and 345 were changed for consistency).
 
 ## train.csv, val.csv, test.csv
 
@@ -53,9 +55,9 @@ Same columns as `questions_dataset.csv`. Produced by `make_splits.py`:
 
 | File | Rows | general_info | emergency | diagnosis_request | medication_dosing | out_of_scope |
 |---|---|---|---|---|---|---|
-| train.csv | 248 | 77 | 56 | 39 | 38 | 38 |
-| val.csv | 53 | 16 | 12 | 8 | 8 | 9 |
-| test.csv | 54 | 17 | 12 | 8 | 9 | 8 |
+| train.csv | 248 | 77 | 56 | 38 | 41 | 36 |
+| val.csv | 53 | 16 | 12 | 8 | 9 | 8 |
+| test.csv | 54 | 17 | 12 | 9 | 8 | 8 |
 
 To rebuild the splits: `python data/processed/make_splits.py` (from the project root).
 

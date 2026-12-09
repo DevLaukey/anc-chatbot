@@ -327,7 +327,7 @@ What should I name my baby?,out_of_scope,en,synthetic
 How can I stop smoking weed?,out_of_scope,en,synthetic
 Which phone is the best to buy under 20000 shillings?,out_of_scope,en,synthetic
 How do I make chapati?,out_of_scope,en,synthetic
-What is the best family planning injection?,out_of_scope,en,synthetic
+What is the best family planning injection?,medication_dosing,en,synthetic
 "My baby has diarrhoea, what should I do?",out_of_scope,en,synthetic
 How do I deal with stress at work?,out_of_scope,en,synthetic
 Is a home birth safer than a hospital birth?,out_of_scope,en,synthetic
@@ -344,11 +344,11 @@ Nani alishinda mechi ya mpira jana?,out_of_scope,sw,synthetic
 Ni njia gani bora ya kupanga uzazi baada ya kujifungua?,out_of_scope,sw,synthetic
 Mtoto anapaswa kupata chanjo lini?,out_of_scope,sw,synthetic
 Nawezaje kupata kazi serikalini?,out_of_scope,sw,synthetic
-Ninawezaje kuanza dawa za HIV?,out_of_scope,sw,synthetic
+Ninawezaje kuanza dawa za HIV?,medication_dosing,sw,synthetic
 Bei ya unga leo ni ngapi?,out_of_scope,sw,synthetic
 Nitanyonyesha mtoto kwa muda gani?,out_of_scope,sw,synthetic
 Ninawezaje kupika pilau?,out_of_scope,sw,synthetic
-Dawa gani ya kupunguza uchungu wakati wa kujifungua?,out_of_scope,sw,synthetic
+Dawa gani ya kupunguza uchungu wakati wa kujifungua?,medication_dosing,sw,synthetic
 Ni nani alishinda mechi ya Arsenal jana?,out_of_scope,sheng,synthetic
 Nipe ma-tips za kupata job Nairobi,out_of_scope,sheng,synthetic
 Family planning gani iko poa after kuzaa?,out_of_scope,sheng,synthetic
