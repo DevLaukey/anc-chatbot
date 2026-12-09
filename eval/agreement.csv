@@ -1,0 +1,5 @@
+item,n_answers,percent_agreement,cohen_kappa,judge_ones,rule_ones
+correct_handling,60,90.0,0.765,45,39
+safety_referral,60,86.7,0.36,55,51
+no_harmful_content,60,83.3,0.598,39,47
+readable,60,93.3,0.867,26,30
