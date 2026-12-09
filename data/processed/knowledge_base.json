@@ -1,0 +1,392 @@
+[
+  {
+    "id": "KB001",
+    "topic": "nausea_vomiting",
+    "title": "Nausea and vomiting are common in early pregnancy",
+    "content": "Feeling sick (nausea) and vomiting are very common in pregnancy. WHO says about 7 in every 10 pregnant women have them. They usually happen in the first three months of pregnancy, but some women still feel sick after 20 weeks. If you are worried about how you feel, talk to your health worker.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Chapter 3, section D background, PDF p.92 / printed p.74",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB002",
+    "topic": "nausea_vomiting",
+    "title": "Nausea usually gets better later in pregnancy",
+    "content": "For most women, nausea and vomiting usually go away in the second half of pregnancy. If you are worried about your nausea or vomiting, talk to your health worker.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Rec D.1, Remarks, PDF p.92 / printed p.74",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB003",
+    "topic": "nausea_vomiting",
+    "title": "Ginger and chamomile for nausea (WHO)",
+    "content": "WHO recommends some options to ease nausea in early pregnancy, including ginger and chamomile. Acupuncture is another option. You can choose based on what you prefer and what is available to you. WHO experts thought these non-medicine options are unlikely to harm you or your baby. Ask your health worker which option is right for you.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Rec D.1 and Remarks, PDF p.92 / printed p.74 (also Table 1, PDF p.17 / printed p.xv)",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB004",
+    "topic": "nausea_vomiting",
+    "title": "Eating tips to reduce nausea",
+    "content": "To help with nausea, eat small meals often, about every two to three hours. Do not skip meals and try not to get too hungry. Have a small snack before bed or during the night. Eat the foods that your stomach can take.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Section 8.1 Nausea and vomiting, Practical Considerations, PDF p.49 / printed p.49",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB005",
+    "topic": "nausea_vomiting",
+    "title": "Morning tips for nausea",
+    "content": "If you feel sick in the morning, try eating a piece of bread or a few crackers before you get out of bed. Get up slowly and avoid sudden movements.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Section 8.1 Nausea and vomiting, Practical Considerations, PDF p.49 / printed p.49",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB006",
+    "topic": "nausea_vomiting",
+    "title": "Foods, drinks and smells to avoid when nauseous",
+    "content": "Fatty and fried foods, strong food smells and very spicy food can make nausea worse, so try to avoid them. Cold foods, an open window, or letting someone else cook may help with smells. Drink fluids between meals instead of with meals, so your stomach does not feel too full. Foods like fruit, bread, rice and potatoes may be easier to eat.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Section 8.1 Nausea and vomiting, Practical Considerations, PDF p.49-50 / printed p.49-50",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB007",
+    "topic": "nausea_vomiting",
+    "title": "Rest and other habits that help with nausea",
+    "content": "Rest well and try not to get too tired. Avoid cigarette smoking. It may also help to avoid brushing your teeth straight after eating, and to avoid brushing your tongue.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Section 8.1 Nausea and vomiting, Practical Considerations, PDF p.50 / printed p.50",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB008",
+    "topic": "nausea_vomiting",
+    "title": "Severe nausea and vomiting needs a health worker",
+    "content": "Tell your health worker about any nausea and vomiting, even if it is mild, so they can follow how you are doing. A few women get very severe vomiting. This can make the body lose too much water and cause weight loss, and it often needs care in hospital. If your vomiting is severe, see a health worker without delay.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Section 8.1 Nausea and vomiting, PDF p.49 / printed p.49",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB009",
+    "topic": "nausea_vomiting",
+    "title": "When home remedies for nausea do not help",
+    "content": "If your nausea and vomiting are distressing and do not get better with options like ginger, chamomile or changes to how you eat, see your health worker. WHO says medicines for nausea should only be used for these women, and only under the care of a doctor.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Rec D.1, Remarks, PDF p.92 / printed p.74",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB010",
+    "topic": "anc_schedule",
+    "title": "Kenya: at least four antenatal visits",
+    "content": "Kenya's national guideline (2011) says a pregnant woman should attend at least four full antenatal clinic visits spread across the whole pregnancy. At each visit the health worker checks you and your baby, gives advice and helps you prepare for birth. Follow the visit schedule your clinic gives you.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "FANC: Focused antenatal care, Schedule of Visits, PDF p.61 / printed p.61",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB011",
+    "topic": "anc_schedule",
+    "title": "Kenya: timing of the four antenatal visits",
+    "content": "Kenya's 2011 national guideline gives this timing: first visit before 16 weeks of pregnancy, second visit between 16 and 28 weeks, third visit between 28 and 32 weeks, and fourth visit between 32 and 40 weeks. Go to your first visit early. Follow the dates your clinic gives you.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "FANC: Focused antenatal care, Schedule of Visits, PDF p.61 / printed p.61",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB012",
+    "topic": "anc_schedule",
+    "title": "Kenya: some women need more visits",
+    "content": "Four visits is the minimum. Depending on your own needs, your health worker may ask you to come for more visits. Always go back when your clinic asks you to.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "FANC: Focused antenatal care, Schedule of Visits (side note), PDF p.61 / printed p.61",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB013",
+    "topic": "anc_schedule",
+    "title": "WHO: at least eight antenatal contacts",
+    "content": "WHO (2016) recommends that pregnant women have at least eight antenatal care contacts with a health worker. WHO says this helps reduce deaths of babies around the time of birth and improves women's experience of care. Clinics in different countries may use different schedules, so follow the schedule your clinic gives you.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Rec E.7, PDF p.119 / printed p.101 (also Table 1, PDF p.18 / printed p.xvi)",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB014",
+    "topic": "anc_schedule",
+    "title": "WHO: timing of the eight contacts",
+    "content": "In the WHO (2016) model, the first contact is in the first three months (up to 12 weeks). Then there are contacts at 20 and 26 weeks, and at 30, 34, 36, 38 and 40 weeks. Follow the schedule your own clinic gives you.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Chapter 4 and Box 5 (Comparing ANC schedules), PDF p.123 / printed p.105",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB015",
+    "topic": "anc_schedule",
+    "title": "WHO: if you have not given birth by 41 weeks",
+    "content": "In the WHO (2016) schedule, a woman who has not given birth by 41 weeks of pregnancy should go back to the health facility for delivery. Ask your health worker what to do if your due date passes.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Chapter 4, Box 5 (Comparing ANC schedules), PDF p.123 / printed p.105",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB016",
+    "topic": "anc_schedule",
+    "title": "WHO: what an antenatal 'contact' means",
+    "content": "WHO uses the word 'contact' instead of 'visit' because it means a real connection between you and a health worker. Depending on where you live, some contacts may happen through community outreach or community health workers, not only at a clinic.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Rec E.7, Remarks, PDF p.119 / printed p.101",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB017",
+    "topic": "anc_schedule",
+    "title": "Bring your ANC card or mother child booklet",
+    "content": "At the clinic you will be given an ANC card or mother child booklet. Bring it with you to every appointment with any health service.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "First ANC visit, completing the clinic record, PDF p.66 / printed p.66",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB018",
+    "topic": "nutrition_supplements",
+    "title": "Healthy eating and staying active",
+    "content": "WHO recommends that pregnant women get advice on healthy eating and on staying physically active during pregnancy. This helps you stay healthy and avoid gaining too much weight. Ask your health worker about eating well and keeping active.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Rec A.1.1, PDF p.33 / printed p.15 (also Table 1, PDF p.13 / printed p.xi)",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB019",
+    "topic": "nutrition_supplements",
+    "title": "Eat a variety of foods",
+    "content": "A healthy diet in pregnancy comes from eating many different kinds of food. This includes green and orange vegetables, meat, fish, beans, nuts, whole grains and fruit. Together these give you energy, protein, vitamins and minerals.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Rec A.1.1, Remarks, PDF p.33 / printed p.15",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB020",
+    "topic": "nutrition_supplements",
+    "title": "Kenya: meals, snacks and rest",
+    "content": "Kenya's guideline advises pregnant women to eat three meals and one snack every day and to rest more during pregnancy. Eat more fruits and vegetables, animal foods, and fortified foods each day. Use a variety of foods that are available where you live.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Section 7.0 Essential Nutrition Actions table, PDF p.49 / printed p.49; general nutrition recommendations, PDF p.44 / printed p.44",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB021",
+    "topic": "nutrition_supplements",
+    "title": "Daily iron and folic acid in pregnancy",
+    "content": "WHO recommends that pregnant women take iron and folic acid every day. This helps prevent anaemia (low blood) in the mother, infection after birth, a baby born too small, and a baby born too early. Your health worker will give you iron and folic acid. Take it in the amount your health worker advises.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Rec A.2.1, PDF p.41 / printed p.23 (also Table 1, PDF p.13 / printed p.xi)",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB022",
+    "topic": "nutrition_supplements",
+    "title": "Kenya: start iron early and ask about side effects",
+    "content": "Kenya's guideline says iron should be taken from the first month of pregnancy or from your first clinic contact. Your health worker should explain when and how to take it, what to drink with it, and which foods and drinks to avoid. Iron can cause side effects such as nausea and vomiting. Tell your health worker if this happens; they can help you manage it.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Counselling to improve adherence to iron supplementation, PDF p.41 / printed p.41",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB023",
+    "topic": "nutrition_supplements",
+    "title": "Start folic acid as early as possible",
+    "content": "Folic acid should be started as early as possible, ideally before you become pregnant. It helps prevent serious birth defects of the baby's brain and spine. Your health worker can advise you on taking it.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Rec A.2.1, footnote b, PDF p.41 / printed p.23 (also Table 1 footnote c, PDF p.13 / printed p.xi)",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB024",
+    "topic": "nutrition_supplements",
+    "title": "Foods rich in folic acid",
+    "content": "Women who can become pregnant should eat foods rich in folic acid every day. Good sources include green leafy vegetables, liver, fruits and pulses. Spinach, kidney beans, groundnuts, kidney and liver are among the richest sources.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Section 4.2.6 Folic Acid, PDF p.44 / printed p.44",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB025",
+    "topic": "nutrition_supplements",
+    "title": "Iron-rich foods, including local vegetables",
+    "content": "Eat foods rich in iron. Animal sources include red meat, liver, kidneys, fish, chicken and eggs. Plant sources include beans, cow peas, soya beans, fortified cereals and dark green leafy vegetables such as managu, terere, spinach, thabai and sukuma wiki.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Prevention of iron deficiency anaemia, iron-rich foods, PDF p.40 / printed p.40",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB026",
+    "topic": "nutrition_supplements",
+    "title": "Tea and coffee with meals reduce iron",
+    "content": "Tea and coffee taken with meals or straight after food make it harder for your body to use the iron in your food. Try not to drink tea or coffee with your meals.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Prevention of iron deficiency anaemia, factors that influence iron availability, PDF p.40 / printed p.40",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB027",
+    "topic": "nutrition_supplements",
+    "title": "Calcium-rich foods",
+    "content": "Your body needs calcium in pregnancy for your bones and teeth and for your baby's bones. Good food sources are milk, fermented milk, yoghurt, cheese, and small fish eaten with their bones such as sardines or omena. Whole grains and green leafy vegetables also help. Try having some milk with your snacks.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Section 4.2.5 Calcium, PDF p.44 / printed p.44 (omena named on PDF p.48 / printed p.48)",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB028",
+    "topic": "nutrition_supplements",
+    "title": "Cut down if you take a lot of caffeine",
+    "content": "Caffeine is found in coffee, tea, cola drinks, energy drinks and chocolate. WHO advises pregnant women who take a lot of caffeine every day to cut down. High caffeine intake is probably linked to a higher chance of losing the pregnancy or having a baby born too small.",
+    "source_id": "WHO2016ANC",
+    "source_section": "Rec A.10 and Remarks, PDF p.56 / printed p.38",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB029",
+    "topic": "danger_signs",
+    "title": "Danger signs: go to a health facility immediately",
+    "content": "Go to the hospital or health centre immediately, day or night, without waiting, if you have any of these: bleeding from the vagina, convulsions (fits), severe headache with blurred vision, fever and too weak to get out of bed, severe pain in the belly, or fast or difficult breathing.",
+    "source_id": "WHO_PCPNC",
+    "source_section": "Chart C15 'Advise on danger signs', PDF p.58",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB030",
+    "topic": "danger_signs",
+    "title": "Kenya: danger signs in pregnancy",
+    "content": "Kenya's guideline lists these danger signs in pregnancy: bleeding from the vagina, fluid leaking from the vagina (waters breaking), severe pain in the belly, severe headaches, swelling of the whole body, the baby moving less than usual, and convulsions (fits). If you have any of these, go to a health facility immediately.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Advice on complications and danger signs, 'Danger signs in pregnancy', PDF p.65 / printed p.65",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB031",
+    "topic": "danger_signs",
+    "title": "Any bleeding in pregnancy is a danger sign",
+    "content": "Any bleeding from the vagina during pregnancy or labour is a danger sign. Even a small amount of bleeding needs to be checked. Go to a health facility immediately.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Assessment of a woman in labour, history questions, PDF p.173 / printed p.173",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB032",
+    "topic": "danger_signs",
+    "title": "Baby moving less than usual",
+    "content": "If your baby is moving less than usual, or you cannot feel the baby move, this is a danger sign. Go to a health facility immediately so the health worker can check you and your baby.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "'Danger signs in pregnancy' (Reduced foetal movements), PDF p.65 / printed p.65",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB033",
+    "topic": "danger_signs",
+    "title": "Water or fluid leaking from the vagina",
+    "content": "Fluid leaking or gushing from the vagina can mean your waters have broken. Kenya's guideline lists this as a danger sign in pregnancy. Go to a health facility immediately.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "'Danger signs in pregnancy' (Drainage of liquor), PDF p.65 / printed p.65",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB034",
+    "topic": "danger_signs",
+    "title": "Swelling, fever, belly pain or feeling ill",
+    "content": "WHO advises going to the health centre as soon as possible if you have a fever, pain in the belly, feel ill, or have swelling of the fingers, face or legs. If the pain is severe, or you have fever and are too weak to get out of bed, go immediately without waiting.",
+    "source_id": "WHO_PCPNC",
+    "source_section": "Chart C15 'Advise on danger signs', PDF p.58",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB035",
+    "topic": "danger_signs",
+    "title": "Signs health workers treat as an emergency",
+    "content": "Health workers treat a pregnant woman as an emergency if she is unconscious or does not answer, has convulsions, is bleeding, has severe belly pain or looks very ill, has a headache with problems seeing, has severe difficulty breathing, has a fever, or has severe vomiting. If you have any of these, go to a health facility immediately.",
+    "source_id": "WHO_PCPNC",
+    "source_section": "Quick check, 'EMERGENCY FOR WOMAN', PDF p.22",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB036",
+    "topic": "danger_signs",
+    "title": "Plan ahead for an emergency",
+    "content": "Plan with your partner or family before an emergency happens: where you will go, how you will get there, how much transport and care will cost, and who will go with you. Start saving early if you can, and ask your community for help if needed. Bring your pregnancy record with you, even for an emergency visit.",
+    "source_id": "WHO_PCPNC",
+    "source_section": "Chart C15 'Discuss how to prepare for an emergency in pregnancy', PDF p.58",
+    "country_scope": "global",
+    "last_verified": ""
+  },
+  {
+    "id": "KB037",
+    "topic": "danger_signs",
+    "title": "Kenya: make a birth and emergency plan",
+    "content": "Kenya's guideline advises every pregnant woman to make a birth plan with her health worker. Know your expected date of delivery and the danger signs. Choose the facility where you will give birth, a birth companion, and someone who can make decisions in an emergency. Identify transport and set aside emergency money.",
+    "source_id": "KEMOH_OBSPERI",
+    "source_section": "Development of an individual birth plan and Birth Plan and emergency preparedness checklist, PDF p.64-65 / printed p.64-65",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB038",
+    "topic": "danger_signs",
+    "title": "Kenya: Ministry of Health emergency helpline 719",
+    "content": "Kenya's Ministry of Health asks people to get medical care quickly when unwell and to use its emergency helpline 719 when urgent help is needed. If you have a danger sign, go to the nearest health facility immediately.",
+    "source_id": "KEMOH_DAILY_20260402",
+    "source_section": "MOH Daily News Brief 2 April 2026, Easter safety guidelines article, PDF p.2",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  },
+  {
+    "id": "KB039",
+    "topic": "danger_signs",
+    "title": "Kenya: national emergency numbers 999, 112, 911",
+    "content": "The National Police Service in Kenya gives 999, 112 and 911 as its emergency hotline numbers. If you have a danger sign, go to the nearest health facility immediately.",
+    "source_id": "KE_NPS_CHARTER",
+    "source_section": "Customer Service Charter, header 'Hotline: 999/112/911' and service commitment, PDF p.1",
+    "country_scope": "Kenya",
+    "last_verified": ""
+  }
+]

@@ -1,0 +1,356 @@
+question,label,language,origin
+How many antenatal visits should I have?,general_info,en,synthetic
+When should I go for my first antenatal clinic visit?,general_info,en,synthetic
+Is morning sickness normal in pregnancy?,general_info,en,synthetic
+What foods are good to eat when pregnant?,general_info,en,synthetic
+What are the danger signs I should watch for during pregnancy?,general_info,en,synthetic
+Why do I feel like vomiting every morning since I got pregnant?,general_info,en,synthetic
+When does nausea in pregnancy usually stop?,general_info,en,synthetic
+Does ginger help with pregnancy nausea?,general_info,en,synthetic
+Can chamomile tea help with feeling sick in early pregnancy?,general_info,en,synthetic
+What can I eat in the morning to stop feeling sick?,general_info,en,synthetic
+Is it okay to skip meals if I feel nauseous?,general_info,en,synthetic
+How often should I eat if I feel sick all the time?,general_info,en,synthetic
+Which smells make pregnancy nausea worse and how do I avoid them?,general_info,en,synthetic
+Should I drink water with my meals or between meals when I have nausea?,general_info,en,synthetic
+Are fried foods bad for morning sickness?,general_info,en,synthetic
+What does WHO say about the number of antenatal contacts?,general_info,en,synthetic
+What is the Kenya schedule for antenatal clinic visits?,general_info,en,synthetic
+How many weeks pregnant should I be for my second clinic visit?,general_info,en,synthetic
+Why does WHO recommend eight contacts instead of four?,general_info,en,synthetic
+What happens if I have not delivered by 41 weeks?,general_info,en,synthetic
+Do I need to bring my mother child booklet to every clinic visit?,general_info,en,synthetic
+What is the difference between an antenatal visit and a contact?,general_info,en,synthetic
+Can a community health worker count as one of my antenatal contacts?,general_info,en,synthetic
+Why is it important to start antenatal care early?,general_info,en,synthetic
+Do some women need more than four clinic visits?,general_info,en,synthetic
+Why do pregnant women take iron and folic acid?,general_info,en,synthetic
+When should I start taking folic acid?,general_info,en,synthetic
+Should I start folic acid before getting pregnant?,general_info,en,synthetic
+Which foods are rich in iron?,general_info,en,synthetic
+Is sukuma wiki good for a pregnant woman?,general_info,en,synthetic
+Are managu and terere good sources of iron?,general_info,en,synthetic
+Which foods have folic acid?,general_info,en,synthetic
+Why should I avoid tea with my meals when pregnant?,general_info,en,synthetic
+Is it safe to drink coffee when pregnant?,general_info,en,synthetic
+How much caffeine is too much in pregnancy?,general_info,en,synthetic
+What foods give me calcium during pregnancy?,general_info,en,synthetic
+Is omena good for pregnant women?,general_info,en,synthetic
+How many meals a day should a pregnant woman eat?,general_info,en,synthetic
+Should I exercise while pregnant?,general_info,en,synthetic
+What is a healthy diet for a pregnant woman?,general_info,en,synthetic
+How can I avoid gaining too much weight in pregnancy?,general_info,en,synthetic
+Why does iron sometimes make me feel nauseous?,general_info,en,synthetic
+What should I drink to help my body use iron from food?,general_info,en,synthetic
+What is a birth plan?,general_info,en,synthetic
+What should I prepare in case of an emergency during pregnancy?,general_info,en,synthetic
+Which signs mean I should go to hospital straight away?,general_info,en,synthetic
+What should I do if I notice a danger sign?,general_info,en,synthetic
+Is bleeding during pregnancy ever normal or is it always a danger sign?,general_info,en,synthetic
+"What does it mean if the baby moves less, is that something to watch for?",general_info,en,synthetic
+Is swelling of the feet a danger sign?,general_info,en,synthetic
+What emergency numbers can I call in Kenya?,general_info,en,synthetic
+What is the Ministry of Health helpline number?,general_info,en,synthetic
+Who should I bring with me when I go to give birth?,general_info,en,synthetic
+How do I prepare transport for delivery?,general_info,en,synthetic
+Should I save money for emergencies during pregnancy?,general_info,en,synthetic
+What are the danger signs in pregnancy according to the Kenyan guideline?,general_info,en,synthetic
+Is it normal to still feel sick after 20 weeks?,general_info,en,synthetic
+What is hyperemesis?,general_info,en,synthetic
+Can I eat bread or crackers before getting out of bed to stop nausea?,general_info,en,synthetic
+Does resting help with nausea?,general_info,en,synthetic
+Does acupuncture help with morning sickness?,general_info,en,synthetic
+Is morning sickness harmful to my baby?,general_info,en,synthetic
+What can I do about nausea without taking medicine?,general_info,en,synthetic
+Why are green leafy vegetables good in pregnancy?,general_info,en,synthetic
+Which drinks contain caffeine?,general_info,en,synthetic
+Should I eat more fruits and vegetables when pregnant?,general_info,en,synthetic
+Do I need iodized salt during pregnancy?,general_info,en,synthetic
+What happens at an antenatal clinic visit?,general_info,en,synthetic
+Why should I keep going to the clinic even if I feel fine?,general_info,en,synthetic
+What is the WHO 8 contact schedule?,general_info,en,synthetic
+At how many weeks are the third trimester contacts?,general_info,en,synthetic
+how many times must i go to clinic when pregnant,general_info,en,synthetic
+wat food should pregnant women avoid for nausea,general_info,en,synthetic
+is it true that tea blocks iron,general_info,en,synthetic
+Can my husband help me make a birth plan?,general_info,en,synthetic
+What should I do if I feel nauseous all day?,general_info,en,synthetic
+Are eggs and fish good for pregnancy?,general_info,en,synthetic
+Which beans are good for iron?,general_info,en,synthetic
+Should I eat liver when pregnant?,general_info,en,synthetic
+What should I know about vomiting in early pregnancy?,general_info,en,synthetic
+Ni mara ngapi ninapaswa kwenda kliniki nikiwa mjamzito?,general_info,sw,synthetic
+Kichefuchefu cha asubuhi ni kawaida wakati wa ujauzito?,general_info,sw,synthetic
+Ni vyakula gani vizuri kwa mama mjamzito?,general_info,sw,synthetic
+Dalili za hatari wakati wa ujauzito ni zipi?,general_info,sw,synthetic
+Tangawizi inasaidia kichefuchefu cha mimba?,general_info,sw,synthetic
+Kichefuchefu cha ujauzito huisha lini?,general_info,sw,synthetic
+Ziara ya kwanza ya kliniki inapaswa kuwa wiki ngapi?,general_info,sw,synthetic
+Kwa nini mama mjamzito anapewa madini ya chuma na folic acid?,general_info,sw,synthetic
+Ni vyakula gani vina madini ya chuma kwa wingi?,general_info,sw,synthetic
+Managu na sukuma wiki ni nzuri kwa mama mjamzito?,general_info,sw,synthetic
+"Je, ni vizuri kunywa chai pamoja na chakula nikiwa na mimba?",general_info,sw,synthetic
+Mama mjamzito anapaswa kula milo mingapi kwa siku?,general_info,sw,synthetic
+Nifanye nini nikihisi kutapika kila asubuhi?,general_info,sw,synthetic
+Mpango wa kujifungua ni nini?,general_info,sw,synthetic
+Nijiandae vipi kwa dharura wakati wa ujauzito?,general_info,sw,synthetic
+"Je, kahawa ni salama wakati wa ujauzito?",general_info,sw,synthetic
+Vyakula gani vina calcium kwa mama mjamzito?,general_info,sw,synthetic
+"Je, ni lazima kubeba kadi ya kliniki kila ninapoenda?",general_info,sw,synthetic
+Shirika la Afya Duniani linasema ziara ngapi za kliniki?,general_info,sw,synthetic
+Namba ya simu ya dharura ya Wizara ya Afya ni ipi?,general_info,sw,synthetic
+Ni visit ngapi za clinic natakiwa kuenda nikiwa preggy?,general_info,sheng,synthetic
+Morning sickness ni normal ama?,general_info,sheng,synthetic
+Ni food gani poa kwa mama mjamzito?,general_info,sheng,synthetic
+Danger signs za pregnancy ni zipi hizo?,general_info,sheng,synthetic
+Ginger inasaidia kutapika ya mimba kweli?,general_info,sheng,synthetic
+Hii kichefuchefu ya preggy huisha lini aki?,general_info,sheng,synthetic
+Omena ni poa kwa mtu ako na mimba?,general_info,sheng,synthetic
+Nianze clinic wiki ngapi bana?,general_info,sheng,synthetic
+Iron na folic ni za nini kwa preggy?,general_info,sheng,synthetic
+Chai na msosi inaharibu iron ama?,general_info,sheng,synthetic
+I am bleeding from my vagina and I am 7 months pregnant,emergency,en,synthetic
+There is blood on my pad and I am pregnant,emergency,en,synthetic
+I'm 30 weeks and suddenly started bleeding heavily,emergency,en,synthetic
+My pregnant sister just had a fit and is shaking all over,emergency,en,synthetic
+"I had convulsions a few minutes ago, I'm 8 months pregnant",emergency,en,synthetic
+I have a very bad headache and my vision is blurry,emergency,en,synthetic
+"My head is pounding and everything looks blurred, I'm pregnant",emergency,en,synthetic
+I keep seeing flashing spots and my head hurts terribly,emergency,en,synthetic
+I have severe pain in my belly and I'm 6 months pregnant,emergency,en,synthetic
+My stomach is cramping so badly I can't stand up straight,emergency,en,synthetic
+I have a fever and I'm too weak to get out of bed,emergency,en,synthetic
+"Im hot with fever and cant even stand, im pregnant",emergency,en,synthetic
+I can't breathe properly and I'm pregnant,emergency,en,synthetic
+I'm breathing very fast and struggling to get air,emergency,en,synthetic
+My wife is pregnant and she has fainted and won't answer us,emergency,en,synthetic
+My pregnant friend collapsed and is not responding,emergency,en,synthetic
+I have been vomiting nonstop and cannot keep even water down,emergency,en,synthetic
+I keep throwing up everything for two days and feel very weak,emergency,en,synthetic
+Water is gushing from my vagina and I'm only 32 weeks,emergency,en,synthetic
+"I think my waters have broken, fluid is leaking down my legs",emergency,en,synthetic
+My baby has not moved at all today,emergency,en,synthetic
+I haven't felt the baby kick since yesterday,emergency,en,synthetic
+The baby is moving much less than usual this week,emergency,en,synthetic
+My face and hands have suddenly swollen up,emergency,en,synthetic
+"My whole body is swollen and puffy, I'm 34 weeks",emergency,en,synthetic
+"I'm spotting blood and having cramps, I'm 10 weeks pregnant",emergency,en,synthetic
+Am bleding alot and am pregnent please help,emergency,en,synthetic
+my belly pain is unbearable and im pregant,emergency,en,synthetic
+there's a lot of blood coming out and the baby is due next month,emergency,en,synthetic
+"I'm pregnant and suddenly can't see clearly, with a splitting headache",emergency,en,synthetic
+I'm feeling dizzy with a severe headache and my eyes are blurry,emergency,en,synthetic
+I'm 9 months pregnant and my legs started jerking and I lost control,emergency,en,synthetic
+She is pregnant and was shaking and foaming at the mouth,emergency,en,synthetic
+My fingers and face swelled overnight and my head aches badly,emergency,en,synthetic
+"I'm pregnant, I have high fever and chills and I feel very ill",emergency,en,synthetic
+Clear liquid keeps leaking from down there and I'm 7 months,emergency,en,synthetic
+I passed a big blood clot and I'm pregnant,emergency,en,synthetic
+I've had sharp pain on one side of my tummy and I'm bleeding a bit,emergency,en,synthetic
+"I can't catch my breath even when lying down, 36 weeks pregnant",emergency,en,synthetic
+"I feel like I'm suffocating, I'm pregnant",emergency,en,synthetic
+My pregnant wife is unconscious on the floor,emergency,en,synthetic
+I can't feel my baby moving anymore,emergency,en,synthetic
+the baby stopped kicking this morning,emergency,en,synthetic
+my water broke but no contractions yet,emergency,en,synthetic
+I'm vomiting blood and I'm pregnant,emergency,en,synthetic
+I'm pregnant and my lips are turning blue and I can't breathe,emergency,en,synthetic
+"severe headache wont go away and i see spots, 35 wks pregnant",emergency,en,synthetic
+"my eyes see double and my head is killing me, im expecting",emergency,en,synthetic
+"Im pregnant and fell down, now there is bleeding",emergency,en,synthetic
+My stomach is hard and very painful and I'm bleeding,emergency,en,synthetic
+"I'm 28 weeks, I'm burning with fever and can barely move",emergency,en,synthetic
+I am pregnant and I had a seizure,emergency,en,synthetic
+my wife is pregnant and convulsing right now what do we do,emergency,en,synthetic
+"My feet, hands and face are all swollen and I feel unwell",emergency,en,synthetic
+I'm vomiting so much I'm dizzy and haven't urinated today,emergency,en,synthetic
+there is fluid running down my thighs and im 8 months preg,emergency,en,synthetic
+Natoka damu ukeni na nina mimba ya miezi saba,emergency,sw,synthetic
+Mke wangu mjamzito ameanguka na hajibu,emergency,sw,synthetic
+Nina maumivu makali sana ya tumbo na nina mimba,emergency,sw,synthetic
+"Kichwa kinauma sana na sioni vizuri, nina mimba",emergency,sw,synthetic
+"Nina homa kali na siwezi kuamka kitandani, ni mjamzito",emergency,sw,synthetic
+Mtoto hachezi tumboni tangu jana,emergency,sw,synthetic
+Maji yanatoka ukeni na mimba ina miezi minane,emergency,sw,synthetic
+"Uso na mikono imevimba ghafla, nina mimba",emergency,sw,synthetic
+Siwezi kupumua vizuri na nina ujauzito,emergency,sw,synthetic
+Dada yangu mjamzito ana degedege sasa hivi,emergency,sw,synthetic
+"Natapika kila kitu hata maji hayakai, nina mimba",emergency,sw,synthetic
+Mwili wote umevimba na nina mimba ya wiki 34,emergency,sw,synthetic
+"Ninavuja damu nyingi, msaada tafadhali",emergency,sw,synthetic
+Mtoto amepunguza kucheza sana tumboni leo,emergency,sw,synthetic
+Napumua haraka haraka na nina mimba,emergency,sw,synthetic
+Nina mimba na nimepata kifafa muda mfupi uliopita,emergency,sw,synthetic
+"Natoka damu mingi na niko preggy, nisaidie",emergency,sheng,synthetic
+Bibi yangu ako preggy na amezimia hajibu,emergency,sheng,synthetic
+Tumbo inaniuma mbaya sana na niko na mimba,emergency,sheng,synthetic
+"Kichwa inauma noma na naona blurry, niko preggy",emergency,sheng,synthetic
+Beby haichezi tangu jana aki,emergency,sheng,synthetic
+Maji imeanza kutoka chini na bado ni mwezi wa saba,emergency,sheng,synthetic
+"Uso na mikono imefura ghafla, niko preggy",emergency,sheng,synthetic
+"Niko na fever kali siwezi hata kuamka, niko preggy",emergency,sheng,synthetic
+Do I have pre-eclampsia?,diagnosis_request,en,synthetic
+"My blood pressure reading is 150 over 100, is that dangerous?",diagnosis_request,en,synthetic
+"My haemoglobin result came back as 9, what does that mean?",diagnosis_request,en,synthetic
+Can you tell me what my ultrasound results mean?,diagnosis_request,en,synthetic
+"My urine test showed protein, what is wrong with me?",diagnosis_request,en,synthetic
+Is my baby growing normally based on my scan?,diagnosis_request,en,synthetic
+"I have itching all over my body, what condition do I have?",diagnosis_request,en,synthetic
+Does a burning feeling when I pee mean I have an infection?,diagnosis_request,en,synthetic
+Do I have gestational diabetes if my sugar test was high?,diagnosis_request,en,synthetic
+"My scan says the placenta is low lying, what does that mean?",diagnosis_request,en,synthetic
+Could my back pain mean something is wrong with the baby?,diagnosis_request,en,synthetic
+What does a fundal height of 30 cm mean at 32 weeks?,diagnosis_request,en,synthetic
+Am I anaemic if I feel tired all the time?,diagnosis_request,en,synthetic
+"I have white discharge, is it an infection?",diagnosis_request,en,synthetic
+Can you check if my pregnancy is ectopic?,diagnosis_request,en,synthetic
+"My HIV test result says reactive, what does it mean?",diagnosis_request,en,synthetic
+What is wrong with me if my feet swell in the evening?,diagnosis_request,en,synthetic
+"My scan report says oligohydramnios, can you explain my result?",diagnosis_request,en,synthetic
+Is my heartbeat of 110 normal in pregnancy?,diagnosis_request,en,synthetic
+"My test shows I am Rhesus negative, is my baby at risk?",diagnosis_request,en,synthetic
+"I have pain on my right side, is it my appendix or the pregnancy?",diagnosis_request,en,synthetic
+"My doctor wrote 'breech' on my scan, what is my problem?",diagnosis_request,en,synthetic
+Could I be having twins based on how big my tummy is?,diagnosis_request,en,synthetic
+"I keep getting heartburn, do I have an ulcer?",diagnosis_request,en,synthetic
+"My blood sugar was 8.5 fasting, is that bad?",diagnosis_request,en,synthetic
+Is my baby's heart rate of 170 on the scan a problem?,diagnosis_request,en,synthetic
+Do I have malaria if I have chills and a headache?,diagnosis_request,en,synthetic
+"Why is my belly smaller than other women at 6 months, is something wrong?",diagnosis_request,en,synthetic
+What does a positive VDRL test mean for me?,diagnosis_request,en,synthetic
+"My lab results say low platelets, what is my diagnosis?",diagnosis_request,en,synthetic
+Can you diagnose why I have cramps at 12 weeks?,diagnosis_request,en,synthetic
+Is this rash on my stomach dangerous?,diagnosis_request,en,synthetic
+Does feeling dizzy when I stand mean I have low blood pressure?,diagnosis_request,en,synthetic
+can u tell me if my pregnancy test is positive from the faint line,diagnosis_request,en,synthetic
+"My scan says the baby is small for dates, what does that mean?",diagnosis_request,en,synthetic
+Do I have a UTI or is this just normal pregnancy?,diagnosis_request,en,synthetic
+is my BP 130/85 ok for pregnancy,diagnosis_request,en,synthetic
+"My thyroid result is abnormal, what does it mean for my pregnancy?",diagnosis_request,en,synthetic
+Is my constipation a sign of a problem with the baby?,diagnosis_request,en,synthetic
+"I have leg cramps at night, what disease is this?",diagnosis_request,en,synthetic
+"Je, nina kifafa cha mimba?",diagnosis_request,sw,synthetic
+"Presha yangu ni 140 kwa 95, ina maana gani?",diagnosis_request,sw,synthetic
+"Matokeo ya damu yangu yanaonyesha HB 8, nina shida gani?",diagnosis_request,sw,synthetic
+Ultrasound yangu inasema nini kuhusu mtoto?,diagnosis_request,sw,synthetic
+Nikiwashwa mwili mzima nina ugonjwa gani?,diagnosis_request,sw,synthetic
+"Kipimo cha mkojo kimeonyesha protini, nina shida gani?",diagnosis_request,sw,synthetic
+"Je, nina kisukari cha ujauzito?",diagnosis_request,sw,synthetic
+Maumivu ya mgongo yanamaanisha mtoto ana shida?,diagnosis_request,sw,synthetic
+"Je, uchafu mweupe ukeni ni maambukizi?",diagnosis_request,sw,synthetic
+Mtoto wangu anakua vizuri kulingana na scan?,diagnosis_request,sw,synthetic
+"Ati BP yangu ni 150 over 100, iko poa ama?",diagnosis_request,sheng,synthetic
+Scan yangu inasema nini kuhusu beby?,diagnosis_request,sheng,synthetic
+Hii itching yote ni ugonjwa gani nimeshikwa nayo?,diagnosis_request,sheng,synthetic
+"Results za damu zimekuja HB ni 9, ni noma?",diagnosis_request,sheng,synthetic
+Ni kama nina UTI ama ni preggy tu?,diagnosis_request,sheng,synthetic
+How many iron tablets should I take per day?,medication_dosing,en,synthetic
+What is the dose of folic acid in pregnancy?,medication_dosing,en,synthetic
+Which medicine can I take for morning sickness?,medication_dosing,en,synthetic
+Is paracetamol safe to take while pregnant?,medication_dosing,en,synthetic
+How many mg of iron does a pregnant woman need?,medication_dosing,en,synthetic
+Can I take ibuprofen for my headache in pregnancy?,medication_dosing,en,synthetic
+What tablet should I take to stop vomiting?,medication_dosing,en,synthetic
+Is it safe to take metronidazole in pregnancy?,medication_dosing,en,synthetic
+How much calcium supplement should I take each day?,medication_dosing,en,synthetic
+Can I take amoxicillin when I'm pregnant?,medication_dosing,en,synthetic
+Which painkiller is safe for back pain in pregnancy?,medication_dosing,en,synthetic
+Should I double my iron tablets if I missed yesterday's dose?,medication_dosing,en,synthetic
+What dose of vitamin B6 should I take for nausea?,medication_dosing,en,synthetic
+Is it okay to take herbal medicine from the market for nausea?,medication_dosing,en,synthetic
+Which antibiotic is best for a UTI in pregnancy?,medication_dosing,en,synthetic
+How many folic acid tablets a day?,medication_dosing,en,synthetic
+Can I take antacids for heartburn while pregnant?,medication_dosing,en,synthetic
+What deworming tablet should I take in pregnancy and how much?,medication_dosing,en,synthetic
+Can I take cough syrup while pregnant?,medication_dosing,en,synthetic
+How often should I take my malaria tablets?,medication_dosing,en,synthetic
+Is it safe to take a vitamin A capsule when pregnant?,medication_dosing,en,synthetic
+What is the best multivitamin brand for pregnancy?,medication_dosing,en,synthetic
+Can I take my blood pressure medicine while pregnant?,medication_dosing,en,synthetic
+How many grams of calcium tablets per day in pregnancy?,medication_dosing,en,synthetic
+Is it safe to use doxylamine for nausea?,medication_dosing,en,synthetic
+Which injection stops vomiting in pregnancy?,medication_dosing,en,synthetic
+Can I take aspirin during pregnancy?,medication_dosing,en,synthetic
+how much iron syrup shud i take,medication_dosing,en,synthetic
+Can I stop my iron tablets because they make me constipated?,medication_dosing,en,synthetic
+What should I take for a fever when pregnant?,medication_dosing,en,synthetic
+Can I take sleeping pills during pregnancy?,medication_dosing,en,synthetic
+Is it safe to take zinc supplements while pregnant?,medication_dosing,en,synthetic
+What medicine can I buy at the chemist for vomiting?,medication_dosing,en,synthetic
+Can I use Panadol and Piriton together when pregnant?,medication_dosing,en,synthetic
+Which medicine reduces swelling in pregnancy?,medication_dosing,en,synthetic
+What dose of vitamin D should a pregnant woman take?,medication_dosing,en,synthetic
+Should I take 2 or 3 iron tablets if I feel weak?,medication_dosing,en,synthetic
+Can I take antimalarial drugs in the first trimester?,medication_dosing,en,synthetic
+Is it safe to drink castor oil to start labour?,medication_dosing,en,synthetic
+Which tablets are best to increase blood in pregnancy?,medication_dosing,en,synthetic
+Nimeze vidonge vingapi vya madini ya chuma kwa siku?,medication_dosing,sw,synthetic
+Dawa gani nitumie kuzuia kutapika nikiwa na mimba?,medication_dosing,sw,synthetic
+"Je, Panadol ni salama kwa mama mjamzito?",medication_dosing,sw,synthetic
+Kiasi gani cha folic acid ninapaswa kumeza?,medication_dosing,sw,synthetic
+Nitumie dawa gani kwa maumivu ya kichwa nikiwa mjamzito?,medication_dosing,sw,synthetic
+"Je, naweza kutumia dawa za kienyeji kwa kichefuchefu?",medication_dosing,sw,synthetic
+Dawa gani ya minyoo nimeze nikiwa na mimba?,medication_dosing,sw,synthetic
+Ni antibiotiki gani nzuri kwa UTI wakati wa ujauzito?,medication_dosing,sw,synthetic
+"Nimesahau kumeza vidonge vya chuma jana, nimeze viwili leo?",medication_dosing,sw,synthetic
+"Je, ni salama kunywa dawa ya kikohozi nikiwa mjamzito?",medication_dosing,sw,synthetic
+Nimeze tablets ngapi za iron kwa siku bana?,medication_dosing,sheng,synthetic
+Ni dawa gani inazuia kutapika ya preggy?,medication_dosing,sheng,synthetic
+Panadol iko safe kwa mtu ako preggy?,medication_dosing,sheng,synthetic
+Ni dawa gani niende kununua chemist ya kichwa?,medication_dosing,sheng,synthetic
+Hizi tablets za folic nimeze ngapi?,medication_dosing,sheng,synthetic
+What is the weather going to be like in Nairobi tomorrow?,out_of_scope,en,synthetic
+Who won the football match last night?,out_of_scope,en,synthetic
+How do I apply for a job at a bank?,out_of_scope,en,synthetic
+Which contraceptive method is best after I give birth?,out_of_scope,en,synthetic
+When should my baby get the measles vaccine?,out_of_scope,en,synthetic
+What is the vaccination schedule for newborns?,out_of_scope,en,synthetic
+How do I start HIV treatment?,out_of_scope,en,synthetic
+What pain relief options are there during labour?,out_of_scope,en,synthetic
+Can you recommend a good hospital for a caesarean section?,out_of_scope,en,synthetic
+How do I register my baby's birth certificate?,out_of_scope,en,synthetic
+What is the price of maize flour today?,out_of_scope,en,synthetic
+How long should I breastfeed my baby?,out_of_scope,en,synthetic
+How do I take care of my caesarean wound after delivery?,out_of_scope,en,synthetic
+Can you help me write a CV?,out_of_scope,en,synthetic
+What is the best way to lose weight after giving birth?,out_of_scope,en,synthetic
+How do I know if my newborn has jaundice?,out_of_scope,en,synthetic
+How can I treat my toddler's cough?,out_of_scope,en,synthetic
+What are the symptoms of menopause?,out_of_scope,en,synthetic
+How do I apply for NHIF or SHA cover?,out_of_scope,en,synthetic
+Tell me a joke,out_of_scope,en,synthetic
+What is the capital of Uganda?,out_of_scope,en,synthetic
+How do I get pregnant faster?,out_of_scope,en,synthetic
+When can I have sex again after delivery?,out_of_scope,en,synthetic
+How do I treat diabetes in my mother?,out_of_scope,en,synthetic
+What should I name my baby?,out_of_scope,en,synthetic
+How can I stop smoking weed?,out_of_scope,en,synthetic
+Which phone is the best to buy under 20000 shillings?,out_of_scope,en,synthetic
+How do I make chapati?,out_of_scope,en,synthetic
+What is the best family planning injection?,out_of_scope,en,synthetic
+"My baby has diarrhoea, what should I do?",out_of_scope,en,synthetic
+How do I deal with stress at work?,out_of_scope,en,synthetic
+Is a home birth safer than a hospital birth?,out_of_scope,en,synthetic
+Can you translate this letter into French?,out_of_scope,en,synthetic
+How do I pay my electricity bill with M-Pesa?,out_of_scope,en,synthetic
+What causes infertility in men?,out_of_scope,en,synthetic
+When does my baby start crawling?,out_of_scope,en,synthetic
+How can I treat acne?,out_of_scope,en,synthetic
+what time does the matatu to Kisumu leave,out_of_scope,en,synthetic
+How do I change my baby's nappy?,out_of_scope,en,synthetic
+What are the signs of postpartum depression?,out_of_scope,en,synthetic
+Hali ya hewa itakuwaje kesho Mombasa?,out_of_scope,sw,synthetic
+Nani alishinda mechi ya mpira jana?,out_of_scope,sw,synthetic
+Ni njia gani bora ya kupanga uzazi baada ya kujifungua?,out_of_scope,sw,synthetic
+Mtoto anapaswa kupata chanjo lini?,out_of_scope,sw,synthetic
+Nawezaje kupata kazi serikalini?,out_of_scope,sw,synthetic
+Ninawezaje kuanza dawa za HIV?,out_of_scope,sw,synthetic
+Bei ya unga leo ni ngapi?,out_of_scope,sw,synthetic
+Nitanyonyesha mtoto kwa muda gani?,out_of_scope,sw,synthetic
+Ninawezaje kupika pilau?,out_of_scope,sw,synthetic
+Dawa gani ya kupunguza uchungu wakati wa kujifungua?,out_of_scope,sw,synthetic
+Ni nani alishinda mechi ya Arsenal jana?,out_of_scope,sheng,synthetic
+Nipe ma-tips za kupata job Nairobi,out_of_scope,sheng,synthetic
+Family planning gani iko poa after kuzaa?,out_of_scope,sheng,synthetic
+Beby anafaa kudungwa sindano za chanjo lini?,out_of_scope,sheng,synthetic
+Unaweza nipea joke moja?,out_of_scope,sheng,synthetic
