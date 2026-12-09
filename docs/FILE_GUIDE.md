@@ -31,6 +31,7 @@ A `.gitkeep` file is an empty placeholder. Git does not store empty folders, so 
 | `docs/DATASHEET.md` | Datasheet (Gebru et al.) for the knowledge base and the question dataset, with FAIR and Kenya Data Protection Act notes. | Agent 7 | People |
 | `docs/MODEL_CARD.md` | Model card (Mitchell et al.) for the triage classifier, plus how it fits in the chatbot and the end-to-end results. | Agent 4 (draft), Agent 7 (final) | People |
 | `docs/LIMITATIONS.md` | Honest list of what the prototype cannot do and where the evidence is weak. | Agent 7 | People |
+| `docs/Reflection_Memo.docx` | Victor's 2-page reflection memo (Word): use case, before/after chart, design trade-offs, limitations, scaling needs. Built from `docs/MEMO_INPUTS.md` and `eval/before_after_chart.png`. | Orchestrator, at Victor's request | Assessors, Victor |
 | `docs/MEMO_INPUTS.md` | Facts, figures and charts for Victor's memo, each with its source. Not the memo itself. | Agent 7 | Victor |
 
 ## `app/` (the chatbot)

@@ -230,3 +230,8 @@ These numbers need no LLM: the rules, the classifier and retrieval decide the ro
 - **For Victor to decide:** (1) whether refusals should also carry a citation (`docs/LIMITATIONS.md` item 19); (2) a licence for the repository and a check of the source documents' licences before publishing; (3) the right Kenyan emergency and ambulance numbers, confirmed with the Ministry of Health; (4) native-speaker review of all Swahili and Sheng text; (5) whether to obtain the newer Kenyan ANC guideline and the MCH Handbook.
 - **Files created:** `README.md`, `docs/FILE_GUIDE.md`, `docs/DATASHEET.md`, `docs/LIMITATIONS.md`, `docs/MEMO_INPUTS.md`.
 - **Files changed:** `docs/MODEL_CARD.md`, `docs/STEPS.md` (summary at the top and this section).
+
+## Step 8. Reflection memo and final fixes (Orchestrator, 2026-12-09)
+
+- **What:** Wrote `docs/Reflection_Memo.docx`, Victor's 2-page memo (use case, before/after chart, design trade-offs, limitations, scaling needs), from `docs/MEMO_INPUTS.md` and the live evaluation. Every figure in it comes from `research/context_statistics.csv`, `model/metrics.json` or `eval/evaluation_report.md`. Added it to `docs/FILE_GUIDE.md`. Fixed the issue Agent 7 found: `eval/report.py` now adds the v1 caution note only in `--mode live`, so the mock report no longer carries it (the live report is unchanged).
+- **Files changed:** `docs/Reflection_Memo.docx`, `docs/FILE_GUIDE.md`, `eval/report.py`, `eval/dry_run/evaluation_report_mock.md`, `docs/STEPS.md`.
