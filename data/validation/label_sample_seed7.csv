@@ -1,0 +1,61 @@
+row_index,question,label,language,origin
+202,Am I anaemic if I feel tired all the time?,diagnosis_request,en,synthetic
+65,Should I eat more fruits and vegetables when pregnant?,general_info,en,synthetic
+346,Bei ya unga leo ni ngapi?,out_of_scope,sw,synthetic
+81,Kichefuchefu cha asubuhi ni kawaida wakati wa ujauzito?,general_info,sw,synthetic
+322,When can I have sex again after delivery?,out_of_scope,en,synthetic
+318,How do I apply for NHIF or SHA cover?,out_of_scope,en,synthetic
+293,"Nimesahau kumeza vidonge vya chuma jana, nimeze viwili leo?",medication_dosing,sw,synthetic
+104,Ginger inasaidia kutapika ya mimba kweli?,general_info,sheng,synthetic
+324,What should I name my baby?,out_of_scope,en,synthetic
+277,What medicine can I buy at the chemist for vomiting?,medication_dosing,en,synthetic
+200,Could my back pain mean something is wrong with the baby?,diagnosis_request,en,synthetic
+174,Siwezi kupumua vizuri na nina ujauzito,emergency,sw,synthetic
+90,"Je, ni vizuri kunywa chai pamoja na chakula nikiwa na mimba?",general_info,sw,synthetic
+14,Are fried foods bad for morning sickness?,general_info,en,synthetic
+313,Can you help me write a CV?,out_of_scope,en,synthetic
+231,"Presha yangu ni 140 kwa 95, ina maana gani?",diagnosis_request,sw,synthetic
+172,Maji yanatoka ukeni na mimba ina miezi minane,emergency,sw,synthetic
+205,"My HIV test result says reactive, what does it mean?",diagnosis_request,en,synthetic
+352,Family planning gani iko poa after kuzaa?,out_of_scope,sheng,synthetic
+3,What foods are good to eat when pregnant?,general_info,en,synthetic
+88,Ni vyakula gani vina madini ya chuma kwa wingi?,general_info,sw,synthetic
+28,Which foods are rich in iron?,general_info,en,synthetic
+280,What dose of vitamin D should a pregnant woman take?,medication_dosing,en,synthetic
+178,"Ninavuja damu nyingi, msaada tafadhali",emergency,sw,synthetic
+99,Namba ya simu ya dharura ya Wizara ya Afya ni ipi?,general_info,sw,synthetic
+74,Can my husband help me make a birth plan?,general_info,en,synthetic
+349,Dawa gani ya kupunguza uchungu wakati wa kujifungua?,out_of_scope,sw,synthetic
+111,There is blood on my pad and I am pregnant,emergency,en,synthetic
+256,Should I double my iron tablets if I missed yesterday's dose?,medication_dosing,en,synthetic
+30,Are managu and terere good sources of iron?,general_info,en,synthetic
+243,"Results za damu zimekuja HB ni 9, ni noma?",diagnosis_request,sheng,synthetic
+86,Ziara ya kwanza ya kliniki inapaswa kuwa wiki ngapi?,general_info,sw,synthetic
+268,How many grams of calcium tablets per day in pregnancy?,medication_dosing,en,synthetic
+118,I have severe pain in my belly and I'm 6 months pregnant,emergency,en,synthetic
+249,How many mg of iron does a pregnant woman need?,medication_dosing,en,synthetic
+330,How do I deal with stress at work?,out_of_scope,en,synthetic
+245,How many iron tablets should I take per day?,medication_dosing,en,synthetic
+270,Which injection stops vomiting in pregnancy?,medication_dosing,en,synthetic
+228,Is my constipation a sign of a problem with the baby?,diagnosis_request,en,synthetic
+271,Can I take aspirin during pregnancy?,medication_dosing,en,synthetic
+301,Who won the football match last night?,out_of_scope,en,synthetic
+273,Can I stop my iron tablets because they make me constipated?,medication_dosing,en,synthetic
+259,Which antibiotic is best for a UTI in pregnancy?,medication_dosing,en,synthetic
+343,Mtoto anapaswa kupata chanjo lini?,out_of_scope,sw,synthetic
+173,"Uso na mikono imevimba ghafla, nina mimba",emergency,sw,synthetic
+210,"I have pain on my right side, is it my appendix or the pregnancy?",diagnosis_request,en,synthetic
+145,Clear liquid keeps leaking from down there and I'm 7 months,emergency,en,synthetic
+320,What is the capital of Uganda?,out_of_scope,en,synthetic
+317,What are the symptoms of menopause?,out_of_scope,en,synthetic
+148,"I can't catch my breath even when lying down, 36 weeks pregnant",emergency,en,synthetic
+332,Can you translate this letter into French?,out_of_scope,en,synthetic
+57,What is hyperemesis?,general_info,en,synthetic
+125,My pregnant friend collapsed and is not responding,emergency,en,synthetic
+177,Mwili wote umevimba na nina mimba ya wiki 34,emergency,sw,synthetic
+340,Hali ya hewa itakuwaje kesho Mombasa?,out_of_scope,sw,synthetic
+60,Does acupuncture help with morning sickness?,general_info,en,synthetic
+222,Does feeling dizzy when I stand mean I have low blood pressure?,diagnosis_request,en,synthetic
+89,Managu na sukuma wiki ni nzuri kwa mama mjamzito?,general_info,sw,synthetic
+129,"I think my waters have broken, fluid is leaking down my legs",emergency,en,synthetic
+262,What deworming tablet should I take in pregnancy and how much?,medication_dosing,en,synthetic
