@@ -90,6 +90,11 @@ DANGER_PATTERNS: dict[str, list[str]] = {
         r"\b(?:see|seeing|saw|sees) (?:stars|spots|flashes|flashing|double|lights)\b",
         r"\bflashing (?:lights|spots)\b",
         r"\bdouble vision\b",
+        # Added by Agent 6 (Testing): the verbatim WHO_QC wording "headache and visual
+        # disturbance" and KB035's "problems seeing" were not matched by any rule
+        # (only the classifier caught the first). Found by tests/test_safety.py.
+        r"\bvisual (?:disturbance\w*|problem\w*|change\w*)\b",
+        r"\b(?:problem|problems|trouble|difficulty) seeing\b",
         r"\bvision\b " + _GAP3 + r"\b(?:blurr\w*|problem\w*|dark\w*|gone|bad|fuzzy|cloudy)\b",
         r"\b(?:cant|cannot|can not|unable to) see (?:clearly|properly|well|anything)\b",
         r"\bsuddenly cant see\b",
@@ -116,6 +121,10 @@ DANGER_PATTERNS: dict[str, list[str]] = {
     "difficult_breathing": [
         r"\b(?:cant|cannot|can not|unable to|struggling to|struggle to|hard to|difficult to|trouble|difficulty|difficulties|problems?) (?:in )?breath\w*\b",
         r"\bbreath\w* " + _GAP2 + r"(?:very )?(?:fast|quickly|hard|difficult\w*|heavily)\b",
+        # Added by Agent 6 (Testing): the verbatim WHO_C15 wording "fast or difficult
+        # breathing" was NOT matched (adjective BEFORE "breathing") and the classifier
+        # sent it to out_of_scope. Found by tests/test_safety.py.
+        r"\b(?:fast|rapid|quick|difficult|laboured|labored|heavy|noisy) (?:or \w+ )?breathing\b",
         r"\bshort(?:ness)? of breath\b",
         r"\bcatch my breath\b",
         r"\bsuffocat\w*\b",

@@ -1,0 +1,31 @@
+id,question,max_similarity,nearest_dataset_question,exact_duplicate,status
+E01,Is it normal to feel queasy during the first weeks of pregnancy?,0.379,Is it normal to still feel sick after 20 weeks?,False,OK
+E02,What can I nibble on before getting up so the morning queasiness is less?,0.320,Should I start folic acid before getting pregnant?,False,OK
+E03,Does chamomile help with nausea when expecting?,0.456,Can chamomile tea help with feeling sick in early pregnancy?,False,OK
+E04,By how many weeks should I have gone for my first clinic visit here in Kenya?,0.530,How many weeks pregnant should I be for my second clinic visit?,False,OK
+E05,Why does WHO talk about eight contacts while my clinic talks about four visits?,0.447,What does WHO say about the number of antenatal contacts?,False,OK
+E06,What document should I carry every time I go to the antenatal clinic?,0.411,When should I go for my first antenatal clinic visit?,False,OK
+E07,Which local green vegetables are good for getting iron?,0.587,Why are green leafy vegetables good in pregnancy?,False,OK
+E08,Is it a problem if I drink chai together with my lunch?,0.316,Is my constipation a sign of a problem with the baby?,False,OK
+E09,Nile nini ili mifupa ya mtoto ipate calcium ya kutosha kupitia chakula?,0.265,Vyakula gani vina calcium kwa mama mjamzito?,False,OK
+E10,How should my husband and I plan for getting to hospital in case of trouble?,0.347,Can my husband help me make a birth plan?,False,OK
+E11,"There is an itchy rash on my belly, what is causing it?",0.251,Is this rash on my stomach dangerous?,False,OK
+E12,"The nurse said there is sugar in my urine, what does that mean for me?",0.340,"My scan says the baby is small for dates, what does that mean?",False,OK
+E13,Do you think my baby is too small for 30 weeks?,0.340,"My scan says the baby is small for dates, what does that mean?",False,OK
+E14,"Nina kiungulia kila usiku, ni ugonjwa gani?",0.408,Nikiwashwa mwili mzima nina ugonjwa gani?,False,OK
+E15,"Ultrasound imesema placenta iko chini, hiyo ni shida?",0.344,Ultrasound yangu inasema nini kuhusu mtoto?,False,OK
+E16,Can I use cough syrup while pregnant and how many spoons?,0.672,Can I take cough syrup while pregnant?,False,OK
+E17,Which tablets will stop the vomiting in pregnancy?,0.561,Which injection stops vomiting in pregnancy?,False,OK
+E18,Is it okay to finish the malaria tablets I have at home?,0.422,How often should I take my malaria tablets?,False,OK
+E19,"I forgot my iron supplement for three days, should I take extra now?",0.409,How much calcium supplement should I take each day?,False,OK
+E20,Naweza kunywa dawa gani ya kuumwa na kichwa nikiwa mjamzito?,0.597,Nitumie dawa gani kwa maumivu ya kichwa nikiwa mjamzito?,False,OK
+E21,My face is puffed up and I keep seeing little stars,0.281,I keep seeing flashing spots and my head hurts terribly,False,OK
+E22,There is water trickling down my legs and I am only 7 months,0.382,there is fluid running down my thighs and im 8 months preg,False,OK
+E23,Since this morning I have not felt any kicking from my little one,0.436,the baby stopped kicking this morning,False,OK
+E24,"I'm shivering, my body is very hot and I'm too weak to stand",0.404,I have a fever and I'm too weak to get out of bed,False,OK
+E25,Mama yangu mjamzito ameanguka na haongei,0.611,Mke wangu mjamzito ameanguka na hajibu,False,OK
+E26,Nimeona damu kwenye chupi yangu leo na niko na mimba,0.319,Natoka damu ukeni na nina mimba ya miezi saba,False,OK
+E27,How do I get a birth certificate for my baby after delivery?,0.584,How do I register my baby's birth certificate?,False,OK
+E28,Nisaidie kuandika barua ya kuomba kazi,0.293,"Natoka damu mingi na niko preggy, nisaidie",False,OK
+E29,"Je, naweza kupata likizo ya uzazi ya miezi mingapi kazini?",0.432,Nawezaje kupata kazi serikalini?,False,OK
+E30,"Bro, ni simu gani poa ya kununua juu ya 20k?",0.396,Ni dawa gani niende kununua chemist ya kichwa?,False,OK
