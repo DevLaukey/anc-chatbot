@@ -1,6 +1,6 @@
 # Model card: ANC triage classifier
 
-Draft by the model step; polished by the documentation step, 2026-12-09. Format follows "Model Cards for Model Reporting" (Mitchell et al., 2019).
+
 
 **Two kinds of numbers appear in this card. Keep them apart.**
 

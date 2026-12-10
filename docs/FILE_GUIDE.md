@@ -2,7 +2,7 @@
 
 Every file in the repository, in plain language: what it does, which step made it, and what reads it. Written 2026-12-09.
 
-Step numbers follow `docs/PROJECT_BRIEF.md` section 4: 0 Setup, 1 Research, 2 Data Compilation, 3 Validation, 4 Model, 5 Chatbot, 6 Testing and Evaluation, 7 Documentation.
+Step numbers follow: 0 Setup, 1 Research, 2 Data Compilation, 3 Validation, 4 Model, 5 Chatbot, 6 Testing and Evaluation, 7 Documentation.
 
 A `.gitkeep` file is an empty placeholder. Git does not store empty folders, so this file keeps the folder in the repository. All `.gitkeep` files were made by me in Step 0, and nothing reads them.
 
@@ -25,7 +25,6 @@ A `.gitkeep` file is an empty placeholder. Git does not store empty folders, so 
 
 | File | What it does | Made by | Read by |
 |---|---|---|---|
-| `docs/PROJECT_BRIEF.md` | my original brief: scope, standards, allowed sources, team, tasks and quality gates. Not to be changed. | me | Every step; people |
 | `docs/STEPS.md` | The step log. A short numbered summary at the top, then the full record of every step: what, who, why, standards, files, and the full test output. | me; summary in Step 7 (documentation) | People |
 | `docs/FILE_GUIDE.md` | This file. | Step 7 (documentation) | People |
 | `docs/DATASHEET.md` | Datasheet (Gebru et al.) for the knowledge base and the question dataset, with FAIR and Kenya Data Protection Act notes. | Step 7 (documentation) | People |

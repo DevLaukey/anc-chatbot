@@ -4,8 +4,7 @@ Everything below was read from files actually downloaded into `data/raw/` and ex
 
 - WHO2016ANC: printed page = PDF page − 18 in the main body (e.g. PDF 92 = printed 74). Executive-summary pages use roman numerals (PDF 13 = xi, PDF 17 = xv, PDF 18 = xvi).
 - KEMOH_OBSPERI: printed page = PDF page (the page number is printed at the top of each page).
-- WHO_PCPNC: the guide uses its own chart codes (e.g. "C15"). Cite the chart code plus the PDF page. **Warning:** pypdf puts a large block of hidden/layered text from many charts on PDF page 44, so text from C15 appears twice in the extract (on PDF page 44 and PDF page 58). The real C15 page is **PDF page 58** (its text ends with the footer "C15 Develop a birth and emergency plan (2)"). Validation should check this visually.
-
+- WHO_PCPNC: the guide uses its own chart codes (e.g. "C15"). Cite the chart code plus the PDF page.
 Quotes are verbatim from the extracted text (minor whitespace and bullet glyphs normalised), each ≤ 40 words.
 
 Flags used:
