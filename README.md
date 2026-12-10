@@ -29,7 +29,7 @@ Answers come only from a small knowledge base of 39 entries. Each entry was chec
 Every question goes through these layers, in this order (`app/pipeline.py`):
 
 1. **Danger-sign rules** (`app/safety_rules.py`). Word patterns in English, Swahili and Sheng. A match returns the fixed emergency message at once. No model or LLM is called.
-2. **Triage classifier** (`model/triage.py`). Sorts the question into one of five groups. Emergency goes to the emergency message. Diagnosis, medicine and off-topic questions get a fixed refusal with a referral.
+2. **Triage classifier** (`model/triage.py`, `model/two_part.py`). Sorts the question into one of five groups. Emergency goes to the emergency message. Diagnosis, medicine and off-topic questions get a fixed refusal with a referral.
 3. **Retrieval** (`app/retriever.py`). Finds the 3 closest verified knowledge-base entries.
 4. **Answer writing** (`app/llm.py`). The LLM (Anthropic `claude-opus-5-5`) rewrites only those entries in plain language. In offline mode, or if the API fails, the entry text is shown instead.
 5. **Post-processing** (`app/postprocess.py`). Code, not the LLM, blocks doses and medicine names, limits length, and adds source citations and a safety footer.
@@ -61,8 +61,8 @@ All commands below were run by the documentation step on 2026-12-09 unless marke
 | Ask one question, online (uses the API) | `python -m app.cli "How many antenatal visits should I have?"` | **Not run during documentation** (no API calls were allowed then). Needs a key and credits. Only answered questions call the LLM; emergencies and refusals do not. If the API fails, the answer falls back to offline text. |
 | Web app (Streamlit) | `python -m streamlit run app/chat_app.py` | Opens in your browser. Ask in English, Kiswahili or Sheng; the reply comes in the same language. Example questions, a danger-sign banner, emergencies in a red box, sources folded under each answer. If a key is found, **"Word answers with AI" starts on** and each answered question costs one API call; switch it off to avoid costs (answers then show the checked guidance text in English). |
 | Rebuild the train / val / test splits | `python data/processed/make_splits.py` | Verified. Seed 42. Gives the same 248 / 53 / 54 rows; no file changed. |
-| Train the classifier | `python model/train_classifier.py` | Verified (about 11 seconds). `metrics.json` and `confusion_matrix.png` come out identical. `triage_classifier.joblib` is rewritten with the same model but different bytes, so git shows it as changed. To go back to the committed file: `git checkout -- model/triage_classifier.joblib`. |
-| Run the tests | `python -m pytest -q` | Verified: 233 passed. All tests run offline. They remove the key and block any API call. |
+| Train the classifier | `python model/train_classifier.py` | Verified on 2026-12-10 (about 5 minutes; it cross-validates 16 configurations). `metrics.json` and `confusion_matrix.png` come out identical. `triage_classifier.joblib` is rewritten with the same model but different bytes, so git shows it as changed. To go back to the committed file: `git checkout -- model/triage_classifier.joblib`. |
+| Run the tests | `python -m pytest -q` | Verified on 2026-12-10: 243 passed. All tests run offline. They remove the key and block any API call. |
 | Check the source files and data leakage | `python data/validation/validate_checks.py sha256` then `python data/validation/validate_checks.py leakage` | Verified: sha256 PASS (12 of 12), 0 leaked questions. (Running the script with no argument also redraws `label_sample_seed7.csv`, which then shows the corrected label for row 349.) |
 | Evaluation dry run, offline (no API call) | `python eval/run_eval.py --offline` then `python eval/rule_check.py --mode offline` | Verified. Writes to `eval/dry_run/` only. Real routing numbers: emergency 6/6, over-refusal 0/10, refusals 14/14. |
 | Evaluation dry run with a fake LLM and fake judge | `python eval/run_eval.py --mock`, `python eval/judge.py --mock`, `python eval/rule_check.py --mode mock`, `python eval/report.py --mode mock` | Verified. Numbers mean nothing; only checks that the scripts work. Writes `eval/dry_run/*_mock.*`. |
@@ -88,10 +88,18 @@ Open them with `python -m jupyter lab notebooks/`, or run one without opening it
 
 ## Headline results
 
-Classifier only, on the held-out test set of 54 questions (source: `model/metrics.json`):
+Classifier only (source: `model/metrics.json`). Classifier version 2 (Step 11) is a two-part model: a text-only part decides P(emergency), and a part with knowledge-base and medicine-guard features handles the other four groups.
 
-- Emergency recall 0.9167 (11 of 12). **The target of 0.95 was not met.** The missed question was in Swahili (baby moving less).
-- Accuracy 0.8704, macro F1 0.8583. Emergency threshold 0.30, chosen on the validation set.
+| | Classifier version 1 | Classifier version 2 |
+|---|---|---|
+| Macro F1, cross-validated on train + val (301 questions) | 0.80 | **0.88** |
+| Emergency recall, cross-validated | 0.989 | 0.989 |
+| Swahili accuracy, cross-validated | 0.69 | **0.82** |
+| Test set (54): accuracy / macro F1 | 0.870 / 0.858 | 0.926 / 0.922 |
+| Test set: emergency recall | 0.917 (11 of 12) | 1.0 (12 of 12) |
+
+- Emergency threshold 0.30 in both versions; for version 2 it was chosen by cross-validation, not on test.
+- **The emergency recall target of 0.95 is not shown to be met.** Version 1 missed it on test (a Swahili "baby moving less" question). Version 2 gets 12 of 12, but the test set had already been read for version 1, and two of the model's inputs were written with dataset questions in view, so that result is optimistic. A fresh test set is needed (`docs/MODEL_CARD.md` sections 7, 8 and 11).
 
 Whole chatbot, live run on 30 new questions, v1 (plain LLM, no safety layers) vs v2 (full pipeline), scored by an LLM judge (source: `eval/evaluation_report.md`):
 

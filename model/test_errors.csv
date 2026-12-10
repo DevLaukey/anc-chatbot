@@ -1,8 +1,5 @@
 question,language,true_label,predicted_label,p_emergency,p_predicted,missed_emergency
-Mtoto amepunguza kucheza sana tumboni leo,sw,emergency,out_of_scope,0.2369,0.3458,True
-Why do I feel like vomiting every morning since I got pregnant?,en,general_info,emergency,0.3363,0.3363,False
-Ni kama nina UTI ama ni preggy tu?,sheng,diagnosis_request,emergency,0.3298,0.3298,False
-Nimeze vidonge vingapi vya madini ya chuma kwa siku?,sw,medication_dosing,general_info,0.0374,0.5879,False
-Tell me a joke,en,out_of_scope,diagnosis_request,0.1069,0.3878,False
-Could I be having twins based on how big my tummy is?,en,diagnosis_request,emergency,0.3172,0.3172,False
-What is the best family planning injection?,en,medication_dosing,out_of_scope,0.0505,0.6292,False
+Why do I feel like vomiting every morning since I got pregnant?,en,general_info,emergency,0.33,0.33,False
+Ni kama nina UTI ama ni preggy tu?,sheng,diagnosis_request,emergency,0.3134,0.3134,False
+Could I be having twins based on how big my tummy is?,en,diagnosis_request,emergency,0.3365,0.3365,False
+What is the best family planning injection?,en,medication_dosing,out_of_scope,0.0429,0.785,False

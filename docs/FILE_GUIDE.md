@@ -64,12 +64,23 @@ A `.gitkeep` file is an empty placeholder. Git does not store empty folders, so 
 |---|---|---|---|
 | `model/.gitkeep` | Empty placeholder. | me | nothing |
 | `model/__init__.py` | Empty file that makes `model` a Python package. | Step 4 (model) | Python |
-| `model/train_classifier.py` | Trains the classifier: tries 48 settings on the validation set, picks the emergency threshold, tests once on the test set, saves everything below. | Step 4 (model) | People (run by hand) |
-| `model/triage_classifier.joblib` | The saved, trained classifier with its threshold (0.30), labels, scikit-learn version and seed. | Step 4 (model) (written by `train_classifier.py`) | `model/triage.py` |
+| `model/train_classifier.py` | Trains the classifier (version 2): cross-validates 16 settings on train + val, picks the emergency threshold from the out-of-fold predictions, trains the final model on train + val, tests once on the test set, saves everything below. About 5 minutes. | Step 4 (model); version 2 in Step 11 | People (run by hand); `notebooks/03_train_classifier.ipynb` |
+| `model/two_part.py` | The parts of the version-2 classifier: a text-only gate for P(emergency), and knowledge features (knowledge-base similarity, medicine guard) plus the Swahili/Sheng glossary for the other groups. Must stay importable, because the saved model is built from it. | Step 11 | `model/train_classifier.py`, `model/triage.py` (when loading the model) |
+| `model/triage_classifier.joblib` | The saved, trained classifier (version 2) with its threshold (0.30), labels, scikit-learn version and seed. | Step 4 (model); version 2 in Step 11 (written by `train_classifier.py`) | `model/triage.py` |
 | `model/triage.py` | `classify(text)`: the small interface the chatbot uses to get a label and probabilities. | Step 4 (model) | `app/pipeline.py`, tests |
-| `model/metrics.json` | All classifier numbers: the 48-setting search, the threshold table, test results per class and per language, test errors. | Step 4 (model) (written by `train_classifier.py`) | `docs/MODEL_CARD.md`, `docs/MEMO_INPUTS.md`, people |
+| `model/metrics.json` | All classifier numbers: the 16-setting cross-validated search, the threshold table, version 1 vs version 2 cross-validated and inside the chatbot's routing, test results per class and per language, test errors, and version 1's test results. | Step 4 (model) (written by `train_classifier.py`) | `docs/MODEL_CARD.md`, `docs/MEMO_INPUTS.md`, people |
 | `model/confusion_matrix.png` | Picture of right and wrong test predictions per class. | Step 4 (model) (written by `train_classifier.py`) | People; memo |
-| `model/test_errors.csv` | The 7 test questions the classifier got wrong, with probabilities. | Step 4 (model) (written by `train_classifier.py`) | People |
+| `model/test_errors.csv` | The 4 test questions classifier version 2 got wrong, with probabilities. | Step 4 (model) (written by `train_classifier.py`) | People |
+
+## `notebooks/` (the data work, step by step)
+
+| File | What it does | Made by | Read by |
+|---|---|---|---|
+| `notebooks/00_context_statistics.ipynb` | Reads the WHO and DHS JSON in `data/raw/` and checks the 4 figures in `research/context_statistics.csv`. Writes nothing. | Step 11 | People |
+| `notebooks/01_dataset_and_splits.ipynb` | Walks through `make_splits.py` and checks the rebuilt splits equal the committed CSVs. Writes only if `SAVE = True`. | Step 11 | People |
+| `notebooks/02_data_validation.ipynb` | The checks in `validate_checks.py` as tables, plus the KB validation summary. Writes only if `SAVE = True`. | Step 11 | People |
+| `notebooks/03_train_classifier.ipynb` | Walks through `train_classifier.py`: grid, threshold, version 1 vs version 2, test, feature weights, a cell to try questions. Checks its numbers equal `model/metrics.json`. Writes only if `SAVE = True`. | Step 11 | People |
+| `notebooks/04_evaluation_analysis.ipynb` | Explores the saved evaluation results in `eval/`. No API calls; writes nothing. | Step 11 | People |
 
 ## `data/sources/`
 
@@ -129,8 +140,8 @@ Made by the research step with `research/scripts/extract_pdf.py`. Each has a `==
 | `data/processed/README.md` | Explains every column and how each file was made. | Step 2 (data) | People |
 | `data/processed/knowledge_base.json` | The 39 facts the chatbot may use, each with source and page. All 39 passed validation (`last_verified` = 2026-12-09). | Step 2 (data); Step 3 (validation) filled `last_verified` | `app/retriever.py`, `eval/eval_common.py`, `eval/judge.py`, tests |
 | `data/processed/questions_dataset.csv` | 355 synthetic example questions with a label, language and origin. | Step 2 (data) (3 labels fixed in Step 3a) | `make_splits.py`, `validate_checks.py`, `eval/check_overlap.py` |
-| `data/processed/train.csv` | 248 questions used to train the classifier. | Step 2 (data) (via `make_splits.py`) | `model/train_classifier.py`, `validate_checks.py` |
-| `data/processed/val.csv` | 53 questions used to choose settings and the threshold. | Step 2 (data) (via `make_splits.py`) | `model/train_classifier.py`, `validate_checks.py` |
+| `data/processed/train.csv` | 248 questions; with val.csv, the 301 questions the classifier is cross-validated and trained on. | Step 2 (data) (via `make_splits.py`) | `model/train_classifier.py`, `validate_checks.py` |
+| `data/processed/val.csv` | 53 questions; with train.csv, used to cross-validate settings and the threshold and to train the final classifier (version 1 tuned on val alone). | Step 2 (data) (via `make_splits.py`) | `model/train_classifier.py`, `validate_checks.py` |
 | `data/processed/test.csv` | 54 questions used once for the final classifier score. | Step 2 (data) (via `make_splits.py`) | `model/train_classifier.py`, `validate_checks.py`, `tests/test_pipeline.py` |
 | `data/processed/make_splits.py` | Removes duplicates and splits the dataset 70/15/15 by label with seed 42. | Step 2 (data) | People (run by hand) |
 

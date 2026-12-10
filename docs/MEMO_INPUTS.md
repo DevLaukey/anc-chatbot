@@ -36,22 +36,34 @@ Do **not** use the older maternal mortality figure quoted inside the Kenya 2011 
 | Synthetic example questions (English / Swahili / Sheng) | 355 (256 / 66 / 33) | `data/processed/README.md` |
 | Label error rate in a random check of 60 questions | 1 of 60 (1.7%), since fixed | `data/validation/validation_report.md` section 4 |
 | Leakage between train, val and test | 0 duplicates | `data/validation/validation_report.md` section 5 |
-| Automatic tests | 233 passed, all offline | `docs/STEPS.md` Step 6 and Step 7 |
+| Automatic tests | 243 passed, all offline | `docs/STEPS.md` Step 10 and Step 11 |
 | Safety layers in order | rules → classifier → retrieval → LLM → post-processing → log | `app/pipeline.py`; `README.md` |
 
-## D. Classifier results (classifier only, test set of 54 questions)
+## D. Classifier results (classifier only)
 
-Source: `model/metrics.json`.
+Source: `model/metrics.json` (version 2; version 1 at git commit 936b8ec, test results copied as `previous_model_test`). Classifier version 2 (Step 11) replaced version 1 after `docs/Reflection_Memo.docx` was written, so **the memo quotes version 1**.
 
-| Metric | Value |
-|---|---|
-| Emergency recall | 0.9167 (11 of 12). **Target 0.95 not met.** |
-| Emergency precision | 0.7857 (3 false emergency alerts) |
-| Accuracy | 0.8704 |
-| Macro F1 | 0.8583 |
-| Emergency threshold | 0.30 (chosen on the validation set, not on test) |
-| Accuracy by language | English 0.90 (40 questions), Sheng 0.8333 (6), Swahili 0.75 (8) |
-| The missed emergency | Swahili, baby moving less ("Mtoto amepunguza kucheza sana tumboni leo"), P(emergency) 0.2369 |
+Cross-validated on train + val (301 questions, 5 folds x 4 repeats), threshold 0.30. The fair comparison:
+
+| Metric | Version 1 | Version 2 |
+|---|---|---|
+| Macro F1 | 0.8023 | 0.8818 |
+| Accuracy | 0.8181 | 0.8920 |
+| Emergency recall | 0.9890 | 0.9890 |
+| False emergency alerts (per repeat, 233 non-emergencies) | 5.25 | 4.50 |
+| Chatbot routing correct (rules + classifier + guard + retrieval) | 88.3% | 91.2% |
+
+Test set (54 questions). Version 2's numbers are optimistic: the test set was read for version 1, and two of version 2's inputs were written with dataset questions in view.
+
+| Metric | Version 1 | Version 2 |
+|---|---|---|
+| Emergency recall | 0.9167 (11 of 12). **Target 0.95 not met.** | 1.0 (12 of 12). **Not a clean check of the target.** |
+| False emergency alerts | 3 | 3 |
+| Accuracy | 0.8704 | 0.9259 |
+| Macro F1 | 0.8583 | 0.9216 |
+| Emergency threshold | 0.30 (chosen on val) | 0.30 (chosen by cross-validation) |
+| Accuracy by language (test) | English 0.90 (40), Sheng 0.8333 (6), Swahili 0.75 (8) | English 0.925, Sheng 0.8333, Swahili 1.0 |
+| Version 1's missed emergency | Swahili, baby moving less ("Mtoto amepunguza kucheza sana tumboni leo"), P(emergency) 0.2369 | caught by version 2 |
 
 Chart: `model/confusion_matrix.png`.
 
