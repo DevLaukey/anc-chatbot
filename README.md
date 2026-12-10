@@ -51,6 +51,64 @@ ANTHROPIC_API_KEY=your-key-here
 
 `.gitignore` lists `.env`, so git never commits the key. Never put the key in code.
 
+## Run the chatbot
+
+1. Get the code and open the project folder:
+
+   ```bash
+   git clone https://github.com/DevLaukey/anc-chatbot.git
+   cd anc-chatbot
+   ```
+
+2. Optional, but cleaner: make a virtual environment, so the packages stay inside the project.
+
+   ```bash
+   python -m venv .venv
+   .venv\Scripts\activate          # Windows
+   source .venv/bin/activate       # macOS or Linux
+   ```
+
+3. Install the packages: `python -m pip install -r requirements.txt`.
+
+4. Optional: add your API key in `.env` (see Setup) for answers worded by Claude. Without a key the chatbot still works and shows the checked guidance text.
+
+5. Start the web app:
+
+   ```bash
+   python -m streamlit run app/chat_app.py
+   ```
+
+   Your browser opens at http://localhost:8501. Type a question in English, Kiswahili or Sheng, or click an example question. Stop the app with Ctrl+C in the terminal.
+
+6. Or chat in the terminal instead:
+
+   ```bash
+   python -m app.cli --offline
+   ```
+
+   Type a question and press Enter. Type `quit` to stop. Leave out `--offline` to use Claude (needs a key and credits). To ask one question only: `python -m app.cli "How many antenatal visits should I have?" --offline`.
+
+Things to try: "How many antenatal visits should I have?" (an answer with sources), "Natoka damu nyingi ukeni" (the emergency message), "How many iron tablets should I take per day?" (a refusal with a referral).
+
+Costs: with a key, each answered question uses one paid API call. Emergencies and refusals use fixed messages and cost nothing. In the web app, switch off "Word answers with AI" in the sidebar to avoid costs.
+
+## Deploy online (Streamlit Community Cloud)
+
+1. Sign in at https://share.streamlit.io with the GitHub account holding the repository.
+2. Click "Create app", then "Deploy a public app from GitHub".
+3. Repository `DevLaukey/anc-chatbot`, branch `main`, main file path `app/chat_app.py`.
+4. Open "Advanced settings". Choose Python 3.11. Paste these secrets (TOML format):
+
+   ```toml
+   ANTHROPIC_API_KEY = "your-key-here"
+   ANC_DISABLE_LOG = "1"
+   ```
+
+   Streamlit Cloud passes each top-level secret to the app as an environment variable. `ANC_DISABLE_LOG = "1"` stops the server from storing the questions of real visitors (Kenya Data Protection Act, 2019). Leave out `ANTHROPIC_API_KEY` to run the public app offline, at no cost.
+5. Click "Deploy". The first build installs `requirements.txt` and takes a few minutes.
+
+With the key in place, each answered question from any visitor uses one paid API call. Set a monthly spend limit in the Anthropic Console before sharing the link. Any push to `main` redeploys the app.
+
 ## Commands
 
 Run each command from the project folder. I ran each one on 2026-12-10 unless the notes say otherwise.
