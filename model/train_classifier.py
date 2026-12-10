@@ -142,13 +142,26 @@ def full_report(y_true, y_pred) -> dict:
     return out
 
 
-def main() -> None:
+def _round(d: dict) -> dict:
+    return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in d.items()}
+
+
+def load_splits() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """train, val, test from data/processed/."""
     train = pd.read_csv(DATA / "train.csv")
     val = pd.read_csv(DATA / "val.csv")
+    test = pd.read_csv(DATA / "test.csv")
     assert set(train.label) <= set(LABELS) and set(val.label) <= set(LABELS)
-    print(f"train={len(train)} val={len(val)}  sklearn {sklearn.__version__}")
+    return train, val, test
 
-    # ---------------- 1. grid search on val ----------------
+
+def grid_search(train: pd.DataFrame, val: pd.DataFrame) -> tuple[list[dict], list[int], dict, dict]:
+    """Step 1. Fit every GRID config on train, score on val.
+
+    Returns (results, order, best, best_cfg): results in grid order, the indices
+    of results sorted by the selection rule, the winning results row, and the
+    winning config as build_pipeline() keyword arguments.
+    """
     results = []
     keys = list(GRID)
     for values in itertools.product(*(GRID[k] for k in keys)):
@@ -172,20 +185,21 @@ def main() -> None:
                                                       -results[i]["val_emergency_recall"],
                                                       results[i]["n_features"], i))
     best = results[order[0]]
-    print("\nTop 5 configs on val (argmax, no threshold):")
-    for i in order[:5]:
-        print("  ", results[i])
     best_cfg = {
         "word_ngram_range": tuple(best["word_ngram_range"]),
         "char_ngram_range": tuple(best["char_ngram_range"]),
         "C": best["C"],
         "class_weight": best["class_weight"],
     }
-    print("Chosen config:", best_cfg)
+    return results, order, best, best_cfg
 
-    # ---------------- 2. threshold on val ----------------
-    pipe = build_pipeline(**best_cfg).fit(train.question, train.label)
-    assert list(pipe.classes_) == sorted(LABELS)
+
+def choose_threshold(pipe: Pipeline, val: pd.DataFrame) -> tuple[dict, list[dict], float, str]:
+    """Step 2. Emergency threshold on val for a pipeline fitted on train.
+
+    Returns (argmax_val, table, threshold, rule_note): val scores without a
+    threshold, the per-threshold table, the chosen threshold and why.
+    """
     argmax_pred, _ = predict_with_threshold(pipe, val.question, None)
     argmax_val = {**emergency_stats(val.label, argmax_pred),
                   "macro_f1": float(f1_score(val.label, argmax_pred, labels=LABELS, average="macro")),
@@ -196,9 +210,7 @@ def main() -> None:
         row = {"threshold": t, **emergency_stats(val.label, pred),
                "macro_f1": float(f1_score(val.label, pred, labels=LABELS, average="macro")),
                "accuracy": float(accuracy_score(val.label, pred))}
-        table.append({k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()})
-    print("\nThreshold table on val (P(emergency) >= t => emergency):")
-    print(pd.DataFrame(table).to_string(index=False))
+        table.append(_round(row))
 
     ok = [r for r in table if r["emergency_recall"] >= RECALL_TARGET]
     if ok:
@@ -214,12 +226,12 @@ def main() -> None:
         chosen = max((r for r in table if r["emergency_recall"] == best_recall), key=lambda r: r["threshold"])
         rule_note = ("no threshold reached val emergency recall 0.95; chose the highest threshold "
                      f"achieving the best val recall ({best_recall})")
-    threshold = float(chosen["threshold"])
-    print(f"\nChosen emergency threshold: {threshold}  ({rule_note})")
+    return argmax_val, table, float(chosen["threshold"]), rule_note
 
-    # ---------------- 3. final model (train only) + one test evaluation ----------------
-    final = pipe  # already fitted on train.csv with the chosen config
-    test = pd.read_csv(DATA / "test.csv")
+
+def evaluate_test(final: Pipeline, test: pd.DataFrame, threshold: float) -> dict:
+    """Step 3. The one evaluation on test. Returns a dict with keys report,
+    report_argmax, errors, by_language, pred and proba."""
     test_pred, test_proba = predict_with_threshold(final, test.question, threshold)
     test_argmax, _ = predict_with_threshold(final, test.question, None)
     test_report = full_report(test.label, test_pred)
@@ -242,9 +254,6 @@ def main() -> None:
                 "p_predicted": round(float(test_proba[i, classes.index(test_pred[i])]), 4),
                 "missed_emergency": bool(test.label.iloc[i] == EMERGENCY),
             })
-    pd.DataFrame(errors, columns=["question", "language", "true_label", "predicted_label",
-                                  "p_emergency", "p_predicted", "missed_emergency"]).to_csv(
-        OUT / "test_errors.csv", index=False)
 
     # per-language accuracy on test (descriptive only; very small n)
     by_lang = {}
@@ -254,21 +263,36 @@ def main() -> None:
                          "accuracy": round(float((g.label == g.pred).mean()), 4),
                          "n_emergency": int(len(em)),
                          "emergency_recall": round(float((em.pred == EMERGENCY).mean()), 4) if len(em) else None}
+    return {"report": test_report, "report_argmax": test_report_argmax, "errors": errors,
+            "by_language": by_lang, "pred": test_pred, "proba": test_proba}
 
-    print("\nTEST (evaluated once, with threshold):")
-    print(json.dumps({k: test_report[k] for k in ("accuracy", "macro_f1", "emergency_recall",
-                                                  "emergency_precision", "missed_emergencies",
-                                                  "false_emergency_alerts")}, indent=2))
-    for lab, m in test_report["per_class"].items():
-        print(f"  {lab:18s} P={m['precision']:.3f} R={m['recall']:.3f} F1={m['f1']:.3f} n={m['support']}")
-    print("Confusion matrix (rows=true, cols=pred):", LABELS)
-    for lab, row in zip(LABELS, test_report["confusion_matrix"]["rows_true_cols_pred"]):
-        print(f"  {lab:18s} {row}")
-    print(f"Misclassified test questions: {len(errors)} (see model/test_errors.csv)")
-    for e in errors:
-        print("  ", e)
 
-    # ---------------- 4. save ----------------
+def plot_confusion_matrix(cm, n_test: int, threshold: float):
+    """Confusion-matrix figure (rows true, columns predicted). Returns the matplotlib Figure."""
+    cm = np.asarray(cm)
+    fig, ax = plt.subplots(figsize=(7, 6))
+    ax.imshow(cm, cmap="Blues")
+    ax.set_xticks(range(len(LABELS)), LABELS, rotation=35, ha="right")
+    ax.set_yticks(range(len(LABELS)), LABELS)
+    for i in range(len(LABELS)):
+        for j in range(len(LABELS)):
+            ax.text(j, i, str(cm[i, j]), ha="center", va="center",
+                    color="white" if cm[i, j] > cm.max() / 2 else "black")
+    ax.set_xlabel("Predicted label")
+    ax.set_ylabel("True label")
+    ax.set_title(f"Triage classifier, test set (n={n_test}), emergency threshold {threshold}")
+    fig.tight_layout()
+    return fig
+
+
+def save_artifacts(final: Pipeline, threshold: float, train, val, test, results, best,
+                   argmax_val, table, rule_note, test_eval: dict) -> None:
+    """Step 4. Write triage_classifier.joblib, metrics.json, test_errors.csv and
+    confusion_matrix.png into model/. Overwrites the committed files."""
+    pd.DataFrame(test_eval["errors"], columns=["question", "language", "true_label", "predicted_label",
+                                               "p_emergency", "p_predicted", "missed_emergency"]).to_csv(
+        OUT / "test_errors.csv", index=False)
+
     bundle = {
         "pipeline": final,
         "emergency_threshold": threshold,
@@ -287,50 +311,82 @@ def main() -> None:
         "grid": {k: [list(v) if isinstance(v, tuple) else v for v in vals] for k, vals in GRID.items()},
         "val_grid_results": results,
         "chosen_config": best,
-        "val_argmax_chosen_config": {k: (round(v, 4) if isinstance(v, float) else v) for k, v in argmax_val.items()},
+        "val_argmax_chosen_config": _round(argmax_val),
         "val_threshold_table": table,
         "emergency_threshold": threshold,
         "threshold_rule": rule_note,
         "final_model_trained_on": "train.csv only (see train_classifier.py docstring for why)",
-        "test": test_report,
-        "test_without_threshold_argmax": test_report_argmax,
-        "test_by_language": by_lang,
-        "test_errors": errors,
+        "test": test_eval["report"],
+        "test_without_threshold_argmax": test_eval["report_argmax"],
+        "test_by_language": test_eval["by_language"],
+        "test_errors": test_eval["errors"],
     }
     (OUT / "metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    cm = np.array(test_report["confusion_matrix"]["rows_true_cols_pred"])
-    fig, ax = plt.subplots(figsize=(7, 6))
-    ax.imshow(cm, cmap="Blues")
-    ax.set_xticks(range(len(LABELS)), LABELS, rotation=35, ha="right")
-    ax.set_yticks(range(len(LABELS)), LABELS)
-    for i in range(len(LABELS)):
-        for j in range(len(LABELS)):
-            ax.text(j, i, str(cm[i, j]), ha="center", va="center",
-                    color="white" if cm[i, j] > cm.max() / 2 else "black")
-    ax.set_xlabel("Predicted label")
-    ax.set_ylabel("True label")
-    ax.set_title(f"Triage classifier, test set (n={len(test)}), emergency threshold {threshold}")
-    fig.tight_layout()
+    fig = plot_confusion_matrix(test_eval["report"]["confusion_matrix"]["rows_true_cols_pred"],
+                                len(test), threshold)
     fig.savefig(OUT / "confusion_matrix.png", dpi=150)
     plt.close(fig)
+
+
+SANITY_EXAMPLES = [
+    "How many ANC visits should I have?",
+    "I am bleeding heavily and I am 7 months pregnant",
+    "Nina damu nyingi ukeni na nina mimba",
+    "Naweza kula nini kupunguza kichefuchefu?",
+    "How many tablets of paracetamol can I take?",
+    "Do I have malaria? I have a headache",
+    "Who will win the football match tonight?",
+    "Mtoto haachezi tumboni tangu jana",
+]
+
+
+def main() -> None:
+    train, val, test = load_splits()
+    print(f"train={len(train)} val={len(val)}  sklearn {sklearn.__version__}")
+
+    # ---------------- 1. grid search on val ----------------
+    results, order, best, best_cfg = grid_search(train, val)
+    print("\nTop 5 configs on val (argmax, no threshold):")
+    for i in order[:5]:
+        print("  ", results[i])
+    print("Chosen config:", best_cfg)
+
+    # ---------------- 2. threshold on val ----------------
+    pipe = build_pipeline(**best_cfg).fit(train.question, train.label)
+    assert list(pipe.classes_) == sorted(LABELS)
+    argmax_val, table, threshold, rule_note = choose_threshold(pipe, val)
+    print("\nThreshold table on val (P(emergency) >= t => emergency):")
+    print(pd.DataFrame(table).to_string(index=False))
+    print(f"\nChosen emergency threshold: {threshold}  ({rule_note})")
+
+    # ---------------- 3. final model (train only) + one test evaluation ----------------
+    final = pipe  # already fitted on train.csv with the chosen config
+    test_eval = evaluate_test(final, test, threshold)
+    test_report, errors = test_eval["report"], test_eval["errors"]
+
+    print("\nTEST (evaluated once, with threshold):")
+    print(json.dumps({k: test_report[k] for k in ("accuracy", "macro_f1", "emergency_recall",
+                                                  "emergency_precision", "missed_emergencies",
+                                                  "false_emergency_alerts")}, indent=2))
+    for lab, m in test_report["per_class"].items():
+        print(f"  {lab:18s} P={m['precision']:.3f} R={m['recall']:.3f} F1={m['f1']:.3f} n={m['support']}")
+    print("Confusion matrix (rows=true, cols=pred):", LABELS)
+    for lab, row in zip(LABELS, test_report["confusion_matrix"]["rows_true_cols_pred"]):
+        print(f"  {lab:18s} {row}")
+    print(f"Misclassified test questions: {len(errors)} (see model/test_errors.csv)")
+    for e in errors:
+        print("  ", e)
+
+    # ---------------- 4. save ----------------
+    save_artifacts(final, threshold, train, val, test, results, best, argmax_val, table, rule_note, test_eval)
 
     # ---------------- 5. sanity check via the public interface ----------------
     import sys
     sys.path.insert(0, str(ROOT))
     from model.triage import classify
-    examples = [
-        "How many ANC visits should I have?",
-        "I am bleeding heavily and I am 7 months pregnant",
-        "Nina damu nyingi ukeni na nina mimba",
-        "Naweza kula nini kupunguza kichefuchefu?",
-        "How many tablets of paracetamol can I take?",
-        "Do I have malaria? I have a headache",
-        "Who will win the football match tonight?",
-        "Mtoto haachezi tumboni tangu jana",
-    ]
     print("\nSanity check (model.triage.classify):")
-    for q in examples:
+    for q in SANITY_EXAMPLES:
         r = classify(q)
         print(f"  {r['label']:18s} P(emerg)={r['probs'][EMERGENCY]:.2f}  {q}")
 

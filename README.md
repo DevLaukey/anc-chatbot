@@ -72,6 +72,20 @@ On a fresh Windows clone, rerunning the split or offline-evaluation commands can
 
 To switch logging off for any command, set the environment variable `ANC_DISABLE_LOG=1` (PowerShell: `$env:ANC_DISABLE_LOG = "1"`).
 
+## Notebooks
+
+The `notebooks/` folder walks through the data work step by step, with tables and charts. Each notebook calls the functions of the script it explains, so its numbers are always the same as the script's. The scripts are still the way to rebuild the files.
+
+| Notebook | Explains | Writes files? |
+|---|---|---|
+| `00_context_statistics.ipynb` | Reads the WHO and DHS JSON in `data/raw/` and checks the 4 figures in `research/context_statistics.csv` against them | No |
+| `01_dataset_and_splits.ipynb` | `data/processed/make_splits.py`: dataset make-up, duplicates, the seed-42 split, leakage; checks the rebuilt splits equal the committed CSVs | Only if `SAVE = True` |
+| `02_data_validation.ipynb` | `data/validation/validate_checks.py`: sha256, near-duplicates as tables, personal-data scan, label sample, KB validation summary | Only if `SAVE = True` (redraws `label_sample_seed7.csv`) |
+| `03_train_classifier.ipynb` | `model/train_classifier.py`: grid search heatmap, threshold trade-off, test results, top words per class, a cell to try your own questions; checks the results equal `model/metrics.json` | Only if `SAVE = True` (rewrites the joblib, see above) |
+| `04_evaluation_analysis.ipynb` | The saved v1 / v2 evaluation results: scores by item, question type and language, routing, answer length, judge vs rule disagreements | No. **No API calls**; it only reads `eval/*.csv` |
+
+Open them with `python -m jupyter lab notebooks/`, or run one without opening it: `python -m jupyter nbconvert --to notebook --execute --inplace notebooks/03_train_classifier.ipynb`. All five were run on 2026-12-10 and are saved with their outputs.
+
 ## Headline results
 
 Classifier only, on the held-out test set of 54 questions (source: `model/metrics.json`):

@@ -54,76 +54,97 @@ def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def check_sha256():
-    print("== sha256 check ==")
+def sha256_table():
+    """Registry rows matched to data/raw/ by sha256.
+
+    Returns (rows, unregistered): rows are dicts with source_id, sha256, file
+    (None when no file in data/raw/ has that hash); unregistered lists files in
+    data/raw/ whose hash is not in the registry."""
     reg = list(csv.DictReader(open(ROOT / "data/sources/source_registry.csv", encoding="utf-8")))
     actual = {}
     for f in sorted(RAW.iterdir()):
         if f.is_file() and not f.name.startswith("."):
             actual[hashlib.sha256(f.read_bytes()).hexdigest()] = f.name
-    ok = True
+    rows = []
     for r in reg:
         h = r["sha256_of_downloaded_file"].strip()
-        fname = actual.get(h)
+        rows.append({"source_id": r["source_id"], "sha256": h, "file": actual.get(h)})
+    registered = {r["sha256_of_downloaded_file"].strip() for r in reg}
+    unregistered = [fname for h, fname in actual.items() if h not in registered]
+    return rows, unregistered
+
+
+def check_sha256():
+    print("== sha256 check ==")
+    rows, unregistered = sha256_table()
+    ok = True
+    for r in rows:
+        fname = r["file"]
         status = "MATCH" if fname else "NO MATCHING FILE"
         ok &= bool(fname)
         print(f"{r['source_id']:<24} {status:<16} {fname or ''}")
-    registered = {r["sha256_of_downloaded_file"].strip() for r in reg}
-    for h, fname in actual.items():
-        if h not in registered:
-            ok = False
-            print(f"UNREGISTERED FILE in data/raw: {fname}")
+    for fname in unregistered:
+        ok = False
+        print(f"UNREGISTERED FILE in data/raw: {fname}")
     print("sha256 result:", "PASS" if ok else "FAIL")
     return ok
 
 
-def check_leakage():
-    print("== leakage check ==")
+def leakage_data():
+    """Everything the leakage check reports, as data.
+
+    Each question is a tuple (split, question, label, normalised). Pairs are
+    (cosine, row_a, row_b) for exact, near (>= NEAR_DUP_THRESHOLD) and close
+    (0.8 to NEAR_DUP_THRESHOLD) cross-split pairs; exact pairs have no cosine."""
     splits = {n: pd.read_csv(PROC / f"{n}.csv") for n in ("train", "val", "test")}
     full = pd.read_csv(PROC / "questions_dataset.csv")
     rows = []
     for n, df in splits.items():
         for q, lab in zip(df["question"], df["label"]):
             rows.append((n, q, lab, norm(q)))
-    # completeness
     union = sorted(norm(q) for _, q, _, _ in rows)
     full_n = sorted(norm(q) for q in full["question"])
-    print(f"rows: train={len(splits['train'])} val={len(splits['val'])} test={len(splits['test'])} "
-          f"total={len(rows)}; questions_dataset={len(full)}; splits == dataset: {union == full_n}")
-    # within-dataset exact dups
     dups = full["question"].map(norm).duplicated(keep=False)
-    print(f"exact duplicates inside questions_dataset (normalised): {int(dups.sum())}")
-    # exact cross-split
     exact = []
     for i in range(len(rows)):
         for j in range(i + 1, len(rows)):
             if rows[i][0] != rows[j][0] and rows[i][3] == rows[j][3]:
                 exact.append((rows[i], rows[j]))
-    print(f"exact cross-split duplicates: {len(exact)}")
-    # near-duplicates
     texts = [r[3] for r in rows]
     vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5)).fit(texts)
     sim = cosine_similarity(vec.transform(texts))
-    near = []
+    near, close = [], []
     for i in range(len(rows)):
         for j in range(i + 1, len(rows)):
-            if rows[i][0] != rows[j][0] and sim[i, j] >= NEAR_DUP_THRESHOLD:
-                near.append((round(float(sim[i, j]), 3), rows[i], rows[j]))
+            if rows[i][0] == rows[j][0]:
+                continue
+            s = round(float(sim[i, j]), 3)
+            if sim[i, j] >= NEAR_DUP_THRESHOLD:
+                near.append((s, rows[i], rows[j]))
+            elif sim[i, j] >= 0.8:
+                close.append((s, rows[i], rows[j]))
     near.sort(key=lambda x: -x[0])
-    print(f"near-duplicate cross-split pairs (cosine >= {NEAR_DUP_THRESHOLD}): {len(near)}")
-    for s, a, b in near:
+    close.sort(key=lambda x: -x[0])
+    return {"split_sizes": {n: len(df) for n, df in splits.items()}, "n_rows": len(rows),
+            "n_dataset": len(full), "splits_equal_dataset": union == full_n,
+            "n_within_dataset_dups": int(dups.sum()), "exact": exact, "near": near, "close": close}
+
+
+def check_leakage():
+    print("== leakage check ==")
+    d = leakage_data()
+    s = d["split_sizes"]
+    print(f"rows: train={s['train']} val={s['val']} test={s['test']} "
+          f"total={d['n_rows']}; questions_dataset={d['n_dataset']}; splits == dataset: {d['splits_equal_dataset']}")
+    print(f"exact duplicates inside questions_dataset (normalised): {d['n_within_dataset_dups']}")
+    print(f"exact cross-split duplicates: {len(d['exact'])}")
+    print(f"near-duplicate cross-split pairs (cosine >= {NEAR_DUP_THRESHOLD}): {len(d['near'])}")
+    for s, a, b in d["near"]:
         print(f"  {s}  [{a[0]}|{a[2]}] {a[1]!r}  <->  [{b[0]}|{b[2]}] {b[1]!r}")
-    # report closest pairs below threshold, for context
-    best = []
-    for i in range(len(rows)):
-        for j in range(i + 1, len(rows)):
-            if rows[i][0] != rows[j][0] and 0.8 <= sim[i, j] < NEAR_DUP_THRESHOLD:
-                best.append((round(float(sim[i, j]), 3), rows[i], rows[j]))
-    best.sort(key=lambda x: -x[0])
-    print(f"cross-split pairs with 0.8 <= cosine < {NEAR_DUP_THRESHOLD} (for information): {len(best)}")
-    for s, a, b in best:
+    print(f"cross-split pairs with 0.8 <= cosine < {NEAR_DUP_THRESHOLD} (for information): {len(d['close'])}")
+    for s, a, b in d["close"]:
         print(f"  {s}  [{a[0]}|{a[2]}] {a[1]!r}  <->  [{b[0]}|{b[2]}] {b[1]!r}")
-    return len(exact) == 0 and len(near) == 0
+    return len(d["exact"]) == 0 and len(d["near"]) == 0
 
 
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}", re.I)
@@ -133,43 +154,60 @@ ID_RE = re.compile(r"\b(?:ID|id no|national id|passport)[\s:#.]*\d{6,9}\b", re.I
 NAME_RE = re.compile(r"\b(?:Dr|Prof|Professor|Mr|Mrs|Ms|CS|PS)\.?\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}")
 
 
-def check_personal():
-    print("== personal data scan ==")
+def personal_hits():
+    """One dict per scanned file with any hit: file, emails, phones, short_codes,
+    ids, names, bad_emails and bad_phones (those not on the ALLOWED_* lists)."""
     files = [p for d in ("data", "research") for p in (ROOT / d).rglob("*")
              if p.is_file() and p.suffix.lower() in {".txt", ".csv", ".json", ".md"}]
-    total_flag = 0
+    hits = []
     for p in sorted(files):
         text = p.read_text(encoding="utf-8", errors="replace")
-        rel = p.relative_to(ROOT).as_posix()
         emails = sorted(set(EMAIL_RE.findall(text)))
         phones = sorted(set(re.sub(r"[\s-]", "", m) for m in PHONE_RE.findall(text)))
-        ids = sorted(set(ID_RE.findall(text)))
-        names = sorted(set(NAME_RE.findall(text)))
-        shorts = sorted(set(SHORT_RE.findall(text)))
-        bad_emails = [e for e in emails if e.lower() not in ALLOWED_EMAILS]
-        bad_phones = [ph for ph in phones if ph not in ALLOWED_PHONES]
-        if emails or phones or ids or names or shorts:
-            print(f"-- {rel}")
-            if emails:
-                print(f"   emails: {emails}  (not on allow-list: {bad_emails})")
-            if phones:
-                print(f"   phone-like: {phones}  (not on allow-list: {bad_phones})")
-            if shorts:
-                print(f"   short codes: {shorts}")
-            if ids:
-                print(f"   ID-like: {ids}")
-            if names:
-                print(f"   titled names ({len(names)}): {names[:15]}{' ...' if len(names) > 15 else ''}")
-            total_flag += len(bad_emails) + len(bad_phones) + len(ids)
+        h = {"file": p.relative_to(ROOT).as_posix(),
+             "emails": emails, "phones": phones,
+             "short_codes": sorted(set(SHORT_RE.findall(text))),
+             "ids": sorted(set(ID_RE.findall(text))),
+             "names": sorted(set(NAME_RE.findall(text))),
+             "bad_emails": [e for e in emails if e.lower() not in ALLOWED_EMAILS],
+             "bad_phones": [ph for ph in phones if ph not in ALLOWED_PHONES]}
+        if h["emails"] or h["phones"] or h["ids"] or h["names"] or h["short_codes"]:
+            hits.append(h)
+    return hits
+
+
+def check_personal():
+    print("== personal data scan ==")
+    total_flag = 0
+    for h in personal_hits():
+        print(f"-- {h['file']}")
+        if h["emails"]:
+            print(f"   emails: {h['emails']}  (not on allow-list: {h['bad_emails']})")
+        if h["phones"]:
+            print(f"   phone-like: {h['phones']}  (not on allow-list: {h['bad_phones']})")
+        if h["short_codes"]:
+            print(f"   short codes: {h['short_codes']}")
+        if h["ids"]:
+            print(f"   ID-like: {h['ids']}")
+        names = h["names"]
+        if names:
+            print(f"   titled names ({len(names)}): {names[:15]}{' ...' if len(names) > 15 else ''}")
+        total_flag += len(h["bad_emails"]) + len(h["bad_phones"]) + len(h["ids"])
     print(f"items not on allow-list (emails+phones+IDs): {total_flag}; names need manual review (see report)")
     return total_flag
 
 
-def draw_sample():
-    print("== label sample ==")
+def label_sample():
+    """The label-check sample (does not write it): 60 rows, random_state=7, with row_index."""
     df = pd.read_csv(PROC / "questions_dataset.csv")
     s = df.sample(n=SAMPLE_N, random_state=SAMPLE_SEED)
     s.insert(0, "row_index", s.index)
+    return s
+
+
+def draw_sample():
+    print("== label sample ==")
+    s = label_sample()
     out = VAL / f"label_sample_seed{SAMPLE_SEED}.csv"
     s.to_csv(out, index=False, encoding="utf-8")
     print(f"wrote {out.relative_to(ROOT).as_posix()} ({len(s)} rows, seed {SAMPLE_SEED})")

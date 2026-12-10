@@ -24,33 +24,62 @@ def normalise(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def main() -> None:
-    path = HERE / "questions_dataset.csv"
-    df = pd.read_csv(path, dtype=str, keep_default_na=False)
+DATASET = HERE / "questions_dataset.csv"
+
+
+def load_dataset() -> pd.DataFrame:
+    """questions_dataset.csv as strings, with a `_norm` column (normalised question)."""
+    df = pd.read_csv(DATASET, dtype=str, keep_default_na=False)
     assert list(df.columns) == COLUMNS, df.columns
-
-    # 1. Deduplicate the full dataset before splitting.
     df["_norm"] = df["question"].map(normalise)
-    conflicts = df.groupby("_norm")["label"].nunique()
-    conflicts = conflicts[conflicts > 1]
-    if len(conflicts):
-        raise SystemExit(f"Same question with different labels: {list(conflicts.index)}")
-    n_before = len(df)
-    df = df.drop_duplicates("_norm").reset_index(drop=True)
-    print(f"Rows before dedup: {n_before}; after dedup: {len(df)}")
-    if len(df) != n_before:
-        df[COLUMNS].to_csv(path, index=False, encoding="utf-8")
-        print("questions_dataset.csv rewritten without duplicates")
+    return df
 
-    # 2. Two-stage stratified split: 70% train, then the 30% rest halved into val and test.
+
+def label_conflicts(df: pd.DataFrame) -> list[str]:
+    """Normalised questions that appear with more than one label."""
+    conflicts = df.groupby("_norm")["label"].nunique()
+    return list(conflicts[conflicts > 1].index)
+
+
+def deduplicate(df: pd.DataFrame) -> pd.DataFrame:
+    """Keep the first row of each normalised question."""
+    return df.drop_duplicates("_norm").reset_index(drop=True)
+
+
+def split(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Two-stage stratified split: 70% train, then the 30% rest halved into val and test."""
     train, rest = train_test_split(df, test_size=0.30, stratify=df["label"], random_state=SEED)
     val, test = train_test_split(rest, test_size=0.50, stratify=rest["label"], random_state=SEED)
+    return train, val, test
 
-    # 3. Leakage check: no normalised question may appear in more than one split.
+
+def check_no_leakage(train: pd.DataFrame, val: pd.DataFrame, test: pd.DataFrame) -> None:
+    """No normalised question may appear in more than one split."""
     sets = {name: set(part["_norm"]) for name, part in [("train", train), ("val", val), ("test", test)]}
     assert not (sets["train"] & sets["val"]), "train/val overlap"
     assert not (sets["train"] & sets["test"]), "train/test overlap"
     assert not (sets["val"] & sets["test"]), "val/test overlap"
+
+
+def main() -> None:
+    df = load_dataset()
+
+    # 1. Deduplicate the full dataset before splitting.
+    conflicts = label_conflicts(df)
+    if conflicts:
+        raise SystemExit(f"Same question with different labels: {conflicts}")
+    n_before = len(df)
+    df = deduplicate(df)
+    print(f"Rows before dedup: {n_before}; after dedup: {len(df)}")
+    if len(df) != n_before:
+        df[COLUMNS].to_csv(DATASET, index=False, encoding="utf-8")
+        print("questions_dataset.csv rewritten without duplicates")
+
+    # 2. Two-stage stratified split.
+    train, val, test = split(df)
+
+    # 3. Leakage check.
+    check_no_leakage(train, val, test)
     print("Leakage check passed: no exact (normalised) duplicates across splits")
 
     for name, part in [("train", train), ("val", val), ("test", test)]:
