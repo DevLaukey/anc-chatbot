@@ -49,6 +49,7 @@ Step 12 replaced three scripts with notebooks: `data/processed/make_splits.py` (
 | `app/chat_logging.py` | Layer 6. Writes each turn to `eval/logs/chat_log.csv` and masks phone numbers and e-mail addresses. `ANC_DISABLE_LOG=1` switches logging off. | Step 5 (chatbot) | `app/pipeline.py`, tests |
 | `app/cli.py` | Command-line chat: `python -m app.cli "question" --offline`. | Step 5 (chatbot) | People |
 | `app/chat_app.py` | Streamlit web page: `python -m streamlit run app/chat_app.py`. Shows a prototype warning and asks users not to type personal details. | Step 5 (chatbot), Steps 8 to 10 | Streamlit |
+| `app/requirements.txt` | The runtime packages for the web app only. Streamlit Community Cloud reads this file first, because the file sits next to `app/chat_app.py`. | Step 12 (deployment) | Streamlit Community Cloud |
 
 ## `prompts/` (instructions for the LLM)
 

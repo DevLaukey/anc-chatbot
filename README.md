@@ -105,7 +105,9 @@ Costs: with a key, each answered question uses one paid API call. Emergencies an
    ```
 
    Streamlit Cloud passes each top-level secret to the app as an environment variable. `ANC_DISABLE_LOG = "1"` stops the server from storing the questions of real visitors (Kenya Data Protection Act, 2019). Leave out `ANTHROPIC_API_KEY` to run the public app offline, at no cost.
-5. Click "Deploy". The first build installs `requirements.txt` and takes a few minutes.
+5. Click "Deploy". The first build installs `app/requirements.txt` (the runtime packages only, next to the app file) and takes a few minutes.
+
+Python 3.11 matters: the pinned `numpy` and `pyarrow` versions have no ready-built packages for newer Python versions, and the build fails with "Error during processing dependencies". Streamlit Cloud sets the Python version only at deploy time. To change the version, delete the app and deploy again with 3.11.
 
 With the key in place, each answered question from any visitor uses one paid API call. Set a monthly spend limit in the Anthropic Console before sharing the link. Any push to `main` redeploys the app.
 
