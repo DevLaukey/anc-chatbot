@@ -5,3 +5,10 @@ __pycache__/
 .venv/
 venv/
 eval/logs/*.csv
+
+# Editor and AI-tool files, not part of the project
+.history/
+.agents/
+.claude/
+.vscode/
+.ipynb_checkpoints/

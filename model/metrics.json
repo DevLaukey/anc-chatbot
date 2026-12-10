@@ -505,7 +505,7 @@
       "refusal_type_answered": 11.75
     }
   },
-  "final_model_trained_on": "train.csv + val.csv (see train_classifier.py docstring)",
+  "final_model_trained_on": "train.csv + val.csv (see notebooks/03_train_classifier.ipynb, Protocol)",
   "test_caveat": "test.csv was read for version 1, and the medicine guard and retrieval cutoff were written partly with dataset questions in view, so version-2 test numbers are somewhat optimistic",
   "test": {
     "accuracy": 0.9259,

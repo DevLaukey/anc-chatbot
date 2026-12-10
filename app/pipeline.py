@@ -3,7 +3,7 @@
     from app.pipeline import answer
     answer("How many ANC visits do I need?", offline=True)
 
-Layers, in the order fixed by the brief (docs/PROJECT_BRIEF.md):
+Layers, in the order fixed by the project brief (section 5, chatbot task):
   1. Rule-based red-flag filter (app/safety_rules.py) -> fixed emergency message,
      no classifier or LLM call.
   2. Triage classifier (model/triage.py) -> emergency message, or fixed
